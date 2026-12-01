@@ -1,11 +1,23 @@
 
-import { Routes, Route, Navigate } from "react-router-dom";
+import React from "react";
+import {
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 
-// Common
+// ==========================================
+// COMMON
+// ==========================================
+
 import Header from "./components/common/Header";
 import Login from "./pages/Login";
 
-// Sidebars
+// ==========================================
+// SIDEBARS
+// ==========================================
+
 import SuperAdminSidebar from "./components/organisms/SuperAdminSidebar";
 import HostelAdminSidebar from "./components/organisms/HostelAdminSidebar";
 import CaretakerSidebar from "./components/organisms/CaretakerSidebar";
@@ -31,6 +43,9 @@ import LateReturns from "./pages/super-admin/LateReturns";
 import AuditLogs from "./pages/super-admin/AuditLogs";
 import Reports from "./pages/super-admin/Reports";
 import SuperAdminSettings from "./pages/super-admin/SuperAdminSettings";
+
+// Super Admin Notifications
+import SuperAdminNotifications from "./pages/super-admin/Notifications";
 
 // ==========================================
 // HOSTEL ADMIN PAGES
@@ -101,13 +116,20 @@ import SecurityOutpassHistory from "./pages/security/OutpassHistory";
 import SecurityAccountSettings from "./pages/security/AccountSettings";
 
 // ==========================================
-// APP COMPONENT
+// APP CONTENT
 // ==========================================
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+
+  // Hide Header on Login pages
+  const hideHeader =
+    location.pathname === "/" ||
+    location.pathname === "/login";
+
   return (
     <>
-      <Header />
+      {!hideHeader && <Header />}
 
       <Routes>
 
@@ -117,7 +139,6 @@ function App() {
 
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
-
 
         {/* ==================================
             SUPER ADMIN
@@ -132,23 +153,95 @@ function App() {
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<SuperAdminDashboard />} />
-          <Route path="users" element={<Users />} />
-          <Route path="students" element={<Students />} />
-          <Route path="hostel-admins" element={<HostelAdmin />} />
-          <Route path="caretakers" element={<Caretaker />} />
-          <Route path="security-staff" element={<SecurityStaff />} />
-          <Route path="hostel-blocks" element={<HostelBlocks />} />
-          <Route path="outpasses" element={<Outpass />} />
-          <Route path="gate-transactions" element={<GateTransactions />} />
-          <Route path="otp-verification-logs" element={<OtpVerificationLogs />} />
-          <Route path="qr-code-records" element={<QrCodesRecords />} />
-          <Route path="late-returns" element={<LateReturns />} />
-          <Route path="audit-logs" element={<AuditLogs />} />
-          <Route path="reports" element={<Reports />} />
-          <Route path="settings" element={<SuperAdminSettings />} />
-        </Route>
+          <Route
+            path="dashboard"
+            element={<SuperAdminDashboard />}
+          />
 
+          <Route
+            path="users"
+            element={<Users />}
+          />
+
+          <Route
+            path="students"
+            element={<Students />}
+          />
+
+          <Route
+            path="hostel-admins"
+            element={<HostelAdmin />}
+          />
+
+          <Route
+            path="caretakers"
+            element={<Caretaker />}
+          />
+
+          <Route
+            path="security-staff"
+            element={<SecurityStaff />}
+          />
+
+          <Route
+            path="hostel-blocks"
+            element={<HostelBlocks />}
+          />
+
+          <Route
+            path="outpasses"
+            element={<Outpass />}
+          />
+
+          <Route
+            path="gate-transactions"
+            element={<GateTransactions />}
+          />
+
+          <Route
+            path="otp-verification-logs"
+            element={<OtpVerificationLogs />}
+          />
+
+          {/* QR Code Records */}
+          <Route
+            path="qr-codes-records"
+            element={<QrCodesRecords />}
+          />
+
+          {/* Backward-compatible route */}
+          <Route
+            path="qr-code-records"
+            element={<QrCodesRecords />}
+          />
+
+          <Route
+            path="late-returns"
+            element={<LateReturns />}
+          />
+
+          <Route
+            path="audit-logs"
+            element={<AuditLogs />}
+          />
+
+          <Route
+            path="reports"
+            element={<Reports />}
+          />
+
+          <Route
+            path="settings"
+            element={<SuperAdminSettings />}
+          />
+
+          {/* SUPER ADMIN NOTIFICATIONS */}
+          <Route
+            path="notifications"
+            element={<SuperAdminNotifications />}
+          />
+
+        </Route>
 
         {/* ==================================
             HOSTEL ADMIN
@@ -163,26 +256,82 @@ function App() {
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<HostelAdminDashboard />} />
-          <Route path="requests" element={<HostelOutpassRequests />} />
-          <Route path="otp-verification" element={<HostelOTPVerification />} />
-          <Route path="pending-approvals" element={<PendingApprovals />} />
-          <Route path="approved-outpasses" element={<HostelApprovedOutpasses />} />
-          <Route path="rejected-outpasses" element={<HostelRejectedOutpasses />} />
-          <Route path="history" element={<HostelOutpassHistory />} />
+          <Route
+            path="dashboard"
+            element={<HostelAdminDashboard />}
+          />
 
-          <Route path="students" element={<HostelStudents />} />
-          <Route path="rooms-occupancy" element={<RoomsOccupancy />} />
-          <Route path="caretaker-management" element={<CaretakerManagement />} />
+          <Route
+            path="requests"
+            element={<HostelOutpassRequests />}
+          />
 
-          <Route path="gate-reports" element={<GateReports />} />
-          <Route path="qr-records" element={<QRCodeRecords />} />
-          <Route path="gate-transactions" element={<HostelGateTransactions />} />
+          <Route
+            path="otp-verification"
+            element={<HostelOTPVerification />}
+          />
 
-          <Route path="profile" element={<HostelMyProfile />} />
-          <Route path="settings" element={<HostelAccountSettings />} />
+          <Route
+            path="pending-approvals"
+            element={<PendingApprovals />}
+          />
+
+          <Route
+            path="approved-outpasses"
+            element={<HostelApprovedOutpasses />}
+          />
+
+          <Route
+            path="rejected-outpasses"
+            element={<HostelRejectedOutpasses />}
+          />
+
+          <Route
+            path="history"
+            element={<HostelOutpassHistory />}
+          />
+
+          <Route
+            path="students"
+            element={<HostelStudents />}
+          />
+
+          <Route
+            path="rooms-occupancy"
+            element={<RoomsOccupancy />}
+          />
+
+          <Route
+            path="caretaker-management"
+            element={<CaretakerManagement />}
+          />
+
+          <Route
+            path="gate-reports"
+            element={<GateReports />}
+          />
+
+          <Route
+            path="qr-records"
+            element={<QRCodeRecords />}
+          />
+
+          <Route
+            path="gate-transactions"
+            element={<HostelGateTransactions />}
+          />
+
+          <Route
+            path="profile"
+            element={<HostelMyProfile />}
+          />
+
+          <Route
+            path="settings"
+            element={<HostelAccountSettings />}
+          />
+
         </Route>
-
 
         {/* ==================================
             CARETAKER
@@ -197,21 +346,62 @@ function App() {
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<CaretakerDashboard />} />
-          <Route path="outpass-requests" element={<CaretakerOutpassRequests />} />
-          <Route path="otp-verification" element={<CaretakerOTPVerification />} />
-          <Route path="rejected-history" element={<RejectedHistory />} />
-          <Route path="approval-history" element={<ApprovalHistory />} />
+          <Route
+            path="dashboard"
+            element={<CaretakerDashboard />}
+          />
 
-          <Route path="student-details" element={<StudentDetails />} />
-          <Route path="qr-code-status" element={<QRCodeStatus />} />
-          <Route path="gate-transactions" element={<CaretakerGateTransactions />} />
-          <Route path="late-return-monitoring" element={<LateReturn />} />
+          <Route
+            path="outpass-requests"
+            element={<CaretakerOutpassRequests />}
+          />
 
-          <Route path="profile" element={<CaretakerMyProfile />} />
-          <Route path="settings" element={<CaretakerAccountSettings />} />
+          <Route
+            path="otp-verification"
+            element={<CaretakerOTPVerification />}
+          />
+
+          <Route
+            path="rejected-history"
+            element={<RejectedHistory />}
+          />
+
+          <Route
+            path="approval-history"
+            element={<ApprovalHistory />}
+          />
+
+          <Route
+            path="student-details"
+            element={<StudentDetails />}
+          />
+
+          <Route
+            path="qr-code-status"
+            element={<QRCodeStatus />}
+          />
+
+          <Route
+            path="gate-transactions"
+            element={<CaretakerGateTransactions />}
+          />
+
+          <Route
+            path="late-return-monitoring"
+            element={<LateReturn />}
+          />
+
+          <Route
+            path="profile"
+            element={<CaretakerMyProfile />}
+          />
+
+          <Route
+            path="settings"
+            element={<CaretakerAccountSettings />}
+          />
+
         </Route>
-
 
         {/* ==================================
             STUDENT
@@ -226,18 +416,57 @@ function App() {
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<StudentDashboard />} />
-          <Route path="apply-for-outpass" element={<ApplyForOutpass />} />
-          <Route path="pending-requests" element={<PendingRequestsStudent />} />
-          <Route path="approved-outpasses" element={<ApprovedOutpassesStudent />} />
-          <Route path="my-qr-code" element={<MyQRCode />} />
-          <Route path="history" element={<StudentOutpassHistory />} />
-          <Route path="help-support" element={<HelpSupport />} />
-          <Route path="account-settings" element={<AccountSettings />} />
-          <Route path="late-returns" element={<StudentLateReturns />} />
-          <Route path="reports" element={<StudentReports />} />
-        </Route>
+          <Route
+            path="dashboard"
+            element={<StudentDashboard />}
+          />
 
+          <Route
+            path="apply-for-outpass"
+            element={<ApplyForOutpass />}
+          />
+
+          <Route
+            path="pending-requests"
+            element={<PendingRequestsStudent />}
+          />
+
+          <Route
+            path="approved-outpasses"
+            element={<ApprovedOutpassesStudent />}
+          />
+
+          <Route
+            path="my-qr-code"
+            element={<MyQRCode />}
+          />
+
+          <Route
+            path="history"
+            element={<StudentOutpassHistory />}
+          />
+
+          <Route
+            path="help-support"
+            element={<HelpSupport />}
+          />
+
+          <Route
+            path="account-settings"
+            element={<AccountSettings />}
+          />
+
+          <Route
+            path="late-returns"
+            element={<StudentLateReturns />}
+          />
+
+          <Route
+            path="reports"
+            element={<StudentReports />}
+          />
+
+        </Route>
 
         {/* ==================================
             SECURITY
@@ -252,20 +481,67 @@ function App() {
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<SecurityDashboard />} />
-          <Route path="scan-qr-code" element={<ScanQRCode />} />
-          <Route path="manual-qr-reference" element={<ManualQRReference />} />
-          <Route path="check-out-records" element={<CheckOutRecords />} />
-          <Route path="check-in-records" element={<CheckInRecords />} />
-          <Route path="recent-transactions" element={<RecentTransactions />} />
-          <Route path="late-returns" element={<SecurityLateReturns />} />
-          <Route path="transaction-search" element={<TransactionSearch />} />
-          <Route path="profile" element={<SecurityMyProfile />} />
-          <Route path="reports" element={<SecurityReports />} />
-          <Route path="outpass-history" element={<SecurityOutpassHistory />} />
-          <Route path="settings" element={<SecurityAccountSettings />} />
-        </Route>
+          <Route
+            path="dashboard"
+            element={<SecurityDashboard />}
+          />
 
+          <Route
+            path="scan-qr-code"
+            element={<ScanQRCode />}
+          />
+
+          <Route
+            path="manual-qr-reference"
+            element={<ManualQRReference />}
+          />
+
+          <Route
+            path="check-out-records"
+            element={<CheckOutRecords />}
+          />
+
+          <Route
+            path="check-in-records"
+            element={<CheckInRecords />}
+          />
+
+          <Route
+            path="recent-transactions"
+            element={<RecentTransactions />}
+          />
+
+          <Route
+            path="late-returns"
+            element={<SecurityLateReturns />}
+          />
+
+          <Route
+            path="transaction-search"
+            element={<TransactionSearch />}
+          />
+
+          <Route
+            path="profile"
+            element={<SecurityMyProfile />}
+          />
+
+          <Route
+            path="reports"
+            element={<SecurityReports />}
+          />
+
+          <Route
+            path="outpass-history"
+            element={<SecurityOutpassHistory />}
+          />
+
+          <Route
+            path="settings"
+            element={<SecurityAccountSettings />}
+          />
+
+        </Route>
 
         {/* ==================================
             404 - UNKNOWN ROUTE
@@ -281,4 +557,10 @@ function App() {
   );
 }
 
-export default App;
+// ==========================================
+// MAIN APP
+// ==========================================
+
+export default function App() {
+  return <AppContent />;
+}

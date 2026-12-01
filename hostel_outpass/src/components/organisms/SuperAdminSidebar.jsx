@@ -1,23 +1,21 @@
 
 import { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import {
   LayoutDashboard,
   Users,
   GraduationCap,
   ShieldCheck,
-  UserRoundCog,
+  UserRound,
   Building2,
   ClipboardList,
-  ArrowLeftRight,
-  KeyRound,
   QrCode,
+  ArrowLeftRight,
   ClockAlert,
+  ScrollText,
   FileText,
-  BarChart3,
   Settings,
-  UserRound,
   LogOut,
   ChevronRight,
   PanelLeftClose,
@@ -26,13 +24,17 @@ import {
 
 function SuperAdminSidebar() {
   const [collapsed, setCollapsed] = useState(false);
+  const navigate = useNavigate();
 
   const menuGroups = [
     {
       title: "OVERVIEW",
       items: [
-        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
-        { name: "Analytics Overview", path: "reports", icon: BarChart3 },
+        {
+          name: "Dashboard",
+          path: "dashboard",
+          icon: LayoutDashboard,
+        },
       ],
     },
     {
@@ -41,36 +43,73 @@ function SuperAdminSidebar() {
         { name: "All Users", path: "users", icon: Users },
         { name: "Students", path: "students", icon: GraduationCap },
         { name: "Hostel Admins", path: "hostel-admins", icon: ShieldCheck },
-        { name: "Caretakers", path: "caretakers", icon: UserRoundCog },
-        { name: "Security Staff", path: "security-staff", icon: UserRound },
+        { name: "Caretakers", path: "caretakers", icon: UserRound },
+        { name: "Security Staff", path: "security-staff", icon: Users },
       ],
     },
     {
       title: "HOSTEL MANAGEMENT",
       items: [
-        { name: "Hostel Blocks", path: "hostel-blocks", icon: Building2 },
+        {
+          name: "Hostel Blocks",
+          path: "hostel-blocks",
+          icon: Building2,
+        },
       ],
     },
     {
-      title: "OUTPASS & GATE",
+      title: "OUTPASS MANAGEMENT",
       items: [
-        { name: "All Outpasses", path: "outpasses", icon: ClipboardList },
-        { name: "OTP Verification Logs", path: "otp-verification-logs", icon: KeyRound },
-        { name: "QR Code Records", path: "qr-code-records", icon: QrCode },
-        { name: "Gate Transactions", path: "gate-transactions", icon: ArrowLeftRight },
-        { name: "Late Returns", path: "late-returns", icon: ClockAlert },
+        {
+          name: "All Outpasses",
+          path: "outpasses",
+          icon: ClipboardList,
+        },
+        {
+          name: "OTP Verification Logs",
+          path: "otp-verification-logs",
+          icon: ShieldCheck,
+        },
+        {
+          name: "QR Code Records",
+          path: "qr-code-records",
+          icon: QrCode,
+        },
       ],
     },
     {
-      title: "REPORTS & AUDIT",
+      title: "GATE & MONITORING",
       items: [
-        { name: "Audit Logs", path: "audit-logs", icon: FileText },
+        {
+          name: "Gate Transactions",
+          path: "gate-transactions",
+          icon: ArrowLeftRight,
+        },
+        {
+          name: "Late Returns",
+          path: "late-returns",
+          icon: ClockAlert,
+        },
+        {
+          name: "Audit Logs",
+          path: "audit-logs",
+          icon: ScrollText,
+        },
       ],
     },
     {
-      title: "ACCOUNT",
+      title: "REPORTS & ACCOUNT",
       items: [
-        { name: "Settings", path: "settings", icon: Settings },
+        {
+          name: "Reports & Analytics",
+          path: "reports",
+          icon: FileText,
+        },
+        {
+          name: "Settings",
+          path: "settings",
+          icon: Settings,
+        },
       ],
     },
   ];
@@ -82,7 +121,7 @@ function SuperAdminSidebar() {
       <aside
         className={`
           relative z-30 flex h-full shrink-0 flex-col
-          bg-white border-r border-[#E8EDF4]
+          border-r border-[#E8EDF4] bg-white
           transition-all duration-300 ease-in-out
           ${collapsed ? "w-[76px]" : "w-[260px]"}
         `}
@@ -105,6 +144,7 @@ function SuperAdminSidebar() {
               <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
                 Super Admin
               </h2>
+
               <p className="mt-1 text-[9px] font-semibold tracking-[1.3px] text-[#94A3B8]">
                 MANAGEMENT PORTAL
               </p>
@@ -113,7 +153,7 @@ function SuperAdminSidebar() {
         </div>
 
         {/* NAVIGATION */}
-        <nav className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 py-3">
+        <nav className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
 
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
@@ -149,7 +189,7 @@ function SuperAdminSidebar() {
                         }
                         ${
                           isActive
-                            ? "bg-[#EAF2FF] text-[#123C78] border border-[#DCE9FF]"
+                            ? "border border-[#DCE9FF] bg-[#EAF2FF] text-[#123C78]"
                             : "border border-transparent text-[#475569] hover:bg-[#F7F9FC] hover:text-[#123C78]"
                         }
                       `}
@@ -157,7 +197,7 @@ function SuperAdminSidebar() {
                       {({ isActive }) => (
                         <>
                           {isActive && (
-                            <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#416FB5]" />
+                            <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#416FB5]" />
                           )}
 
                           <Icon
@@ -191,7 +231,7 @@ function SuperAdminSidebar() {
                           {!collapsed && isActive && (
                             <ChevronRight
                               size={15}
-                              className="text-[#416FB5]"
+                              className="shrink-0 text-[#416FB5]"
                             />
                           )}
                         </>
@@ -211,6 +251,7 @@ function SuperAdminSidebar() {
 
           <button
             type="button"
+            onClick={() => navigate("/")}
             title={collapsed ? "Logout" : undefined}
             className={`
               flex min-h-[48px] w-full items-center rounded-lg
@@ -230,7 +271,10 @@ function SuperAdminSidebar() {
             {!collapsed && (
               <>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="text-[12px] font-semibold">Logout</p>
+                  <p className="text-[12px] font-semibold">
+                    Logout
+                  </p>
+
                   <p className="mt-0.5 text-[9px] text-[#E58B8B]">
                     Sign out of your account
                   </p>
@@ -252,7 +296,7 @@ function SuperAdminSidebar() {
         {/* COLLAPSE BUTTON */}
         <button
           type="button"
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={() => setCollapsed((prev) => !prev)}
           title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           className="
             absolute -right-3 top-7 z-50
