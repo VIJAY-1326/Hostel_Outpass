@@ -4,20 +4,21 @@ import { NavLink, Outlet } from "react-router-dom";
 
 import {
   LayoutDashboard,
-  Users as UsersIcon,
+  Users,
   GraduationCap,
-  UserRound,
-  Shield,
+  ShieldCheck,
+  UserRoundCog,
   Building2,
   ClipboardList,
   ArrowLeftRight,
-  BarChart3,
-  Settings,
-  LogOut,
-  ShieldCheck,
+  KeyRound,
   QrCode,
   ClockAlert,
   FileText,
+  BarChart3,
+  Settings,
+  UserRound,
+  LogOut,
   ChevronRight,
   PanelLeftClose,
   PanelLeftOpen,
@@ -30,117 +31,52 @@ function SuperAdminSidebar() {
     {
       title: "OVERVIEW",
       items: [
-        {
-          name: "Dashboard",
-          path: "dashboard",
-          icon: LayoutDashboard,
-        },
+        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
+        { name: "Analytics Overview", path: "reports", icon: BarChart3 },
       ],
     },
-
     {
       title: "USER MANAGEMENT",
       items: [
-        {
-          name: "Users",
-          path: "users",
-          icon: UsersIcon,
-        },
-        {
-          name: "Students",
-          path: "students",
-          icon: GraduationCap,
-        },
-        {
-          name: "Hostel Admins",
-          path: "hostel-admins",
-          icon: ShieldCheck,
-        },
-        {
-          name: "Caretakers",
-          path: "caretakers",
-          icon: UserRound,
-        },
-        {
-          name: "Security Staff",
-          path: "security-staff",
-          icon: Shield,
-        },
+        { name: "All Users", path: "users", icon: Users },
+        { name: "Students", path: "students", icon: GraduationCap },
+        { name: "Hostel Admins", path: "hostel-admins", icon: ShieldCheck },
+        { name: "Caretakers", path: "caretakers", icon: UserRoundCog },
+        { name: "Security Staff", path: "security-staff", icon: UserRound },
       ],
     },
-
     {
       title: "HOSTEL MANAGEMENT",
       items: [
-        {
-          name: "Hostel Blocks",
-          path: "hostel-blocks",
-          icon: Building2,
-        },
+        { name: "Hostel Blocks", path: "hostel-blocks", icon: Building2 },
       ],
     },
-
     {
       title: "OUTPASS & GATE",
       items: [
-        {
-          name: "Outpasses",
-          path: "outpasses",
-          icon: ClipboardList,
-        },
-        {
-          name: "Gate Transactions",
-          path: "gate-transactions",
-          icon: ArrowLeftRight,
-        },
-        {
-          name: "OTP Verification Logs",
-          path: "otp-verification-logs",
-          icon: ShieldCheck,
-        },
-        {
-          name: "QR Code Records",
-          path: "qr-code-records",
-          icon: QrCode,
-        },
-        {
-          name: "Late Returns",
-          path: "late-returns",
-          icon: ClockAlert,
-        },
+        { name: "All Outpasses", path: "outpasses", icon: ClipboardList },
+        { name: "OTP Verification Logs", path: "otp-verification-logs", icon: KeyRound },
+        { name: "QR Code Records", path: "qr-code-records", icon: QrCode },
+        { name: "Gate Transactions", path: "gate-transactions", icon: ArrowLeftRight },
+        { name: "Late Returns", path: "late-returns", icon: ClockAlert },
       ],
     },
-
     {
       title: "REPORTS & AUDIT",
       items: [
-        {
-          name: "Audit Logs",
-          path: "audit-logs",
-          icon: FileText,
-        },
-        {
-          name: "Reports",
-          path: "reports",
-          icon: BarChart3,
-        },
+        { name: "Audit Logs", path: "audit-logs", icon: FileText },
       ],
     },
-
     {
       title: "ACCOUNT",
       items: [
-        {
-          name: "Account Settings",
-          path: "settings",
-          icon: Settings,
-        },
+        { name: "Settings", path: "settings", icon: Settings },
       ],
     },
   ];
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
 
       {/* SIDEBAR */}
       <aside
@@ -169,7 +105,6 @@ function SuperAdminSidebar() {
               <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
                 Super Admin
               </h2>
-
               <p className="mt-1 text-[9px] font-semibold tracking-[1.3px] text-[#94A3B8]">
                 MANAGEMENT PORTAL
               </p>
@@ -183,7 +118,6 @@ function SuperAdminSidebar() {
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
-              {/* SECTION TITLE */}
               {!collapsed && (
                 <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
                   {group.title}
@@ -194,7 +128,6 @@ function SuperAdminSidebar() {
                 <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
               )}
 
-              {/* MENU ITEMS */}
               <div className="space-y-1">
 
                 {group.items.map((item) => {
@@ -223,12 +156,10 @@ function SuperAdminSidebar() {
                     >
                       {({ isActive }) => (
                         <>
-                          {/* ACTIVE INDICATOR */}
                           {isActive && (
                             <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#416FB5]" />
                           )}
 
-                          {/* ICON */}
                           <Icon
                             size={18}
                             strokeWidth={isActive ? 2.2 : 1.8}
@@ -242,7 +173,6 @@ function SuperAdminSidebar() {
                             `}
                           />
 
-                          {/* LABEL */}
                           {!collapsed && (
                             <span
                               className={`
@@ -258,7 +188,6 @@ function SuperAdminSidebar() {
                             </span>
                           )}
 
-                          {/* ARROW */}
                           {!collapsed && isActive && (
                             <ChevronRight
                               size={15}
@@ -277,19 +206,19 @@ function SuperAdminSidebar() {
 
         </nav>
 
-        {/* LOGOUT SECTION */}
-        <div className="shrink-0 border-t border-[#E8EDF4] p-3">
+        {/* LOGOUT - FIXED BOTTOM */}
+        <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
 
           <button
             type="button"
             title={collapsed ? "Logout" : undefined}
             className={`
-              flex w-full items-center rounded-lg
+              flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
               transition-colors duration-200 hover:bg-[#FDEEEE]
               ${
                 collapsed
-                  ? "h-10 justify-center"
+                  ? "justify-center px-2"
                   : "gap-3 px-3 py-2.5"
               }
             `}
@@ -300,11 +229,8 @@ function SuperAdminSidebar() {
 
             {!collapsed && (
               <>
-                <div className="flex-1 text-left">
-                  <p className="text-[12px] font-semibold">
-                    Logout
-                  </p>
-
+                <div className="min-w-0 flex-1 text-left">
+                  <p className="text-[12px] font-semibold">Logout</p>
                   <p className="mt-0.5 text-[9px] text-[#E58B8B]">
                     Sign out of your account
                   </p>

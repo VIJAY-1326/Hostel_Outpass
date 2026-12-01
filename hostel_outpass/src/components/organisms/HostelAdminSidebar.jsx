@@ -72,7 +72,7 @@ function HostelAdminSidebar() {
   ];
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
 
       {/* SIDEBAR */}
       <aside
@@ -114,7 +114,6 @@ function HostelAdminSidebar() {
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
-              {/* SECTION TITLE */}
               {!collapsed && (
                 <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
                   {group.title}
@@ -125,7 +124,6 @@ function HostelAdminSidebar() {
                 <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
               )}
 
-              {/* MENU ITEMS */}
               <div className="space-y-1">
 
                 {group.items.map((item) => {
@@ -154,12 +152,10 @@ function HostelAdminSidebar() {
                     >
                       {({ isActive }) => (
                         <>
-                          {/* ACTIVE INDICATOR */}
                           {isActive && (
                             <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#416FB5]" />
                           )}
 
-                          {/* ICON */}
                           <Icon
                             size={18}
                             strokeWidth={isActive ? 2.2 : 1.8}
@@ -173,21 +169,21 @@ function HostelAdminSidebar() {
                             `}
                           />
 
-                          {/* LABEL */}
                           {!collapsed && (
-                            <span className={`
-                              min-w-0 flex-1 truncate text-[12px]
-                              ${
-                                isActive
-                                  ? "font-bold text-[#123C78]"
-                                  : "font-medium text-[#475569]"
-                              }
-                            `}>
+                            <span
+                              className={`
+                                min-w-0 flex-1 truncate text-[12px]
+                                ${
+                                  isActive
+                                    ? "font-bold text-[#123C78]"
+                                    : "font-medium text-[#475569]"
+                                }
+                              `}
+                            >
                               {item.name}
                             </span>
                           )}
 
-                          {/* ARROW */}
                           {!collapsed && isActive && (
                             <ChevronRight
                               size={15}
@@ -206,19 +202,19 @@ function HostelAdminSidebar() {
 
         </nav>
 
-        {/* LOGOUT SECTION */}
-        <div className="shrink-0 border-t border-[#E8EDF4] p-3">
+        {/* LOGOUT - FIXED BOTTOM */}
+        <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
 
           <button
             type="button"
             title={collapsed ? "Logout" : undefined}
             className={`
-              flex w-full items-center rounded-lg
+              flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
               transition-colors duration-200 hover:bg-[#FDEEEE]
               ${
                 collapsed
-                  ? "h-10 justify-center"
+                  ? "justify-center px-2"
                   : "gap-3 px-3 py-2.5"
               }
             `}
@@ -229,7 +225,7 @@ function HostelAdminSidebar() {
 
             {!collapsed && (
               <>
-                <div className="flex-1 text-left">
+                <div className="min-w-0 flex-1 text-left">
                   <p className="text-[12px] font-semibold">
                     Logout
                   </p>
@@ -275,12 +271,14 @@ function HostelAdminSidebar() {
       </aside>
 
       {/* MAIN CONTENT */}
-      <main className="
-        min-w-0 min-h-0 flex-1 h-full
-        overflow-x-hidden overflow-y-auto
-        bg-[#F5F7FB]
-        p-5 md:p-7 lg:p-8
-      ">
+      <main
+        className="
+          min-w-0 min-h-0 flex-1 h-full
+          overflow-x-hidden overflow-y-auto
+          bg-[#F5F7FB]
+          p-5 md:p-7 lg:p-8
+        "
+      >
         <Outlet />
       </main>
 

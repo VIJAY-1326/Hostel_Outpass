@@ -4,40 +4,61 @@ import { NavLink, Outlet } from "react-router-dom";
 
 import {
   LayoutDashboard,
-  FilePlus,
+  FilePlus2,
   Clock,
   ClipboardCheck,
   QrCode,
   History,
   Headset,
-  UserCog,
+  Settings,
   ClockAlert,
-  ChartNoAxesCombined,
+  BarChart3,
+  UserRound,
   LogOut,
   ChevronRight,
+  Building2,
   PanelLeftClose,
   PanelLeftOpen,
-  Building2,
 } from "lucide-react";
 
 function StudentSidebar() {
   const [collapsed, setCollapsed] = useState(false);
 
-  const menuItems = [
-    { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
-    { name: "Apply for Outpass", path: "apply-for-outpass", icon: FilePlus },
-    { name: "Pending Requests", path: "pending-requests", icon: Clock },
-    { name: "Approved Outpasses", path: "approved-outpasses", icon: ClipboardCheck },
-    { name: "My QR Code", path: "my-qr-code", icon: QrCode },
-    { name: "Outpass & History", path: "history", icon: History },
-    { name: "Help & Support", path: "help-support", icon: Headset },
-    { name: "Account Settings", path: "account-settings", icon: UserCog },
-    { name: "Late Returns", path: "late-returns", icon: ClockAlert },
-    { name: "Reports", path: "reports", icon: ChartNoAxesCombined },
+  const menuGroups = [
+    {
+      title: "OVERVIEW",
+      items: [
+        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
+      ],
+    },
+    {
+      title: "OUTPASS MANAGEMENT",
+      items: [
+        { name: "Apply for Outpass", path: "apply-for-outpass", icon: FilePlus2 },
+        { name: "Pending Requests", path: "pending-requests", icon: Clock },
+        { name: "Approved Outpasses", path: "approved-outpasses", icon: ClipboardCheck },
+        { name: "My QR Code", path: "my-qr-code", icon: QrCode },
+        { name: "Outpass & History", path: "history", icon: History },
+      ],
+    },
+    {
+      title: "SUPPORT & REPORTS",
+      items: [
+        { name: "Help & Support", path: "help-support", icon: Headset },
+        { name: "Late Returns", path: "late-returns", icon: ClockAlert },
+        { name: "Reports", path: "reports", icon: BarChart3 },
+      ],
+    },
+    {
+      title: "ACCOUNT",
+      items: [
+        { name: "Account Settings", path: "account-settings", icon: Settings },
+      ],
+    },
   ];
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
 
       {/* SIDEBAR */}
       <aside
@@ -64,124 +85,122 @@ function StudentSidebar() {
           {!collapsed && (
             <div>
               <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
-                Student Panel
+                Student Portal
               </h2>
-
               <p className="mt-1 text-[9px] font-semibold tracking-[1.3px] text-[#94A3B8]">
-                MANAGEMENT PORTAL
+                HOSTEL MANAGEMENT
               </p>
             </div>
           )}
         </div>
 
-        {/* NAVIGATION - ONLY THIS SECTION SCROLLS */}
+        {/* NAVIGATION */}
         <nav className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 py-3">
 
-          {!collapsed && (
-            <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
-              STUDENT MENU
-            </p>
-          )}
+          {menuGroups.map((group) => (
+            <div key={group.title} className="mb-4">
 
-          {collapsed && (
-            <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
-          )}
+              {!collapsed && (
+                <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
+                  {group.title}
+                </p>
+              )}
 
-          <div className="space-y-1">
+              {collapsed && (
+                <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
+              )}
 
-            {menuItems.map((item) => {
-              const Icon = item.icon;
+              <div className="space-y-1">
 
-              return (
-                <NavLink
-                  key={item.path}
-                  to={`/student/${item.path}`}
-                  end
-                  title={collapsed ? item.name : undefined}
-                  className={({ isActive }) => `
-                    group relative flex w-full items-center
-                    rounded-lg transition-all duration-200
-                    ${
-                      collapsed
-                        ? "h-10 justify-center px-2"
-                        : "min-h-[42px] gap-3 px-3"
-                    }
-                    ${
-                      isActive
-                        ? "bg-[#EAF2FF] text-[#123C78] border border-[#DCE9FF]"
-                        : "border border-transparent text-[#475569] hover:bg-[#F7F9FC] hover:text-[#123C78]"
-                    }
-                  `}
-                >
-                  {({ isActive }) => (
-                    <>
+                {group.items.map((item) => {
+                  const Icon = item.icon;
 
-                      {/* ACTIVE INDICATOR */}
-                      {isActive && (
-                        <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#416FB5]" />
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={`/student/${item.path}`}
+                      end
+                      title={collapsed ? item.name : undefined}
+                      className={({ isActive }) => `
+                        group relative flex w-full items-center
+                        rounded-lg transition-all duration-200
+                        ${
+                          collapsed
+                            ? "h-10 justify-center px-2"
+                            : "min-h-[42px] gap-3 px-3"
+                        }
+                        ${
+                          isActive
+                            ? "bg-[#EAF2FF] text-[#123C78] border border-[#DCE9FF]"
+                            : "border border-transparent text-[#475569] hover:bg-[#F7F9FC] hover:text-[#123C78]"
+                        }
+                      `}
+                    >
+                      {({ isActive }) => (
+                        <>
+                          {isActive && (
+                            <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#416FB5]" />
+                          )}
+
+                          <Icon
+                            size={18}
+                            strokeWidth={isActive ? 2.2 : 1.8}
+                            className={`
+                              shrink-0 transition-colors duration-200
+                              ${
+                                isActive
+                                  ? "text-[#123C78]"
+                                  : "text-[#7B8798] group-hover:text-[#123C78]"
+                              }
+                            `}
+                          />
+
+                          {!collapsed && (
+                            <span
+                              className={`
+                                min-w-0 flex-1 truncate text-[12px]
+                                ${
+                                  isActive
+                                    ? "font-bold text-[#123C78]"
+                                    : "font-medium text-[#475569]"
+                                }
+                              `}
+                            >
+                              {item.name}
+                            </span>
+                          )}
+
+                          {!collapsed && isActive && (
+                            <ChevronRight
+                              size={15}
+                              className="text-[#416FB5]"
+                            />
+                          )}
+                        </>
                       )}
+                    </NavLink>
+                  );
+                })}
 
-                      {/* ICON */}
-                      <Icon
-                        size={18}
-                        strokeWidth={isActive ? 2.2 : 1.8}
-                        className={`
-                          shrink-0 transition-colors duration-200
-                          ${
-                            isActive
-                              ? "text-[#123C78]"
-                              : "text-[#7B8798] group-hover:text-[#123C78]"
-                          }
-                        `}
-                      />
-
-                      {/* MENU LABEL */}
-                      {!collapsed && (
-                        <span
-                          className={`
-                            min-w-0 flex-1 truncate text-[12px]
-                            ${
-                              isActive
-                                ? "font-bold text-[#123C78]"
-                                : "font-medium text-[#475569]"
-                            }
-                          `}
-                        >
-                          {item.name}
-                        </span>
-                      )}
-
-                      {/* ACTIVE ARROW */}
-                      {!collapsed && isActive && (
-                        <ChevronRight
-                          size={15}
-                          className="text-[#416FB5]"
-                        />
-                      )}
-
-                    </>
-                  )}
-                </NavLink>
-              );
-            })}
-
-          </div>
+              </div>
+            </div>
+          ))}
 
         </nav>
 
-        {/* LOGOUT SECTION - FIXED BOTTOM */}
-        <div className="shrink-0 border-t border-[#E8EDF4] p-3">
+        {/* LOGOUT - FIXED BOTTOM */}
+        <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
 
           <button
             type="button"
             title={collapsed ? "Logout" : undefined}
             className={`
-              flex w-full items-center rounded-lg
+              flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
               transition-colors duration-200 hover:bg-[#FDEEEE]
               ${
                 collapsed
-                  ? "h-10 justify-center"
+                  ? "justify-center px-2"
                   : "gap-3 px-3 py-2.5"
               }
             `}
@@ -192,11 +211,8 @@ function StudentSidebar() {
 
             {!collapsed && (
               <>
-                <div className="flex-1 text-left">
-                  <p className="text-[12px] font-semibold">
-                    Logout
-                  </p>
-
+                <div className="min-w-0 flex-1 text-left">
+                  <p className="text-[12px] font-semibold">Logout</p>
                   <p className="mt-0.5 text-[9px] text-[#E58B8B]">
                     Sign out of your account
                   </p>
@@ -239,12 +255,14 @@ function StudentSidebar() {
       </aside>
 
       {/* MAIN CONTENT */}
-      <main className="
-        min-w-0 min-h-0 flex-1 h-full
-        overflow-x-hidden overflow-y-auto
-        bg-[#F5F7FB]
-        p-5 md:p-7 lg:p-8
-      ">
+      <main
+        className="
+          min-w-0 min-h-0 flex-1 h-full
+          overflow-x-hidden overflow-y-auto
+          bg-[#F5F7FB]
+          p-5 md:p-7 lg:p-8
+        "
+      >
         <Outlet />
       </main>
 
