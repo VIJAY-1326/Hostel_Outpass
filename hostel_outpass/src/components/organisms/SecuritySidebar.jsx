@@ -1,18 +1,6 @@
 
 import { useState } from "react";
-
-import SecurityDashboard from "../../pages/security/SecurityDashboard";
-import ScanQRCode from "../../pages/security/ScanQRCode";
-import ManualQRReference from "../../pages/security/ManualQRReference";
-import CheckOutRecords from "../../pages/security/CheckOutRecords";
-import CheckInRecords from "../../pages/security/CheckInRecords";
-import RecentTransactions from "../../pages/security/RecentTransactions";
-import LateReturns from "../../pages/security/LateReturns";
-import TransactionSearch from "../../pages/security/TransactionSearch";
-import MyProfile from "../../pages/security/MyProfile";
-import Reports from "../../pages/security/Reports";
-import OutpassHistory from "../../pages/security/OutpassHistory";
-import AccountSettings from "../../pages/security/AccountSettings";
+import { NavLink, Outlet } from "react-router-dom";
 
 import {
   LayoutDashboard,
@@ -31,291 +19,315 @@ import {
   ChevronRight,
   Building2,
   PanelLeftClose,
-  PanelLeftOpen
+  PanelLeftOpen,
 } from "lucide-react";
 
 function SecuritySidebar() {
-  const [activeMenu, setActiveMenu] = useState("Dashboard");
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
-  const menuItems = [
-    { name: "Dashboard", icon: LayoutDashboard },
-    { name: "Scan QR Code", icon: QrCode },
-    { name: "Manual QR Reference", icon: Keyboard },
-    { name: "Check-Out Records", icon: ClockArrowUp },
-    { name: "Check-In Records", icon: ClockArrowDown },
-    { name: "Recent Transactions", icon: ArrowLeftRight },
-    { name: "Late Returns", icon: ClockAlert },
-    { name: "Transaction Search", icon: Search },
-    { name: "My Profile", icon: UserRound },
-    { name: "Reports", icon: ChartNoAxesCombined },
-    { name: "Outpass History", icon: History },
-    { name: "Account Settings", icon: Settings }
+  const menuGroups = [
+    {
+      title: "OVERVIEW",
+      items: [
+        {
+          name: "Dashboard",
+          path: "dashboard",
+          icon: LayoutDashboard,
+        },
+      ],
+    },
+    {
+      title: "QR CODE MANAGEMENT",
+      items: [
+        {
+          name: "Scan QR Code",
+          path: "scan-qr-code",
+          icon: QrCode,
+        },
+        {
+          name: "Manual QR Reference",
+          path: "manual-qr-reference",
+          icon: Keyboard,
+        },
+      ],
+    },
+    {
+      title: "GATE MANAGEMENT",
+      items: [
+        {
+          name: "Check-Out Records",
+          path: "check-out-records",
+          icon: ClockArrowUp,
+        },
+        {
+          name: "Check-In Records",
+          path: "check-in-records",
+          icon: ClockArrowDown,
+        },
+        {
+          name: "Recent Transactions",
+          path: "recent-transactions",
+          icon: ArrowLeftRight,
+        },
+        {
+          name: "Late Returns",
+          path: "late-returns",
+          icon: ClockAlert,
+        },
+        {
+          name: "Transaction Search",
+          path: "transaction-search",
+          icon: Search,
+        },
+      ],
+    },
+    {
+      title: "REPORTS & HISTORY",
+      items: [
+        {
+          name: "Reports",
+          path: "reports",
+          icon: ChartNoAxesCombined,
+        },
+        {
+          name: "Outpass History",
+          path: "outpass-history",
+          icon: History,
+        },
+      ],
+    },
+    {
+      title: "ACCOUNT",
+      items: [
+        {
+          name: "My Profile",
+          path: "profile",
+          icon: UserRound,
+        },
+        {
+          name: "Account Settings",
+          path: "settings",
+          icon: Settings,
+        },
+      ],
+    },
   ];
 
   return (
-    <div className="flex h-[calc(100vh-64px)] overflow-hidden bg-[#f5f8fd]">
+    <div className="flex h-screen w-full overflow-hidden bg-[#F5F7FB]">
 
-      {/* SIDEBAR WRAPPER */}
-      <div
+      {/* SIDEBAR */}
+      <aside
         className={`
-          relative z-30 shrink-0 h-full
+          relative z-30 flex h-full shrink-0 flex-col
+          bg-white border-r border-[#E8EDF4]
           transition-all duration-300 ease-in-out
-          ${isCollapsed ? "w-20" : "w-72 md:w-80"}
+          ${collapsed ? "w-[76px]" : "w-[260px]"}
         `}
       >
 
-        {/* SIDEBAR */}
-        <aside
-          className="
-            relative bg-white border-r border-[#e5ebf5]
-            flex flex-col h-full min-h-0
-            overflow-hidden shadow-sm
-          "
+        {/* BRAND HEADER */}
+        <div
+          className={`
+            flex h-[76px] shrink-0 items-center
+            border-b border-[#F0F2F6]
+            ${collapsed ? "justify-center" : "gap-3 px-5"}
+          `}
         >
-
-          {/* HEADER - FIXED */}
-          <div
-            className={`
-              relative z-20 shrink-0 bg-white
-              py-6 transition-shadow duration-300
-              ${isCollapsed ? "px-3" : "px-5"}
-              ${
-                isScrolled
-                  ? "shadow-[0_8px_18px_-8px_rgba(15,45,90,0.25)]"
-                  : ""
-              }
-            `}
-          >
-
-            <div
-              className={`flex items-center gap-3 ${
-                isCollapsed ? "justify-center" : ""
-              }`}
-            >
-
-              {/* LOGO */}
-              <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-50 flex items-center justify-center">
-                <Building2
-                  size={25}
-                  className="text-[#09428f]"
-                  strokeWidth={2}
-                />
-              </div>
-
-              {/* BRANDING */}
-              {!isCollapsed && (
-                <div className="min-w-0">
-                  <h2 className="text-xl font-bold text-[#123c78] whitespace-nowrap">
-                    Security Panel
-                  </h2>
-
-                  <p className="text-[10px] font-medium text-gray-400 mt-1 tracking-wide whitespace-nowrap">
-                    HOSTEL MANAGEMENT PORTAL
-                  </p>
-                </div>
-              )}
-
-            </div>
-
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#123C78]">
+            <Building2 size={22} strokeWidth={2} />
           </div>
 
-          {/* MENU ITEMS - ONLY SCROLLABLE */}
-          <nav
-            onScroll={(e) => {
-              setIsScrolled(e.currentTarget.scrollTop > 0);
-            }}
-            className={`
-              flex-1 min-h-0 overflow-y-auto overflow-x-hidden
-              py-5 space-y-3
-              ${isCollapsed ? "px-2" : "px-3"}
-            `}
-          >
+          {!collapsed && (
+            <div>
+              <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
+                Security Panel
+              </h2>
 
-            {menuItems.map((item) => {
+              <p className="mt-1 text-[9px] font-semibold tracking-[1.3px] text-[#94A3B8]">
+                MANAGEMENT PORTAL
+              </p>
+            </div>
+          )}
+        </div>
 
-              const Icon = item.icon;
-              const isActive = activeMenu === item.name;
+        {/* NAVIGATION */}
+        <nav className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 py-3">
 
-              return (
-                <div key={item.name}>
+          {menuGroups.map((group) => (
+            <div key={group.title} className="mb-4">
 
-                  {/* MENU ITEMS */}
-                  <div className="space-y-1.5">
+              {/* SECTION TITLE */}
+              {!collapsed && (
+                <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
+                  {group.title}
+                </p>
+              )}
 
-                    <button
-                      title={isCollapsed ? item.name : ""}
-                      onClick={() => setActiveMenu(item.name)}
-                      className={`
-                        relative w-full flex items-center
-                        rounded-xl py-3 text-[13px] font-semibold
-                        transition-all duration-200 group
+              {collapsed && (
+                <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
+              )}
+
+              {/* MENU ITEMS */}
+              <div className="space-y-1">
+
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={`/security/${item.path}`}
+                      end
+                      title={collapsed ? item.name : undefined}
+                      className={({ isActive }) => `
+                        group relative flex w-full items-center
+                        rounded-lg transition-all duration-200
                         ${
-                          isCollapsed
-                            ? "justify-center px-2"
-                            : "gap-3 px-3 text-left"
+                          collapsed
+                            ? "h-10 justify-center px-2"
+                            : "min-h-[42px] gap-3 px-3"
                         }
                         ${
                           isActive
-                            ? "bg-[#09428f] text-white shadow-md shadow-blue-900/15"
-                            : "text-gray-600 hover:bg-blue-50 hover:text-[#09428f]"
+                            ? "bg-[#EAF2FF] text-[#123C78] border border-[#DCE9FF]"
+                            : "border border-transparent text-[#475569] hover:bg-[#F7F9FC] hover:text-[#123C78]"
                         }
                       `}
                     >
+                      {({ isActive }) => (
+                        <>
+                          {/* ACTIVE INDICATOR */}
+                          {isActive && (
+                            <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#416FB5]" />
+                          )}
 
-                      {/* ACTIVE INDICATOR */}
-                      {isActive && (
-                        <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-white" />
+                          {/* ICON */}
+                          <Icon
+                            size={18}
+                            strokeWidth={isActive ? 2.2 : 1.8}
+                            className={`
+                              shrink-0 transition-colors duration-200
+                              ${
+                                isActive
+                                  ? "text-[#123C78]"
+                                  : "text-[#7B8798] group-hover:text-[#123C78]"
+                              }
+                            `}
+                          />
+
+                          {/* LABEL */}
+                          {!collapsed && (
+                            <span
+                              className={`
+                                min-w-0 flex-1 truncate text-[12px]
+                                ${
+                                  isActive
+                                    ? "font-bold text-[#123C78]"
+                                    : "font-medium text-[#475569]"
+                                }
+                              `}
+                            >
+                              {item.name}
+                            </span>
+                          )}
+
+                          {/* ACTIVE ARROW */}
+                          {!collapsed && isActive && (
+                            <ChevronRight
+                              size={15}
+                              className="text-[#416FB5]"
+                            />
+                          )}
+                        </>
                       )}
+                    </NavLink>
+                  );
+                })}
 
-                      {/* ICON */}
-                      <Icon
-                        size={20}
-                        strokeWidth={isActive ? 2.4 : 1.9}
-                        className={`
-                          shrink-0 transition-colors
-                          ${
-                            isActive
-                              ? "text-white"
-                              : "text-gray-500 group-hover:text-[#09428f]"
-                          }
-                        `}
-                      />
+              </div>
+            </div>
+          ))}
 
-                      {/* MENU NAME */}
-                      {!isCollapsed && (
-                        <span className="flex-1 whitespace-nowrap">
-                          {item.name}
-                        </span>
-                      )}
+        </nav>
 
-                      {/* ACTIVE ARROW */}
-                      {isActive && !isCollapsed && (
-                        <ChevronRight size={16} />
-                      )}
+        {/* LOGOUT SECTION - FIXED BOTTOM */}
+        <div className="shrink-0 border-t border-[#E8EDF4] p-3">
 
-                    </button>
-
-                  </div>
-
-                </div>
-              );
-            })}
-
-          </nav>
-
-          {/* LOGOUT - FIXED BOTTOM */}
-          <div
+          <button
+            type="button"
+            title={collapsed ? "Logout" : undefined}
             className={`
-              shrink-0 bg-white border-t border-[#edf0f5]
-              py-4
-              ${isCollapsed ? "px-2" : "px-3"}
+              flex w-full items-center rounded-lg
+              bg-[#FFF7F7] text-[#DC5555]
+              transition-colors duration-200 hover:bg-[#FDEEEE]
+              ${
+                collapsed
+                  ? "h-10 justify-center"
+                  : "gap-3 px-3 py-2.5"
+              }
             `}
           >
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FDE8E8]">
+              <LogOut size={17} />
+            </div>
 
-            <button
-              title={isCollapsed ? "Logout" : ""}
-              className={`
-                w-full flex items-center rounded-xl
-                text-red-500 bg-[#fff7f7]
-                hover:bg-[#feecec]
-                transition-all duration-200 group
-                ${
-                  isCollapsed
-                    ? "justify-center p-3"
-                    : "gap-3 px-3 py-3"
-                }
-              `}
-            >
+            {!collapsed && (
+              <>
+                <div className="flex-1 text-left">
+                  <p className="text-[12px] font-semibold">
+                    Logout
+                  </p>
 
-              <div className="w-9 h-9 shrink-0 rounded-lg bg-red-100 flex items-center justify-center group-hover:bg-red-200 transition-all">
-                <LogOut size={19} strokeWidth={2} />
-              </div>
+                  <p className="mt-0.5 text-[9px] text-[#E58B8B]">
+                    Sign out of your account
+                  </p>
+                </div>
 
-              {!isCollapsed && (
-                <>
-                  <div className="flex-1 text-left">
-                    <p className="text-sm font-bold">
-                      Logout
-                    </p>
+                <ChevronRight size={15} />
+              </>
+            )}
+          </button>
 
-                    <p className="text-[10px] text-red-400 mt-0.5">
-                      Sign out of your account
-                    </p>
-                  </div>
-
-                  <ChevronRight
-                    size={16}
-                    className="text-red-300 group-hover:translate-x-1 transition-transform"
-                  />
-                </>
-              )}
-
-            </button>
-
-          </div>
-
-        </aside>
-
-        {/* TOGGLE BUTTON - OUTSIDE SIDEBAR EDGE */}
-        <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-          aria-label={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-          className="
-            absolute top-7 -right-4 z-50
-            w-8 h-8 rounded-full
-            bg-white border border-blue-200
-            shadow-md
-            flex items-center justify-center
-            text-[#09428f]
-            hover:bg-blue-50 hover:shadow-lg
-            transition-all duration-200
-          "
-        >
-
-          {isCollapsed ? (
-            <PanelLeftOpen size={17} />
-          ) : (
-            <PanelLeftClose size={17} />
+          {!collapsed && (
+            <p className="mt-3 text-center text-[9px] text-[#94A3B8]">
+              Hostel Outpass Management System
+            </p>
           )}
 
+        </div>
+
+        {/* COLLAPSE BUTTON */}
+        <button
+          type="button"
+          onClick={() => setCollapsed(!collapsed)}
+          title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          className="
+            absolute -right-3 top-7 z-50
+            flex h-7 w-7 items-center justify-center
+            rounded-full border border-[#E2E8F0]
+            bg-white text-[#123C78]
+            shadow-sm transition-colors
+            hover:bg-[#EEF4FF]
+          "
+        >
+          {collapsed ? (
+            <PanelLeftOpen size={15} />
+          ) : (
+            <PanelLeftClose size={15} />
+          )}
         </button>
 
-      </div>
+      </aside>
 
       {/* MAIN CONTENT */}
       <main className="
-        flex-1 min-w-0 min-h-0 h-full
-        overflow-y-auto overflow-x-hidden
-        p-6 md:p-10
+        min-w-0 min-h-0 flex-1 h-full
+        overflow-x-hidden overflow-y-auto
+        bg-[#F5F7FB]
+        p-5 md:p-7 lg:p-8
       ">
-
-        {activeMenu === "Dashboard" && <SecurityDashboard />}
-
-        {activeMenu === "Scan QR Code" && <ScanQRCode />}
-
-        {activeMenu === "Manual QR Reference" && <ManualQRReference />}
-
-        {activeMenu === "Check-Out Records" && <CheckOutRecords />}
-
-        {activeMenu === "Check-In Records" && <CheckInRecords />}
-
-        {activeMenu === "Recent Transactions" && <RecentTransactions />}
-
-        {activeMenu === "Late Returns" && <LateReturns />}
-
-        {activeMenu === "Transaction Search" && <TransactionSearch />}
-
-        {activeMenu === "My Profile" && <MyProfile />}
-
-        {activeMenu === "Reports" && <Reports />}
-
-        {activeMenu === "Outpass History" && <OutpassHistory />}
-
-        {activeMenu === "Account Settings" && <AccountSettings />}
-
+        <Outlet />
       </main>
 
     </div>
