@@ -1,9 +1,834 @@
-function AduitLogs() {
+
+import React, { useMemo, useState } from "react";
+import {
+  Search,
+  Download,
+  Eye,
+  X,
+  Activity,
+  CheckCircle,
+  XCircle,
+  Clock,
+  Filter,
+  RefreshCw,
+  ChevronLeft,
+  ChevronRight,
+  ShieldCheck,
+  User,
+  Calendar,
+  Monitor,
+  Globe,
+  FileText,
+} from "lucide-react";
+
+const initialLogs = [
+  {
+    id: "LOG-2026-001",
+    user: "Vijay Kumar",
+    email: "vijay.admin@example.com",
+    role: "Super Admin",
+    action: "Created User",
+    module: "User Management",
+    description: "Created a new hostel administrator account.",
+    target: "ADM-2026-001",
+    date: "01 Dec 2026",
+    time: "10:30:15 AM",
+    ip: "192.168.1.101",
+    device: "Chrome / Windows",
+    status: "Success",
+  },
+  {
+    id: "LOG-2026-002",
+    user: "Ramesh Kumar",
+    email: "ramesh.admin@example.com",
+    role: "Hostel Admin",
+    action: "Approved Outpass",
+    module: "Outpass Management",
+    description: "Approved student outpass after OTP verification.",
+    target: "OP-2026-001",
+    date: "01 Dec 2026",
+    time: "10:15:20 AM",
+    ip: "192.168.1.102",
+    device: "Chrome / Windows",
+    status: "Success",
+  },
+  {
+    id: "LOG-2026-003",
+    user: "Suresh Rao",
+    email: "suresh.care@example.com",
+    role: "Caretaker",
+    action: "OTP Verification",
+    module: "OTP Management",
+    description: "OTP verification attempt failed.",
+    target: "OP-2026-003",
+    date: "01 Dec 2026",
+    time: "09:45:10 AM",
+    ip: "192.168.1.103",
+    device: "Chrome / Android",
+    status: "Failed",
+  },
+  {
+    id: "LOG-2026-004",
+    user: "Security Staff 01",
+    email: "security01@example.com",
+    role: "Security Staff",
+    action: "Student Check-Out",
+    module: "Gate Management",
+    description: "Recorded student departure through Main Gate.",
+    target: "OP-2026-002",
+    date: "01 Dec 2026",
+    time: "09:20:00 AM",
+    ip: "192.168.1.104",
+    device: "Chrome / Android",
+    status: "Success",
+  },
+  {
+    id: "LOG-2026-005",
+    user: "Ananya Sharma",
+    email: "ananya.student@example.com",
+    role: "Student",
+    action: "Applied Outpass",
+    module: "Outpass Management",
+    description: "Submitted a new outpass request.",
+    target: "OP-2026-004",
+    date: "01 Dec 2026",
+    time: "08:55:35 AM",
+    ip: "192.168.1.105",
+    device: "Chrome / Android",
+    status: "Success",
+  },
+  {
+    id: "LOG-2026-006",
+    user: "Vijay Kumar",
+    email: "vijay.admin@example.com",
+    role: "Super Admin",
+    action: "Updated Hostel",
+    module: "Hostel Management",
+    description: "Updated hostel block information.",
+    target: "BLK-2026-002",
+    date: "30 Nov 2026",
+    time: "04:10:12 PM",
+    ip: "192.168.1.101",
+    device: "Chrome / Windows",
+    status: "Success",
+  },
+  {
+    id: "LOG-2026-007",
+    user: "Security Staff 02",
+    email: "security02@example.com",
+    role: "Security Staff",
+    action: "QR Scan",
+    module: "QR Management",
+    description: "QR code scan failed because the code was expired.",
+    target: "QR-2026-005",
+    date: "30 Nov 2026",
+    time: "03:45:00 PM",
+    ip: "192.168.1.106",
+    device: "Chrome / Android",
+    status: "Failed",
+  },
+  {
+    id: "LOG-2026-008",
+    user: "Ramesh Kumar",
+    email: "ramesh.admin@example.com",
+    role: "Hostel Admin",
+    action: "Updated Student",
+    module: "Student Management",
+    description: "Updated student contact information.",
+    target: "STU-2026-010",
+    date: "30 Nov 2026",
+    time: "02:20:15 PM",
+    ip: "192.168.1.102",
+    device: "Chrome / Windows",
+    status: "Success",
+  },
+  {
+    id: "LOG-2026-009",
+    user: "Suresh Rao",
+    email: "suresh.care@example.com",
+    role: "Caretaker",
+    action: "Rejected Outpass",
+    module: "Outpass Management",
+    description: "Rejected an outpass request due to incomplete details.",
+    target: "OP-2026-008",
+    date: "30 Nov 2026",
+    time: "01:15:40 PM",
+    ip: "192.168.1.103",
+    device: "Chrome / Windows",
+    status: "Success",
+  },
+  {
+    id: "LOG-2026-010",
+    user: "Security Staff 01",
+    email: "security01@example.com",
+    role: "Security Staff",
+    action: "Student Check-In",
+    module: "Gate Management",
+    description: "Recorded student return at the Main Gate.",
+    target: "OP-2026-006",
+    date: "30 Nov 2026",
+    time: "12:30:00 PM",
+    ip: "192.168.1.104",
+    device: "Chrome / Android",
+    status: "Success",
+  },
+];
+
+const statusStyles = {
+  Success: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  Failed: "bg-red-50 text-red-700 border-red-200",
+};
+
+export default function AuditLogs() {
+  const [logs] = useState(initialLogs);
+  const [search, setSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState("All");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [moduleFilter, setModuleFilter] = useState("All");
+  const [selectedLog, setSelectedLog] = useState(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const pageSize = 6;
+
+  const filteredLogs = useMemo(() => {
+    const query = search.toLowerCase().trim();
+
+    return logs.filter((log) => {
+      const matchesSearch =
+        log.id.toLowerCase().includes(query) ||
+        log.user.toLowerCase().includes(query) ||
+        log.email.toLowerCase().includes(query) ||
+        log.action.toLowerCase().includes(query) ||
+        log.module.toLowerCase().includes(query) ||
+        log.target.toLowerCase().includes(query);
+
+      const matchesRole =
+        roleFilter === "All" || log.role === roleFilter;
+
+      const matchesStatus =
+        statusFilter === "All" || log.status === statusFilter;
+
+      const matchesModule =
+        moduleFilter === "All" || log.module === moduleFilter;
+
+      return (
+        matchesSearch &&
+        matchesRole &&
+        matchesStatus &&
+        matchesModule
+      );
+    });
+  }, [logs, search, roleFilter, statusFilter, moduleFilter]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredLogs.length / pageSize)
+  );
+
+  const paginatedLogs = filteredLogs.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
+
+  const stats = [
+    {
+      title: "Total Activities",
+      value: logs.length,
+      icon: Activity,
+      color: "bg-blue-50 text-blue-600",
+    },
+    {
+      title: "Successful Actions",
+      value: logs.filter((log) => log.status === "Success").length,
+      icon: CheckCircle,
+      color: "bg-emerald-50 text-emerald-600",
+    },
+    {
+      title: "Failed Actions",
+      value: logs.filter((log) => log.status === "Failed").length,
+      icon: XCircle,
+      color: "bg-red-50 text-red-600",
+    },
+    {
+      title: "Today's Logs",
+      value: logs.filter((log) => log.date === "01 Dec 2026").length,
+      icon: Clock,
+      color: "bg-amber-50 text-amber-600",
+    },
+  ];
+
+  const exportCSV = () => {
+    if (filteredLogs.length === 0) {
+      alert("No records available to export.");
+      return;
+    }
+
+    const headers = [
+      "Log ID",
+      "User",
+      "Email",
+      "Role",
+      "Action",
+      "Module",
+      "Description",
+      "Target",
+      "Date",
+      "Time",
+      "IP Address",
+      "Device",
+      "Status",
+    ];
+
+    const escapeCSV = (value) =>
+      `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+    const rows = filteredLogs.map((log) => [
+      log.id,
+      log.user,
+      log.email,
+      log.role,
+      log.action,
+      log.module,
+      log.description,
+      log.target,
+      log.date,
+      log.time,
+      log.ip,
+      log.device,
+      log.status,
+    ]);
+
+    const csvContent = [
+      headers.map(escapeCSV).join(","),
+      ...rows.map((row) => row.map(escapeCSV).join(",")),
+    ].join("\r\n");
+
+    const blob = new Blob(["\uFEFF" + csvContent], {
+      type: "text/csv;charset=utf-8;",
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "system-audit-logs.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const resetFilters = () => {
+    setSearch("");
+    setRoleFilter("All");
+    setStatusFilter("All");
+    setModuleFilter("All");
+    setCurrentPage(1);
+  };
+
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">Audit Logs Page</h1>
+    <div className="min-h-screen bg-[#F5F7FB] p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto max-w-7xl space-y-6">
+
+        {/* Header */}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div className="flex items-center gap-2 text-sm text-slate-500">
+              <span>Super Admin</span>
+              <span>/</span>
+              <span className="text-[#123C78]">Audit Logs</span>
+            </div>
+
+            <h1 className="mt-2 text-2xl font-bold text-slate-800">
+              System Audit Logs
+            </h1>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Track user activities, administrative actions and system events.
+            </p>
+          </div>
+
+          <button
+            onClick={exportCSV}
+            className="flex items-center justify-center gap-2 rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d2e5e]"
+          >
+            <Download size={17} />
+            Export CSV
+          </button>
+        </div>
+
+        {/* Statistics */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map((stat) => {
+            const Icon = stat.icon;
+
+            return (
+              <div
+                key={stat.title}
+                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-slate-500">
+                      {stat.title}
+                    </p>
+                    <h2 className="mt-2 text-2xl font-bold text-slate-800">
+                      {stat.value}
+                    </h2>
+                  </div>
+
+                  <div className={`rounded-xl p-3 ${stat.color}`}>
+                    <Icon size={22} />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Audit Logs Table */}
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+
+          <div className="flex flex-col gap-4 border-b border-slate-200 p-5 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="font-semibold text-slate-800">
+                Activity History
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Review recorded system activities and user actions.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="relative">
+                <Search
+                  size={17}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  placeholder="Search user, action, log ID..."
+                  className="w-full rounded-lg border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#123C78] sm:w-72"
+                />
+              </div>
+
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              >
+                <Filter size={16} />
+                Filters
+              </button>
+            </div>
+          </div>
+
+          {showFilters && (
+            <div className="grid grid-cols-1 gap-4 border-b border-slate-200 bg-slate-50 p-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-600">
+                  User Role
+                </label>
+
+                <select
+                  value={roleFilter}
+                  onChange={(e) => {
+                    setRoleFilter(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                >
+                  <option value="All">All Roles</option>
+                  <option value="Super Admin">Super Admin</option>
+                  <option value="Hostel Admin">Hostel Admin</option>
+                  <option value="Caretaker">Caretaker</option>
+                  <option value="Security Staff">Security Staff</option>
+                  <option value="Student">Student</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-600">
+                  Activity Status
+                </label>
+
+                <select
+                  value={statusFilter}
+                  onChange={(e) => {
+                    setStatusFilter(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                >
+                  <option value="All">All Statuses</option>
+                  <option value="Success">Success</option>
+                  <option value="Failed">Failed</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-slate-600">
+                  Module
+                </label>
+
+                <select
+                  value={moduleFilter}
+                  onChange={(e) => {
+                    setModuleFilter(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                >
+                  <option value="All">All Modules</option>
+                  <option value="User Management">User Management</option>
+                  <option value="Outpass Management">Outpass Management</option>
+                  <option value="OTP Management">OTP Management</option>
+                  <option value="Gate Management">Gate Management</option>
+                  <option value="Hostel Management">Hostel Management</option>
+                  <option value="QR Management">QR Management</option>
+                  <option value="Student Management">Student Management</option>
+                </select>
+              </div>
+
+              <div className="flex items-end">
+                <button
+                  onClick={resetFilters}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                >
+                  <RefreshCw size={15} />
+                  Reset Filters
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[1100px] text-left">
+              <thead className="bg-slate-50">
+                <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
+                  <th className="px-5 py-4 font-semibold">Log ID</th>
+                  <th className="px-5 py-4 font-semibold">User</th>
+                  <th className="px-5 py-4 font-semibold">Action</th>
+                  <th className="px-5 py-4 font-semibold">Module</th>
+                  <th className="px-5 py-4 font-semibold">Date & Time</th>
+                  <th className="px-5 py-4 font-semibold">Status</th>
+                  <th className="px-5 py-4 text-center font-semibold">Action</th>
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-slate-100">
+                {paginatedLogs.map((log) => (
+                  <tr
+                    key={log.id}
+                    className="transition hover:bg-slate-50"
+                  >
+                    <td className="px-5 py-4">
+                      <span className="text-sm font-semibold text-[#123C78]">
+                        {log.id}
+                      </span>
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <p className="text-sm font-semibold text-slate-800">
+                        {log.user}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {log.role}
+                      </p>
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <p className="text-sm font-medium text-slate-700">
+                        {log.action}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {log.target}
+                      </p>
+                    </td>
+
+                    <td className="px-5 py-4 text-sm text-slate-600">
+                      {log.module}
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <p className="text-sm text-slate-700">
+                        {log.date}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {log.time}
+                      </p>
+                    </td>
+
+                    <td className="px-5 py-4">
+                      <span
+                        className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[log.status]}`}
+                      >
+                        {log.status}
+                      </span>
+                    </td>
+
+                    <td className="px-5 py-4 text-center">
+                      <button
+                        onClick={() => setSelectedLog(log)}
+                        title="View Details"
+                        className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-[#123C78] hover:bg-blue-50 hover:text-[#123C78]"
+                      >
+                        <Eye size={17} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+
+                {paginatedLogs.length === 0 && (
+                  <tr>
+                    <td colSpan="7" className="px-5 py-12 text-center">
+                      <Activity
+                        size={35}
+                        className="mx-auto mb-3 text-slate-300"
+                      />
+                      <p className="font-medium text-slate-600">
+                        No audit logs found
+                      </p>
+                      <p className="mt-1 text-sm text-slate-400">
+                        Try changing your search or filters.
+                      </p>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Pagination */}
+          <div className="flex flex-col gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate-500">
+              Showing{" "}
+              <span className="font-semibold text-slate-700">
+                {filteredLogs.length === 0
+                  ? 0
+                  : (currentPage - 1) * pageSize + 1}
+              </span>
+              {" "}to{" "}
+              <span className="font-semibold text-slate-700">
+                {Math.min(currentPage * pageSize, filteredLogs.length)}
+              </span>
+              {" "}of{" "}
+              <span className="font-semibold text-slate-700">
+                {filteredLogs.length}
+              </span>
+              {" "}records
+            </p>
+
+            <div className="flex items-center gap-2">
+              <button
+                disabled={currentPage === 1}
+                onClick={() =>
+                  setCurrentPage((p) => Math.max(1, p - 1))
+                }
+                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronLeft size={17} />
+              </button>
+
+              <span className="px-3 text-sm font-medium text-slate-600">
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                disabled={currentPage >= totalPages}
+                onClick={() =>
+                  setCurrentPage((p) => Math.min(totalPages, p + 1))
+                }
+                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronRight size={17} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-slate-400">
+          Demo interface only. These sample audit logs are not connected to
+          a live audit service. Production audit logs should be recorded
+          securely on the server and should not be editable by users.
+        </p>
+      </div>
+
+      {/* Details Modal */}
+      {selectedLog && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-xl">
+
+            <div className="flex items-center justify-between border-b border-slate-200 p-5">
+              <div>
+                <h2 className="font-bold text-slate-800">
+                  Activity Details
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  {selectedLog.id}
+                </p>
+              </div>
+
+              <button
+                onClick={() => setSelectedLog(null)}
+                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="space-y-5 p-5">
+
+              {/* Status */}
+              <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4">
+                <div className="flex items-center gap-3">
+                  <div className="rounded-lg bg-blue-100 p-2.5 text-[#123C78]">
+                    <ShieldCheck size={22} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-800">
+                      Activity Status
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Recorded system event
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[selectedLog.status]}`}
+                >
+                  {selectedLog.status}
+                </span>
+              </div>
+
+              {/* User Information */}
+              <div>
+                <h3 className="mb-3 text-sm font-semibold text-slate-800">
+                  User Information
+                </h3>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg border border-slate-200 p-3">
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <User size={14} />
+                      User Name
+                    </div>
+                    <p className="mt-2 text-sm font-medium text-slate-700">
+                      {selectedLog.user}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg border border-slate-200 p-3">
+                    <p className="text-xs text-slate-500">Role</p>
+                    <p className="mt-2 text-sm font-medium text-slate-700">
+                      {selectedLog.role}
+                    </p>
+                  </div>
+
+                  <div className="col-span-full rounded-lg border border-slate-200 p-3">
+                    <p className="text-xs text-slate-500">Email Address</p>
+                    <p className="mt-2 break-all text-sm font-medium text-slate-700">
+                      {selectedLog.email}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Activity Information */}
+              <div>
+                <h3 className="mb-3 text-sm font-semibold text-slate-800">
+                  Activity Information
+                </h3>
+
+                <div className="space-y-3 rounded-xl border border-slate-200 p-4">
+                  {[
+                    ["Action", selectedLog.action],
+                    ["Module", selectedLog.module],
+                    ["Target Reference", selectedLog.target],
+                    ["Log ID", selectedLog.id],
+                  ].map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="flex justify-between gap-3 text-sm"
+                    >
+                      <span className="text-slate-500">{label}</span>
+                      <span className="text-right font-medium text-slate-700">
+                        {value}
+                      </span>
+                    </div>
+                  ))}
+
+                  <div className="border-t border-slate-100 pt-3">
+                    <p className="text-xs text-slate-500">Description</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-700">
+                      {selectedLog.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Time and Device */}
+              <div>
+                <h3 className="mb-3 text-sm font-semibold text-slate-800">
+                  Time & Device Information
+                </h3>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg border border-slate-200 p-3">
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <Calendar size={14} />
+                      Date & Time
+                    </div>
+                    <p className="mt-2 text-sm font-medium text-slate-700">
+                      {selectedLog.date}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {selectedLog.time}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg border border-slate-200 p-3">
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <Monitor size={14} />
+                      Device
+                    </div>
+                    <p className="mt-2 text-sm font-medium text-slate-700">
+                      {selectedLog.device}
+                    </p>
+                  </div>
+
+                  <div className="col-span-full rounded-lg border border-slate-200 p-3">
+                    <div className="flex items-center gap-2 text-xs text-slate-500">
+                      <Globe size={14} />
+                      IP Address
+                    </div>
+                    <p className="mt-2 text-sm font-medium text-slate-700">
+                      {selectedLog.ip}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setSelectedLog(null)}
+                className="w-full rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0d2e5e]"
+              >
+                Close Details
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
-
-export default AduitLogs;
