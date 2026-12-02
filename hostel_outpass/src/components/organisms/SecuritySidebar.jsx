@@ -12,7 +12,6 @@ import {
   ArrowLeftRight,
   ClockAlert,
   Search,
-  UserRound,
   BarChart3,
   History,
   Settings,
@@ -22,6 +21,7 @@ import {
   PanelLeftOpen,
   Menu,
   X,
+  Bell,
 } from "lucide-react";
 
 function SecuritySidebar() {
@@ -32,33 +32,81 @@ function SecuritySidebar() {
     {
       title: "OVERVIEW",
       items: [
-        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
+        {
+          name: "Dashboard",
+          path: "dashboard",
+          icon: LayoutDashboard,
+        },
       ],
     },
     {
       title: "QR & GATE OPERATIONS",
       items: [
-        { name: "Scan QR Code", path: "scan-qr-code", icon: ScanLine },
-        { name: "Manual QR Reference", path: "manual-qr-reference", icon: QrCode },
-        { name: "Check-Out Records", path: "check-out-records", icon: ArrowUpRight },
-        { name: "Check-In Records", path: "check-in-records", icon: ArrowDownLeft },
-        { name: "Recent Transactions", path: "recent-transactions", icon: ArrowLeftRight },
+        {
+          name: "Scan QR Code",
+          path: "scan-qr-code",
+          icon: ScanLine,
+        },
+        {
+          name: "Manual QR Reference",
+          path: "manual-qr-reference",
+          icon: QrCode,
+        },
+        {
+          name: "Check-Out Records",
+          path: "check-out-records",
+          icon: ArrowUpRight,
+        },
+        {
+          name: "Check-In Records",
+          path: "check-in-records",
+          icon: ArrowDownLeft,
+        },
+        {
+          name: "Recent Transactions",
+          path: "recent-transactions",
+          icon: ArrowLeftRight,
+        },
       ],
     },
     {
       title: "MONITORING",
       items: [
-        { name: "Late Returns", path: "late-returns", icon: ClockAlert },
-        { name: "Transaction Search", path: "transaction-search", icon: Search },
-        { name: "Outpass History", path: "outpass-history", icon: History },
-        { name: "Reports", path: "reports", icon: BarChart3 },
+        {
+          name: "Late Returns",
+          path: "late-returns",
+          icon: ClockAlert,
+        },
+        {
+          name: "Transaction Search",
+          path: "transaction-search",
+          icon: Search,
+        },
+        {
+          name: "Outpass History",
+          path: "outpass-history",
+          icon: History,
+        },
+        {
+          name: "Reports",
+          path: "reports",
+          icon: BarChart3,
+        },
+        {
+          name: "Notifications",
+          path: "notifications",
+          icon: Bell,
+        },
       ],
     },
     {
       title: "ACCOUNT",
       items: [
-        { name: "My Profile", path: "profile", icon: UserRound },
-        { name: "Account Settings", path: "settings", icon: Settings },
+        {
+          name: "Settings",
+          path: "settings",
+          icon: Settings,
+        },
       ],
     },
   ];
@@ -156,7 +204,11 @@ function SecuritySidebar() {
                       to={`/security/${item.path}`}
                       end
                       onClick={closeMobileMenu}
-                      title={collapsed && !mobileOpen ? item.name : undefined}
+                      title={
+                        collapsed && !mobileOpen
+                          ? item.name
+                          : undefined
+                      }
                       className={({ isActive }) => `
                         group relative flex min-h-[42px] w-full items-center
                         rounded-lg border transition-all duration-200
@@ -227,7 +279,11 @@ function SecuritySidebar() {
         <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
           <button
             type="button"
-            title={collapsed && !mobileOpen ? "Logout" : undefined}
+            title={
+              collapsed && !mobileOpen
+                ? "Logout"
+                : undefined
+            }
             className={`
               flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
@@ -247,7 +303,9 @@ function SecuritySidebar() {
             {(!collapsed || mobileOpen) && (
               <>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="text-[12px] font-semibold">Logout</p>
+                  <p className="text-[12px] font-semibold">
+                    Logout
+                  </p>
                   <p className="mt-0.5 text-[9px] text-[#E58B8B]">
                     Sign out of your account
                   </p>

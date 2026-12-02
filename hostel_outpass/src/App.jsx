@@ -115,6 +115,9 @@ import SecurityReports from "./pages/security/Reports";
 import SecurityOutpassHistory from "./pages/security/OutpassHistory";
 import SecurityAccountSettings from "./pages/security/AccountSettings";
 
+// NEW: SECURITY NOTIFICATIONS
+import SecurityNotifications from "./pages/security/Notifications";
+
 // ==========================================
 // APP CONTENT
 // ==========================================
@@ -450,6 +453,12 @@ function AppContent() {
           <Route
             path="settings"
             element={<SecurityAccountSettings />}
+          />
+
+          {/* NEW SECURITY NOTIFICATIONS ROUTE */}
+          <Route
+            path="notifications"
+            element={<SecurityNotifications />}
           />
         </Route>
 
