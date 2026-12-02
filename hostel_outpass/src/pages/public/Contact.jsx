@@ -1,54 +1,83 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
   MapPin,
   Mail,
   Phone,
-  Clock,
-  Globe,
+  Clock3,
   Send,
-  MessageCircle,
-  ShieldCheck,
-  ExternalLink,
-  Headset,
+  MessageSquare,
+  Building2,
+  GraduationCap,
+  CheckCircle2,
 } from "lucide-react";
 
 const contactDetails = [
   {
     icon: MapPin,
-    title: "Our Location",
-    description:
-      "Aditya Institute of Technology and Management, Tekkali, Andhra Pradesh, India.",
-    link: "https://maps.google.com/?q=Aditya+Institute+of+Technology+and+Management+Tekkali",
-    linkText: "View Location",
+    title: "Campus Address",
+    value: "Aditya Institute of Technology and Management",
+    detail: "Tekkali, Andhra Pradesh, India",
   },
   {
     icon: Mail,
-    title: "Email Address",
-    description: "info@adityatekkali.edu.in",
-    link: "mailto:info@adityatekkali.edu.in",
-    linkText: "Send Email",
+    title: "Email",
+    value: "Contact the institution",
+    detail: "Use the official website for verified email details.",
   },
   {
-    icon: Globe,
-    title: "Official Website",
-    description: "Visit the official AITAM website for more information.",
-    link: "https://adityatekkali.edu.in/",
-    linkText: "Visit Website",
+    icon: Phone,
+    title: "Phone",
+    value: "Institutional Enquiries",
+    detail: "Refer to the official website for contact numbers.",
+  },
+  {
+    icon: Clock3,
+    title: "Office Hours",
+    value: "Institutional Working Hours",
+    detail: "Please confirm current timings with the institution.",
   },
 ];
 
-const supportTopics = [
-  "Login and Account Issues",
-  "Outpass Application",
-  "Parent OTP Verification",
-  "Request Approval",
-  "QR Code and Gate Scanning",
-  "Other Technical Issues",
-];
+function Reveal({ children, delay = 0, className = "" }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.65,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, description }) {
+  return (
+    <div className="mb-10">
+      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#B38B4D]">
+        {eyebrow}
+      </p>
+      <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#142A46] sm:text-4xl">
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-4 text-sm leading-8 text-slate-500">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -60,428 +89,353 @@ export default function Contact() {
 
   const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
+  const handleChange = (event) => {
+    const { name, value } = event.target;
     setFormData((previous) => ({
       ...previous,
       [name]: value,
     }));
-
-    setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
 
-    const emailSubject = encodeURIComponent(formData.subject);
-    const emailBody = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-
-    const mailtoLink =
-      `mailto:info@adityatekkali.edu.in?subject=${emailSubject}&body=${emailBody}`;
-
-    window.location.href = mailtoLink;
+    // Demo form only. Connect an API or email service for actual submission.
     setSubmitted(true);
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    });
   };
 
   return (
-    <main className="overflow-hidden bg-white">
+    <main className="overflow-hidden bg-white text-slate-800">
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#F5F8FD]">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-blue-100/70 blur-3xl" />
-        <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-indigo-100/60 blur-3xl" />
+      {/* HERO */}
+      <section className="relative bg-[#0B1D33]">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#091A30] via-[#0B1D33] to-[#16395F]" />
 
-        <div className="relative mx-auto max-w-7xl px-5 py-20 text-center sm:px-8 sm:py-24 lg:px-10">
+        <div className="absolute right-0 top-0 h-full w-1/2 overflow-hidden opacity-20">
+          <div className="absolute right-[-100px] top-[-140px] h-[450px] w-[450px] rounded-full border border-white/30" />
+          <div className="absolute right-[-20px] top-[-60px] h-[300px] w-[300px] rounded-full border border-white/20" />
+        </div>
 
-          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2">
-            <MessageCircle size={15} className="text-[#123C78]" />
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#123C78]">
-              Contact & Support
-            </span>
-          </div>
+        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl"
+          >
+            <div className="mb-7 flex items-center gap-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E3C98F]">
+                Contact Us
+              </p>
+            </div>
 
-          <h1 className="mx-auto max-w-3xl text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            We're Here to
-            <span className="block text-[#123C78]">
-              Help You
-            </span>
-          </h1>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-[60px]">
+              Let's Start a
+              <span className="block text-[#E3C98F]">Conversation.</span>
+            </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-slate-600 sm:text-base">
-            Have questions about the Hostel Outpass Management
-            System? Contact our support team for assistance
-            with your queries and technical issues.
-          </p>
+            <p className="mt-7 max-w-2xl text-sm leading-8 text-blue-100/75 sm:text-base">
+              Have questions about the Hostel Outpass Management
+              System? Reach out to the institution for assistance
+              and official information.
+            </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href="#contact-form"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#123C78] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#0D2F60]"
-            >
-              Send a Message
-              <ArrowRight size={16} />
-            </a>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a
+                href="#contact-form"
+                className="group inline-flex items-center gap-3 rounded-md bg-[#D6B878] px-7 py-4 text-sm font-bold text-[#142A46] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E8D19E]"
+              >
+                Send an Enquiry
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </a>
 
-            <Link
-              to="/how-it-works"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-[#123C78] hover:text-[#123C78]"
-            >
-              How It Works
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 rounded-md border border-white/35 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                About AITAM
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* CONTACT INFORMATION */}
-      <section className="bg-white py-20">
+      {/* CONTACT DETAILS */}
+      <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <SectionHeading
+            eyebrow="Get in Touch"
+            title="We are here to help"
+            description="Use the following information to identify the institution and find the appropriate official contact channel."
+          />
 
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#B38B3F]">
-              Get in Touch
-            </p>
-
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Contact Information
-            </h2>
-
-            <p className="mt-4 text-sm leading-7 text-slate-500 sm:text-base">
-              Reach out to AITAM through the following contact
-              channels for institutional information and support.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {contactDetails.map((item) => {
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {contactDetails.map((item, index) => {
               const Icon = item.icon;
 
               return (
-                <div
-                  key={item.title}
-                  className="rounded-3xl border border-slate-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
-                >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-[#123C78]">
-                    <Icon size={26} />
-                  </div>
-
-                  <h3 className="mt-6 text-lg font-extrabold text-slate-900">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-3 min-h-14 text-sm leading-7 text-slate-500">
-                    {item.description}
-                  </p>
-
-                  <a
-                    href={item.link}
-                    target={item.link.startsWith("http") ? "_blank" : undefined}
-                    rel={item.link.startsWith("http") ? "noreferrer" : undefined}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#123C78] transition hover:gap-3"
+                <Reveal key={item.title} delay={index * 0.07}>
+                  <motion.article
+                    whileHover={{ y: -5 }}
+                    className="h-full rounded-lg border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-[#B38B4D] hover:shadow-lg"
                   >
-                    {item.linkText}
-                    <ArrowUpRight size={15} />
-                  </a>
-                </div>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#EDF2F8] text-[#123C78]">
+                      <Icon size={23} />
+                    </div>
+
+                    <h3 className="mt-6 font-bold text-[#142A46]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm font-semibold leading-6 text-slate-700">
+                      {item.value}
+                    </p>
+
+                    <p className="mt-2 text-xs leading-6 text-slate-500">
+                      {item.detail}
+                    </p>
+                  </motion.article>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* CONTACT FORM + SUPPORT */}
-      <section
-        id="contact-form"
-        className="scroll-mt-24 bg-[#F5F7FB] py-20 sm:py-24"
-      >
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-10">
+      {/* CONTACT FORM + INFORMATION */}
+      <section id="contact-form" className="border-y border-slate-200 bg-[#F6F7F9] py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:px-10">
 
-          {/* FORM */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+          {/* LEFT INFORMATION */}
+          <Reveal>
+            <div className="h-full rounded-lg bg-[#102743] p-8 text-white sm:p-10">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E3C98F]">
+                Contact Information
+              </p>
 
-            <div className="mb-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#123C78]">
-                <Send size={23} />
-              </div>
-
-              <h2 className="mt-5 text-2xl font-extrabold text-slate-900">
-                Send Us a Message
+              <h2 className="mt-5 text-3xl font-bold leading-tight">
+                Connect with
+                <span className="block text-[#E3C98F]">AITAM.</span>
               </h2>
 
-              <p className="mt-2 text-sm leading-7 text-slate-500">
-                Fill out the form below to prepare an email
-                for our support team.
+              <p className="mt-5 text-sm leading-8 text-blue-100/70">
+                For official institutional enquiries, academic
+                information or assistance related to the campus,
+                please use the verified contact channels provided
+                by AITAM.
               </p>
+
+              <div className="mt-10 space-y-7 border-t border-white/15 pt-8">
+                <div className="flex items-start gap-4">
+                  <MapPin size={21} className="mt-1 shrink-0 text-[#E3C98F]" />
+                  <div>
+                    <h3 className="text-sm font-bold">Address</h3>
+                    <p className="mt-2 text-sm leading-7 text-blue-100/70">
+                      Aditya Institute of Technology and Management,
+                      Tekkali, Andhra Pradesh, India.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <Building2 size={21} className="mt-1 shrink-0 text-[#E3C98F]" />
+                  <div>
+                    <h3 className="text-sm font-bold">Institution</h3>
+                    <p className="mt-2 text-sm text-blue-100/70">
+                      Aditya Institute of Technology and Management
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <GraduationCap size={21} className="mt-1 shrink-0 text-[#E3C98F]" />
+                  <div>
+                    <h3 className="text-sm font-bold">Student Support</h3>
+                    <p className="mt-2 text-sm leading-7 text-blue-100/70">
+                      Contact the appropriate institutional office
+                      for student-related assistance.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="https://adityatekkali.edu.in/"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-10 inline-flex items-center gap-2 border-b border-[#E3C98F]/50 pb-2 text-sm font-semibold text-[#E3C98F] transition hover:border-[#E3C98F]"
+              >
+                Visit Official Website
+                <ArrowUpRight size={16} />
+              </a>
             </div>
+          </Reveal>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-
-              <div className="grid gap-5 sm:grid-cols-2">
-
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="mb-2 block text-xs font-bold text-slate-700"
-                  >
-                    Full Name *
-                  </label>
-
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Enter your full name"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#123C78] focus:bg-white focus:ring-2 focus:ring-blue-100"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="mb-2 block text-xs font-bold text-slate-700"
-                  >
-                    Email Address *
-                  </label>
-
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#123C78] focus:bg-white focus:ring-2 focus:ring-blue-100"
-                  />
-                </div>
-
-              </div>
-
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="mb-2 block text-xs font-bold text-slate-700"
-                >
-                  Subject *
-                </label>
-
-                <input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  required
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Enter message subject"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#123C78] focus:bg-white focus:ring-2 focus:ring-blue-100"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="mb-2 block text-xs font-bold text-slate-700"
-                >
-                  Your Message *
-                </label>
-
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={6}
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Write your message here..."
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-[#123C78] focus:bg-white focus:ring-2 focus:ring-blue-100"
-                />
+          {/* FORM */}
+          <Reveal delay={0.12}>
+            <div className="rounded-lg border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
+              <div className="mb-8">
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B38B4D]">
+                  Send an Enquiry
+                </p>
+                <h2 className="mt-3 text-2xl font-bold text-[#142A46] sm:text-3xl">
+                  Get in touch with us
+                </h2>
+                <p className="mt-3 text-sm leading-7 text-slate-500">
+                  Fill in the details below to prepare your enquiry.
+                </p>
               </div>
 
               {submitted && (
-                <div className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700">
-                  Your email application should open. Please send
-                  the prepared message from your email application.
+                <div className="mb-6 flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 p-4">
+                  <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-amber-700" />
+                  <div>
+                    <p className="text-sm font-bold text-amber-900">
+                      Demo form submitted
+                    </p>
+                    <p className="mt-1 text-xs leading-6 text-amber-800">
+                      This form is currently a UI demonstration. Connect
+                      a backend or email service to deliver enquiries.
+                    </p>
+                  </div>
                 </div>
               )}
 
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#123C78] px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#0D2F60] sm:w-auto"
-              >
-                Prepare Email
-                <Send size={16} />
-              </button>
-
-              <p className="text-xs leading-6 text-slate-400">
-                This form opens your default email application.
-                It does not directly submit or store messages.
-              </p>
-
-            </form>
-          </div>
-
-          {/* SUPPORT INFORMATION */}
-          <div className="space-y-6">
-
-            <div className="rounded-3xl bg-[#123C78] p-7 text-white sm:p-9">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-                <Headset size={28} />
-              </div>
-
-              <h2 className="mt-6 text-2xl font-extrabold">
-                Need Assistance?
-              </h2>
-
-              <p className="mt-4 text-sm leading-7 text-blue-100">
-                Our contact channels can help direct your
-                institutional and technical queries to the
-                appropriate support team.
-              </p>
-
-              <a
-                href="mailto:info@adityatekkali.edu.in"
-                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#123C78] transition hover:bg-blue-50"
-              >
-                Contact AITAM
-                <ArrowRight size={16} />
-              </a>
-            </div>
-
-            <div className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-8">
-              <h3 className="text-lg font-extrabold text-slate-900">
-                Common Support Topics
-              </h3>
-
-              <p className="mt-2 text-sm leading-7 text-slate-500">
-                Select a topic to understand the type of
-                assistance available.
-              </p>
-
-              <div className="mt-6 space-y-4">
-                {supportTopics.map((topic) => (
-                  <div
-                    key={topic}
-                    className="flex items-center gap-3"
-                  >
-                    <ShieldCheck
-                      size={17}
-                      className="shrink-0 text-emerald-600"
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="name" className="mb-2 block text-xs font-bold text-[#142A46]">
+                      Full Name
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Enter your name"
+                      className="w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#315B91] focus:ring-2 focus:ring-[#315B91]/10"
                     />
-
-                    <span className="text-sm text-slate-600">
-                      {topic}
-                    </span>
                   </div>
-                ))}
-              </div>
+
+                  <div>
+                    <label htmlFor="email" className="mb-2 block text-xs font-bold text-[#142A46]">
+                      Email Address
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Enter your email"
+                      className="w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#315B91] focus:ring-2 focus:ring-[#315B91]/10"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="subject" className="mb-2 block text-xs font-bold text-[#142A46]">
+                    Subject
+                  </label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    required
+                    value={formData.subject}
+                    onChange={handleChange}
+                    placeholder="What is your enquiry about?"
+                    className="w-full rounded-md border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#315B91] focus:ring-2 focus:ring-[#315B91]/10"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="mb-2 block text-xs font-bold text-[#142A46]">
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={5}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Write your message here..."
+                    className="w-full resize-none rounded-md border border-slate-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#315B91] focus:ring-2 focus:ring-[#315B91]/10"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="group inline-flex w-full items-center justify-center gap-3 rounded-md bg-[#123C78] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#0D2D5B] hover:shadow-lg sm:w-auto"
+                >
+                  Submit Enquiry
+                  <Send size={16} className="transition-transform group-hover:translate-x-1" />
+                </button>
+              </form>
             </div>
-
-            <div className="rounded-3xl border border-slate-200 bg-white p-7">
-              <div className="flex items-center gap-3">
-                <Clock size={22} className="text-[#123C78]" />
-
-                <h3 className="font-extrabold text-slate-900">
-                  Support Information
-                </h3>
-              </div>
-
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                For assistance, contact the institution through
-                its official communication channels.
-              </p>
-            </div>
-
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* LOCATION MAP */}
-      <section className="bg-white py-20">
+      {/* MAP / LOCATION */}
+      <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <SectionHeading
+            eyebrow="Our Location"
+            title="Find us at Tekkali"
+            description="View the institution's location on the map."
+          />
 
-          <div className="mb-10 text-center">
-            <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#B38B3F]">
-              Find Us
-            </p>
-
-            <h2 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Our Location
-            </h2>
-
-            <p className="mt-4 text-sm text-slate-500">
-              Aditya Institute of Technology and Management, Tekkali.
-            </p>
-          </div>
-
-          <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-lg">
-            <iframe
-              title="AITAM Tekkali Location"
-              src="https://maps.google.com/maps?q=Aditya%20Institute%20of%20Technology%20and%20Management%20Tekkali&t=&z=14&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="420"
-              style={{ border: 0 }}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-
-          <div className="mt-5 text-center">
-            <a
-              href="https://maps.google.com/?q=Aditya+Institute+of+Technology+and+Management+Tekkali"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#123C78] hover:underline"
-            >
-              Open in Google Maps
-              <ExternalLink size={15} />
-            </a>
-          </div>
-
+          <Reveal>
+            <div className="overflow-hidden rounded-lg border border-slate-200 bg-[#F6F7F9]">
+              <iframe
+                title="AITAM Tekkali location map"
+                src="https://www.google.com/maps?q=Aditya+Institute+of+Technology+and+Management+Tekkali&output=embed"
+                width="100%"
+                height="380"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-[#F5F7FB] px-5 py-16 sm:px-8">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-[#123C78] px-6 py-14 text-center sm:px-12">
-
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-white">
-            <MessageCircle size={28} />
+      {/* CTA */}
+      <section className="bg-[#102743] py-16 sm:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center lg:px-10">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E3C98F]">
+              Hostel Outpass Portal
+            </p>
+            <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+              Ready to access the platform?
+            </h2>
+            <p className="mt-3 text-sm text-blue-100/70">
+              Sign in using your assigned institutional account.
+            </p>
           </div>
 
-          <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold text-white sm:text-4xl">
-            Have More Questions?
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">
-            Explore the Hostel Outpass Management System
-            and understand how each feature works.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/features"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#123C78] transition hover:bg-blue-50"
-            >
-              Explore Features
-              <ArrowRight size={16} />
-            </Link>
-
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
-            >
-              Access Portal
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
+          <Link
+            to="/login"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-md bg-[#D6B878] px-7 py-4 text-sm font-bold text-[#142A46] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E8D19E]"
+          >
+            Login to Portal
+            <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
 

@@ -1,723 +1,598 @@
 
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
   ClipboardList,
-  UserRound,
   Smartphone,
   ShieldCheck,
-  CheckCircle2,
   QrCode,
   ScanLine,
-  LogOut,
-  LogIn,
-  Clock3,
-  BellRing,
-  FileCheck2,
+  CheckCircle2,
+  GraduationCap,
   Users,
   Building2,
-  GraduationCap,
-  Shield,
-  CircleCheck,
-  CircleX,
-  RefreshCw,
+  Clock3,
+  Home,
+  FileCheck2,
+  UserCheck,
   History,
   LockKeyhole,
-  CalendarClock,
-  MapPin,
-  Workflow,
+  Bell,
 } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    icon: ClipboardList,
+    label: "STEP ONE",
     title: "Student Submits Request",
-    role: "Student",
     description:
-      "The student logs into the portal and selects the required outpass type.",
-    details: [
+      "The student logs into the portal and submits an outpass request by selecting the required request type and entering the necessary details.",
+    icon: ClipboardList,
+    color: "bg-[#EDF2F8]",
+    points: [
+      "Login using institutional credentials",
       "Choose Hourly Outpass or House Visit",
-      "Enter destination and purpose",
-      "Select departure and expected return time",
-      "Submit the request for processing",
+      "Enter destination and required details",
+      "Submit the request for verification",
     ],
-    color: "blue",
+    status: "Request Submitted",
   },
   {
     number: "02",
-    icon: Smartphone,
+    label: "STEP TWO",
     title: "Parent OTP Verification",
-    role: "Parent / Verification Process",
     description:
-      "An OTP is sent to the registered parent contact for consent verification.",
-    details: [
-      "OTP is sent to the registered parent mobile number",
-      "Parent shares the OTP through the verification process",
-      "Authorized staff verifies the OTP",
-      "Verification status is recorded",
+      "Parent consent is verified through an OTP-based process before the request moves to the authorized approval stage.",
+    icon: Smartphone,
+    color: "bg-[#F7F2E9]",
+    points: [
+      "Parent receives an OTP",
+      "OTP is entered for verification",
+      "Verification result is recorded",
+      "Request proceeds after successful verification",
     ],
-    color: "emerald",
+    status: "Parent Verified",
   },
   {
     number: "03",
-    icon: ShieldCheck,
-    title: "Caretaker / Admin Review",
-    role: "Caretaker / Hostel Admin",
+    label: "STEP THREE",
+    title: "Caretaker / Admin Approval",
     description:
-      "The assigned authorized staff member reviews the request and its verification status.",
-    details: [
+      "The assigned caretaker or authorized hostel administrator reviews the request and approves or rejects it according to their permissions.",
+    icon: ShieldCheck,
+    color: "bg-[#EDF2F8]",
+    points: [
       "Review student and request details",
-      "Check parent OTP verification",
-      "Review request eligibility",
-      "Approve or reject according to permissions",
+      "Check parent verification status",
+      "Approve or reject the request",
+      "Record the approval decision",
     ],
-    color: "violet",
+    status: "Request Reviewed",
   },
   {
     number: "04",
-    icon: QrCode,
+    label: "STEP FOUR",
     title: "QR Code Generation",
-    role: "System",
     description:
-      "After successful approval, the system generates a QR code linked to the approved outpass.",
-    details: [
-      "Generate a unique QR reference",
-      "Associate QR with the approved request",
-      "Make QR available to the student",
-      "Maintain QR status and records",
+      "After approval, the system generates a QR code linked to the approved outpass request for gate verification.",
+    icon: QrCode,
+    color: "bg-[#F7F2E9]",
+    points: [
+      "QR code generated after approval",
+      "Student accesses the approved QR",
+      "QR is presented at the main gate",
+      "Security staff verifies the request",
     ],
-    color: "amber",
+    status: "QR Available",
   },
   {
     number: "05",
-    icon: LogOut,
-    title: "Student Check-Out",
-    role: "Main Gate Security",
+    label: "STEP FIVE",
+    title: "Gate Check-Out & Check-In",
     description:
-      "At the main gate, security scans the student's approved QR code and records departure.",
-    details: [
-      "Scan the outpass QR code",
-      "Verify the outpass information",
+      "Main gate security scans the QR code and records the student's departure and return transactions.",
+    icon: ScanLine,
+    color: "bg-[#EDF2F8]",
+    points: [
+      "Scan the approved QR code",
       "Record student check-out time",
-      "Update the gate transaction",
+      "Scan again when the student returns",
+      "Record check-in and transaction details",
     ],
-    color: "cyan",
-  },
-  {
-    number: "06",
-    icon: LogIn,
-    title: "Student Check-In",
-    role: "Main Gate Security",
-    description:
-      "When the student returns, security scans the QR code again and records the arrival.",
-    details: [
-      "Scan the QR code during return",
-      "Verify the associated outpass",
-      "Record actual check-in time",
-      "Update return and transaction status",
-    ],
-    color: "pink",
-  },
-  {
-    number: "07",
-    icon: History,
-    title: "Outpass Completion",
-    role: "System / Authorized Staff",
-    description:
-      "The completed transaction becomes part of the student's outpass history.",
-    details: [
-      "Update outpass completion status",
-      "Maintain departure and return records",
-      "Identify late returns where applicable",
-      "Make history available to authorized users",
-    ],
-    color: "blue",
+    status: "Gate Transaction Recorded",
   },
 ];
 
-const colorStyles = {
-  blue: {
-    icon: "bg-blue-50 text-blue-700",
-    badge: "bg-blue-50 text-blue-700",
-    line: "bg-blue-200",
+const requestTypes = [
+  {
+    icon: Clock3,
+    number: "01",
+    title: "Hourly Outpass",
+    description:
+      "For students who need permission to leave the campus for a limited period and return within the permitted time.",
+    details: [
+      "Select hourly outpass",
+      "Provide destination and purpose",
+      "Enter expected departure and return details",
+    ],
   },
-  emerald: {
-    icon: "bg-emerald-50 text-emerald-700",
-    badge: "bg-emerald-50 text-emerald-700",
-    line: "bg-emerald-200",
+  {
+    icon: Home,
+    number: "02",
+    title: "House Visit",
+    description:
+      "For students requesting permission to visit their home, subject to the required verification and approval process.",
+    details: [
+      "Select house visit",
+      "Provide visit and travel details",
+      "Submit for parent verification and approval",
+    ],
   },
-  violet: {
-    icon: "bg-violet-50 text-violet-700",
-    badge: "bg-violet-50 text-violet-700",
-    line: "bg-violet-200",
-  },
-  amber: {
-    icon: "bg-amber-50 text-amber-700",
-    badge: "bg-amber-50 text-amber-700",
-    line: "bg-amber-200",
-  },
-  cyan: {
-    icon: "bg-cyan-50 text-cyan-700",
-    badge: "bg-cyan-50 text-cyan-700",
-    line: "bg-cyan-200",
-  },
-  pink: {
-    icon: "bg-pink-50 text-pink-700",
-    badge: "bg-pink-50 text-pink-700",
-    line: "bg-pink-200",
-  },
-};
+];
 
-function SectionHeading({ eyebrow, title, description }) {
+const responsibilities = [
+  {
+    icon: GraduationCap,
+    title: "Student",
+    description:
+      "Submits outpass requests, completes the required details, tracks status and presents the approved QR code.",
+  },
+  {
+    icon: Users,
+    title: "Caretaker",
+    description:
+      "Reviews assigned student requests and processes them within the permissions provided.",
+  },
+  {
+    icon: Building2,
+    title: "Hostel Admin",
+    description:
+      "Manages hostel-level requests, verifies applicable requirements and takes authorized approval decisions.",
+  },
+  {
+    icon: ScanLine,
+    title: "Gate Security",
+    description:
+      "Scans approved QR codes and records student check-out and check-in transactions.",
+  },
+];
+
+const statusItems = [
+  {
+    title: "Pending",
+    description: "Request is awaiting the required verification or review.",
+    icon: Clock3,
+  },
+  {
+    title: "Approved",
+    description: "Authorized staff has approved the request.",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Rejected",
+    description: "Request has been rejected by an authorized reviewer.",
+    icon: FileCheck2,
+  },
+  {
+    title: "Completed",
+    description: "The student's return transaction has been recorded.",
+    icon: History,
+  },
+];
+
+function Reveal({ children, delay = 0, className = "" }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center">
-      <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#B38B3F]">
+    <motion.div
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.65,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, description, centered = false, light = false }) {
+  return (
+    <div className={`mb-12 max-w-3xl ${centered ? "mx-auto text-center" : ""}`}>
+      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#B38B4D]">
         {eyebrow}
       </p>
-
-      <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
+      <h2
+        className={`text-3xl font-bold leading-tight tracking-tight sm:text-4xl ${
+          light ? "text-white" : "text-[#142A46]"
+        }`}
+      >
         {title}
       </h2>
-
-      <p className="mt-4 text-sm leading-7 text-slate-500 sm:text-base">
-        {description}
-      </p>
-    </div>
-  );
-}
-
-function ProcessStep({ step, index, isLast }) {
-  const Icon = step.icon;
-  const styles = colorStyles[step.color];
-
-  return (
-    <div className="relative grid gap-5 md:grid-cols-[90px_1fr] md:gap-8">
-
-      {/* Timeline Marker */}
-      <div className="relative flex flex-col items-center">
-        <div
-          className={`relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl ${styles.icon}`}
-        >
-          <Icon size={27} />
-        </div>
-
-        {!isLast && (
-          <div className="absolute bottom-[-24px] top-16 w-0.5 bg-slate-200 md:bottom-[-32px]" />
-        )}
-      </div>
-
-      {/* Step Content */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-blue-200 hover:shadow-xl sm:p-8">
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className={`rounded-full px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider ${styles.badge}`}>
-            {step.role}
-          </span>
-
-          <span className="text-3xl font-black text-slate-100">
-            {step.number}
-          </span>
-        </div>
-
-        <h3 className="mt-4 text-xl font-extrabold text-slate-900 sm:text-2xl">
-          {step.title}
-        </h3>
-
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
-          {step.description}
+      {description && (
+        <p className={`mt-5 text-sm leading-8 sm:text-base ${light ? "text-blue-100/70" : "text-slate-500"}`}>
+          {description}
         </p>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {step.details.map((detail) => (
-            <div
-              key={detail}
-              className="flex items-start gap-2.5"
-            >
-              <CheckCircle2
-                size={16}
-                className="mt-0.5 shrink-0 text-emerald-600"
-              />
-
-              <span className="text-xs leading-6 text-slate-600">
-                {detail}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MiniProcessCard({ icon: Icon, title, description }) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-lg">
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#123C78]">
-        <Icon size={21} />
-      </div>
-
-      <h3 className="mt-4 text-sm font-bold text-slate-900">
-        {title}
-      </h3>
-
-      <p className="mt-2 text-xs leading-6 text-slate-500">
-        {description}
-      </p>
+      )}
     </div>
   );
 }
 
 export default function HowItWorks() {
   return (
-    <main className="overflow-hidden bg-white">
+    <main className="overflow-hidden bg-white text-slate-800">
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#F5F8FD]">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
+      <section className="relative bg-[#0B1D33]">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#091A30] via-[#0B1D33] to-[#16395F]" />
+        <div className="absolute right-0 top-0 h-full w-1/2 opacity-20">
+          <div className="absolute right-[-100px] top-[-140px] h-[450px] w-[450px] rounded-full border border-white/30" />
+          <div className="absolute right-[-20px] top-[-60px] h-[300px] w-[300px] rounded-full border border-white/20" />
+        </div>
 
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-indigo-100/60 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:px-10">
-
-          <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2">
-              <Workflow size={15} className="text-[#123C78]" />
-
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#123C78]">
-                Complete System Workflow
-              </span>
+        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl"
+          >
+            <div className="mb-7 flex items-center gap-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E3C98F]">
+                How It Works
+              </p>
             </div>
 
-            <h1 className="text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              How Does It
-              <span className="block text-[#123C78]">
-                Work?
-              </span>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-[60px]">
+              A Simple Process.
+              <span className="block text-[#E3C98F]">A Secure Journey.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-sm leading-8 text-slate-600 sm:text-base">
-              Follow the complete journey of a hostel
-              outpass request, starting from student
-              application and ending with successful
-              return verification.
+            <p className="mt-7 max-w-2xl text-sm leading-8 text-blue-100/75 sm:text-base">
+              Understand how the Hostel Outpass Management System
+              connects students, parents, hostel staff and gate
+              security through a structured digital workflow.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#workflow"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#123C78] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#0D2F60]"
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                to="/login"
+                className="group inline-flex items-center gap-3 rounded-md bg-[#D6B878] px-7 py-4 text-sm font-bold text-[#142A46] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E8D19E]"
               >
-                Explore Process
-                <ArrowRight size={16} />
-              </a>
+                Access Portal
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </Link>
 
               <Link
                 to="/features"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-[#123C78] hover:text-[#123C78]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/35 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Explore Features
                 <ArrowUpRight size={16} />
               </Link>
             </div>
-          </div>
+          </motion.div>
 
-          {/* HERO WORKFLOW VISUAL */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-blue-950/10 sm:p-8">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-5">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  Outpass Journey
-                </p>
-
-                <h3 className="mt-1 text-lg font-extrabold text-slate-900">
-                  Process Overview
-                </h3>
+          {/* HERO PROCESS SUMMARY */}
+          <div className="mt-16 grid grid-cols-2 gap-3 border-t border-white/15 pt-7 sm:grid-cols-3 lg:grid-cols-5">
+            {[
+              ["01", "Application"],
+              ["02", "Verification"],
+              ["03", "Approval"],
+              ["04", "QR Code"],
+              ["05", "Gate Entry"],
+            ].map(([number, title]) => (
+              <div key={number} className="flex items-center gap-3 py-2">
+                <span className="text-sm font-bold text-[#E3C98F]">{number}</span>
+                <span className="text-xs font-medium text-white/75">{title}</span>
               </div>
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#123C78]">
-                <Workflow size={22} />
-              </div>
-            </div>
-
-            <div className="mt-6 space-y-0">
-              {[
-                { icon: ClipboardList, title: "Request Submission" },
-                { icon: Smartphone, title: "Parent OTP Verification" },
-                { icon: ShieldCheck, title: "Staff Approval" },
-                { icon: QrCode, title: "QR Code Generation" },
-                { icon: ScanLine, title: "Gate Check-out" },
-                { icon: LogIn, title: "Gate Check-in" },
-              ].map((item, index, array) => {
-                const Icon = item.icon;
-
-                return (
-                  <div key={item.title} className="flex gap-4">
-                    <div className="flex flex-col items-center">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#123C78]">
-                        <Icon size={19} />
-                      </div>
-
-                      {index !== array.length - 1 && (
-                        <div className="my-1 h-6 w-px bg-blue-200" />
-                      )}
-                    </div>
-
-                    <div className="flex min-h-10 items-center">
-                      <p className="text-xs font-bold text-slate-700">
-                        {item.title}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 rounded-xl bg-emerald-50 p-3">
-              <div className="flex items-center gap-2">
-                <CircleCheck size={17} className="text-emerald-700" />
-
-                <p className="text-xs font-bold text-emerald-800">
-                  Complete Outpass Journey
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUICK PROCESS */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
-          <SectionHeading
-            eyebrow="At a Glance"
-            title="Seven Steps. One Connected Process."
-            description="A quick overview of the major stages involved in managing an outpass."
-          />
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <MiniProcessCard
-              icon={ClipboardList}
-              title="Request"
-              description="Student submits an outpass application."
-            />
-
-            <MiniProcessCard
-              icon={Smartphone}
-              title="Verification"
-              description="Parent consent is verified through OTP."
-            />
-
-            <MiniProcessCard
-              icon={ShieldCheck}
-              title="Approval"
-              description="Authorized staff reviews the request."
-            />
-
-            <MiniProcessCard
-              icon={QrCode}
-              title="QR Generation"
-              description="Approved request receives a QR code."
-            />
-
-            <MiniProcessCard
-              icon={LogOut}
-              title="Check-Out"
-              description="Gate security records student departure."
-            />
-
-            <MiniProcessCard
-              icon={LogIn}
-              title="Check-In"
-              description="Gate security records student return."
-            />
-
-            <MiniProcessCard
-              icon={History}
-              title="Completion"
-              description="The outpass record is updated."
-            />
-
-            <MiniProcessCard
-              icon={BellRing}
-              title="Status Updates"
-              description="Relevant users can receive request updates."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* DETAILED TIMELINE */}
-      <section id="workflow" className="scroll-mt-28 bg-[#F5F7FB] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
-          <SectionHeading
-            eyebrow="Detailed Workflow"
-            title="Every Stage Explained"
-            description="Understand what happens at each step and which role is responsible for the activity."
-          />
-
-          <div className="mx-auto max-w-4xl space-y-10 md:space-y-12">
-            {steps.map((step, index) => (
-              <ProcessStep
-                key={step.number}
-                step={step}
-                index={index}
-                isLast={index === steps.length - 1}
-              />
             ))}
           </div>
         </div>
       </section>
 
+      {/* PROCESS INTRO */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <SectionHeading
+            eyebrow="The Complete Process"
+            title="Five stages. One connected workflow."
+            description="Every request moves through defined stages so that students and authorized staff can follow the process clearly."
+          />
+
+          <div className="relative">
+            <div className="absolute bottom-12 left-[27px] top-12 hidden w-px bg-slate-200 md:block" />
+
+            <div className="space-y-6">
+              {steps.map((step, index) => {
+                const Icon = step.icon;
+
+                return (
+                  <Reveal key={step.number} delay={index * 0.06}>
+                    <motion.article
+                      whileHover={{ y: -3 }}
+                      className="relative grid gap-6 rounded-lg border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-[#B38B4D] hover:shadow-lg sm:p-8 md:grid-cols-[58px_1fr_230px]"
+                    >
+                      <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-lg bg-[#123C78] text-white">
+                        <Icon size={23} />
+                      </div>
+
+                      <div>
+                        <div className="mb-3 flex flex-wrap items-center gap-3">
+                          <span className="text-[10px] font-bold tracking-[0.18em] text-[#B38B4D]">
+                            {step.label}
+                          </span>
+                          <span className="h-px w-8 bg-[#D6B878]" />
+                        </div>
+
+                        <h3 className="text-xl font-bold text-[#142A46] sm:text-2xl">
+                          {step.title}
+                        </h3>
+
+                        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
+                          {step.description}
+                        </p>
+
+                        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                          {step.points.map((point) => (
+                            <li key={point} className="flex items-start gap-2 text-xs leading-6 text-slate-600">
+                              <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#315B91]" />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="flex items-center md:justify-end">
+                        <div className="w-full rounded-md bg-[#F6F7F9] px-4 py-4 md:max-w-[210px]">
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                            Stage
+                          </p>
+                          <p className="mt-2 text-sm font-bold text-[#142A46]">
+                            {step.status}
+                          </p>
+                        </div>
+                      </div>
+                    </motion.article>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* REQUEST TYPES */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="border-y border-slate-200 bg-[#F6F7F9] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
           <SectionHeading
-            eyebrow="Outpass Categories"
-            title="Two Types of Outpass Requests"
-            description="Students can select the appropriate request type according to their requirement."
+            eyebrow="Request Categories"
+            title="Choose the right type of outpass"
+            description="Students can select the request category that matches their intended visit."
           />
 
           <div className="grid gap-6 md:grid-cols-2">
+            {requestTypes.map((item, index) => {
+              const Icon = item.icon;
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-[#123C78]">
-                <Clock3 size={27} />
-              </div>
+              return (
+                <Reveal key={item.title} delay={index * 0.1}>
+                  <motion.article
+                    whileHover={{ y: -5 }}
+                    className="h-full rounded-lg border border-slate-200 bg-white p-7 transition-all duration-300 hover:border-[#B38B4D] hover:shadow-lg sm:p-9"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#EDF2F8] text-[#123C78]">
+                        <Icon size={24} />
+                      </div>
+                      <span className="text-xs font-bold tracking-widest text-slate-300">
+                        {item.number}
+                      </span>
+                    </div>
 
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#B38B3F]">
-                Request Type 01
-              </p>
+                    <h3 className="mt-7 text-2xl font-bold text-[#142A46]">
+                      {item.title}
+                    </h3>
 
-              <h3 className="mt-3 text-2xl font-extrabold text-slate-900">
-                Hourly Outpass
-              </h3>
+                    <p className="mt-4 text-sm leading-8 text-slate-500">
+                      {item.description}
+                    </p>
 
-              <p className="mt-4 text-sm leading-7 text-slate-500">
-                Designed for students who need permission
-                to leave the hostel for a limited period
-                and return within the specified time.
-              </p>
-
-              <div className="mt-6 space-y-3">
-                {[
-                  "Departure time",
-                  "Expected return time",
-                  "Destination and purpose",
-                  "Approval and QR verification",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-emerald-600" />
-                    <span className="text-xs text-slate-600">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-50 text-violet-700">
-                <CalendarClock size={27} />
-              </div>
-
-              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#B38B3F]">
-                Request Type 02
-              </p>
-
-              <h3 className="mt-3 text-2xl font-extrabold text-slate-900">
-                House Visit
-              </h3>
-
-              <p className="mt-4 text-sm leading-7 text-slate-500">
-                Designed for students requesting permission
-                to visit their home according to the
-                applicable hostel rules and approval process.
-              </p>
-
-              <div className="mt-6 space-y-3">
-                {[
-                  "Visit details",
-                  "Departure information",
-                  "Expected return information",
-                  "Approval and QR verification",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-emerald-600" />
-                    <span className="text-xs text-slate-600">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+                    <div className="mt-7 space-y-3 border-t border-slate-100 pt-6">
+                      {item.details.map((detail) => (
+                        <div key={detail} className="flex items-start gap-3 text-sm text-slate-600">
+                          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#315B91]" />
+                          {detail}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* APPROVAL OUTCOMES */}
-      <section className="bg-[#F5F7FB] py-20 sm:py-24">
+      {/* ROLE RESPONSIBILITIES */}
+      <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
           <SectionHeading
-            eyebrow="Request Status"
-            title="What Happens After Review?"
-            description="A request can move forward through approval or be closed through rejection, depending on the review outcome."
+            eyebrow="People Involved"
+            title="Every role has a responsibility"
+            description="The workflow is shared between students and authorized institutional staff."
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {responsibilities.map((role, index) => {
+              const Icon = role.icon;
 
-            <div className="rounded-3xl border border-emerald-200 bg-white p-7 sm:p-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <CircleCheck size={25} />
-              </div>
+              return (
+                <Reveal key={role.title} delay={index * 0.07}>
+                  <motion.article
+                    whileHover={{ y: -5 }}
+                    className="h-full border-t-2 border-[#D6B878] bg-white py-6 transition-all duration-300"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#EDF2F8] text-[#123C78]">
+                      <Icon size={22} />
+                    </div>
 
-              <h3 className="mt-5 text-xl font-extrabold text-slate-900">
-                If Approved
-              </h3>
+                    <h3 className="mt-5 font-bold text-[#142A46]">
+                      {role.title}
+                    </h3>
 
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                The student can access the approved outpass
-                and its QR code for gate verification.
-              </p>
-
-              <div className="mt-6 space-y-3">
-                {[
-                  "Request status becomes approved",
-                  "QR code is generated",
-                  "Student presents QR at the gate",
-                  "Security records departure and return",
-                ].map((item) => (
-                  <div key={item} className="flex items-start gap-2">
-                    <CheckCircle2 size={16} className="mt-0.5 text-emerald-600" />
-                    <span className="text-xs text-slate-600">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-rose-200 bg-white p-7 sm:p-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-rose-700">
-                <CircleX size={25} />
-              </div>
-
-              <h3 className="mt-5 text-xl font-extrabold text-slate-900">
-                If Rejected
-              </h3>
-
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                The request is marked as rejected, and
-                the student can review its status and
-                recorded rejection reason.
-              </p>
-
-              <div className="mt-6 space-y-3">
-                {[
-                  "Request status becomes rejected",
-                  "Rejection reason can be recorded",
-                  "Student can view the status",
-                  "Request remains in history",
-                ].map((item) => (
-                  <div key={item} className="flex items-start gap-2">
-                    <CheckCircle2 size={16} className="mt-0.5 text-rose-600" />
-                    <span className="text-xs text-slate-600">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+                    <p className="mt-3 text-sm leading-7 text-slate-500">
+                      {role.description}
+                    </p>
+                  </motion.article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* RESPONSIBILITIES */}
-      <section className="bg-white py-20 sm:py-24">
+      {/* REQUEST STATUS */}
+      <section className="bg-[#102743] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
           <SectionHeading
-            eyebrow="Role Responsibilities"
-            title="Who Does What?"
-            description="Each role participates in a specific stage of the hostel outpass process."
+            eyebrow="Request Tracking"
+            title="Understand every request status"
+            description="The student and authorized users can follow the request through its recorded status."
+            light
           />
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {statusItems.map((item, index) => {
+              const Icon = item.icon;
 
-            <MiniProcessCard
-              icon={GraduationCap}
-              title="Student"
-              description="Submits requests, tracks status and presents the approved QR code."
-            />
-
-            <MiniProcessCard
-              icon={Smartphone}
-              title="Parent"
-              description="Provides consent through the OTP verification process."
-            />
-
-            <MiniProcessCard
-              icon={Users}
-              title="Caretaker"
-              description="Processes assigned requests within permitted responsibilities."
-            />
-
-            <MiniProcessCard
-              icon={Building2}
-              title="Hostel Admin"
-              description="Reviews and manages requests for the assigned hostel."
-            />
-
-            <MiniProcessCard
-              icon={ScanLine}
-              title="Gate Security"
-              description="Scans QR codes and records student entry and exit."
-            />
-
-            <MiniProcessCard
-              icon={ShieldCheck}
-              title="Super Admin"
-              description="Oversees system users, configuration and institution-wide records."
-            />
-
+              return (
+                <Reveal key={item.title} delay={index * 0.07}>
+                  <motion.div
+                    whileHover={{ y: -5 }}
+                    className="h-full rounded-lg border border-white/15 bg-white/[0.05] p-6 transition-all duration-300 hover:border-[#D6B878]/70 hover:bg-white/[0.08]"
+                  >
+                    <Icon size={24} className="text-[#E3C98F]" />
+                    <h3 className="mt-5 font-bold text-white">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-blue-100/65">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-[#F5F7FB] px-5 py-20 sm:px-8">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-[#123C78] px-6 py-14 text-center sm:px-12">
+      {/* SECURITY AND RECORDS */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Gate Verification"
+              title="A QR-based approach to gate transactions"
+              description="After approval, the generated QR code is used by gate security to verify the outpass and record student movement."
+            />
 
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-white">
-            <ShieldCheck size={28} />
+            <div className="space-y-5">
+              <div className="flex gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EDF2F8] text-[#123C78]">
+                  <LockKeyhole size={20} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#142A46]">QR Verification</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-500">
+                    Security staff verifies the approved request using its QR code.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EDF2F8] text-[#123C78]">
+                  <History size={20} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#142A46]">Transaction Records</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-500">
+                    Check-out and check-in activities are recorded for later review.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EDF2F8] text-[#123C78]">
+                  <Bell size={20} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#142A46]">Return Monitoring</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-500">
+                    Authorized staff can review late-return information.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <div className="rounded-lg border border-slate-200 bg-[#F6F7F9] p-7 sm:p-10">
+              <div className="mx-auto flex max-w-[300px] flex-col items-center rounded-lg border border-slate-200 bg-white p-7 text-center shadow-sm">
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#123C78] text-white">
+                  <QrCode size={25} />
+                </div>
+                <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#B38B4D]">
+                  Approved Outpass
+                </p>
+                <h3 className="mt-2 text-lg font-bold text-[#142A46]">
+                  QR Verification
+                </h3>
+
+                <div className="my-6 flex h-36 w-36 items-center justify-center rounded-md border border-slate-200 bg-[#F8FAFC] text-[#123C78]">
+                  <QrCode size={112} strokeWidth={1.2} />
+                </div>
+
+                <div className="flex w-full items-center justify-between border-t border-slate-100 pt-4">
+                  <span className="text-xs text-slate-400">Status</span>
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+                    <CheckCircle2 size={14} />
+                    Approved
+                  </span>
+                </div>
+                <p className="mt-4 text-[10px] leading-5 text-slate-400">
+                  Illustrative QR verification design. Actual QR codes will be generated by the application.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="border-t border-slate-200 bg-[#F6F7F9] py-16 sm:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center lg:px-10">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A7833F]">
+              Ready to Explore?
+            </p>
+            <h2 className="mt-3 text-2xl font-bold text-[#142A46] sm:text-3xl">
+              Access the Hostel Outpass Portal
+            </h2>
+            <p className="mt-3 text-sm text-slate-500">
+              Sign in using your assigned institutional account.
+            </p>
           </div>
 
-          <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">
-            Ready to Explore the Hostel Outpass Portal?
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-blue-100">
-            Access the portal and explore the digital
-            outpass experience through your assigned role.
-          </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              to="/login"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#123C78] transition hover:bg-blue-50"
-            >
-              Access Portal
-              <ArrowRight size={16} />
-            </Link>
-
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
-            >
-              Contact Us
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
+          <Link
+            to="/login"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-md bg-[#123C78] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#0D2D5B] hover:shadow-lg"
+          >
+            Login to Portal
+            <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
 
