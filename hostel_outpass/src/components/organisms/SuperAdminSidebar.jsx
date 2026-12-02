@@ -16,6 +16,7 @@ import {
   ScrollText,
   FileText,
   Settings,
+  Bell,
   LogOut,
   ChevronRight,
   PanelLeftClose,
@@ -33,51 +34,123 @@ function SuperAdminSidebar() {
     {
       title: "OVERVIEW",
       items: [
-        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
+        {
+          name: "Dashboard",
+          path: "dashboard",
+          icon: LayoutDashboard,
+        },
       ],
     },
+
     {
       title: "USER MANAGEMENT",
       items: [
-        { name: "All Users", path: "users", icon: Users },
-        { name: "Students", path: "students", icon: GraduationCap },
-        { name: "Hostel Admins", path: "hostel-admins", icon: ShieldCheck },
-        { name: "Caretakers", path: "caretakers", icon: UserRound },
-        { name: "Security Staff", path: "security-staff", icon: Users },
+        {
+          name: "All Users",
+          path: "users",
+          icon: Users,
+        },
+        {
+          name: "Students",
+          path: "students",
+          icon: GraduationCap,
+        },
+        {
+          name: "Hostel Admins",
+          path: "hostel-admins",
+          icon: ShieldCheck,
+        },
+        {
+          name: "Caretakers",
+          path: "caretakers",
+          icon: UserRound,
+        },
+        {
+          name: "Security Staff",
+          path: "security-staff",
+          icon: Users,
+        },
       ],
     },
+
     {
       title: "HOSTEL MANAGEMENT",
       items: [
-        { name: "Hostel Blocks", path: "hostel-blocks", icon: Building2 },
+        {
+          name: "Hostel Blocks",
+          path: "hostel-blocks",
+          icon: Building2,
+        },
       ],
     },
+
     {
       title: "OUTPASS MANAGEMENT",
       items: [
-        { name: "All Outpasses", path: "outpasses", icon: ClipboardList },
-        { name: "OTP Verification Logs", path: "otp-verification-logs", icon: ShieldCheck },
-        { name: "QR Code Records", path: "qr-code-records", icon: QrCode },
+        {
+          name: "All Outpasses",
+          path: "outpasses",
+          icon: ClipboardList,
+        },
+        {
+          name: "OTP Verification Logs",
+          path: "otp-verification-logs",
+          icon: ShieldCheck,
+        },
+        {
+          name: "QR Code Records",
+          path: "qr-code-records",
+          icon: QrCode,
+        },
       ],
     },
+
     {
       title: "GATE & MONITORING",
       items: [
-        { name: "Gate Transactions", path: "gate-transactions", icon: ArrowLeftRight },
-        { name: "Late Returns", path: "late-returns", icon: ClockAlert },
-        { name: "Audit Logs", path: "audit-logs", icon: ScrollText },
+        {
+          name: "Gate Transactions",
+          path: "gate-transactions",
+          icon: ArrowLeftRight,
+        },
+        {
+          name: "Late Returns",
+          path: "late-returns",
+          icon: ClockAlert,
+        },
+        {
+          name: "Audit Logs",
+          path: "audit-logs",
+          icon: ScrollText,
+        },
       ],
     },
+
     {
       title: "REPORTS & ACCOUNT",
       items: [
-        { name: "Reports & Analytics", path: "reports", icon: FileText },
-        { name: "Settings", path: "settings", icon: Settings },
+        {
+          name: "Reports & Analytics",
+          path: "reports",
+          icon: FileText,
+        },
+        {
+          name: "Notifications",
+          path: "notifications",
+          icon: Bell,
+        },
+        {
+          name: "Settings",
+          path: "settings",
+          icon: Settings,
+        },
       ],
     },
   ];
 
-  const closeMobileMenu = () => setMobileOpen(false);
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+  };
 
   const handleLogout = () => {
     closeMobileMenu();
@@ -133,6 +206,7 @@ function SuperAdminSidebar() {
               <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
                 Super Admin
               </h2>
+
               <p className="mt-1 text-[9px] font-semibold tracking-[1.3px] text-[#94A3B8]">
                 MANAGEMENT PORTAL
               </p>
@@ -155,6 +229,7 @@ function SuperAdminSidebar() {
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
+              {/* GROUP TITLE */}
               {(!collapsed || mobileOpen) && (
                 <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
                   {group.title}
@@ -165,6 +240,7 @@ function SuperAdminSidebar() {
                 <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
               )}
 
+              {/* MENU ITEMS */}
               <div className="space-y-1">
                 {group.items.map((item) => {
                   const Icon = item.icon;
@@ -175,7 +251,11 @@ function SuperAdminSidebar() {
                       to={`/super-admin/${item.path}`}
                       end
                       onClick={closeMobileMenu}
-                      title={collapsed && !mobileOpen ? item.name : undefined}
+                      title={
+                        collapsed && !mobileOpen
+                          ? item.name
+                          : undefined
+                      }
                       className={({ isActive }) => `
                         group relative flex min-h-[42px] w-full items-center
                         rounded-lg border transition-all duration-200
@@ -193,10 +273,12 @@ function SuperAdminSidebar() {
                     >
                       {({ isActive }) => (
                         <>
+                          {/* ACTIVE INDICATOR */}
                           {isActive && (
                             <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#416FB5]" />
                           )}
 
+                          {/* ICON */}
                           <Icon
                             size={18}
                             strokeWidth={isActive ? 2.2 : 1.8}
@@ -211,6 +293,7 @@ function SuperAdminSidebar() {
                             `}
                           />
 
+                          {/* LABEL */}
                           {(!collapsed || mobileOpen) && (
                             <span
                               className={`
@@ -226,6 +309,7 @@ function SuperAdminSidebar() {
                             </span>
                           )}
 
+                          {/* ACTIVE ARROW */}
                           {(!collapsed || mobileOpen) && isActive && (
                             <ChevronRight
                               size={15}
@@ -247,7 +331,11 @@ function SuperAdminSidebar() {
           <button
             type="button"
             onClick={handleLogout}
-            title={collapsed && !mobileOpen ? "Logout" : undefined}
+            title={
+              collapsed && !mobileOpen
+                ? "Logout"
+                : undefined
+            }
             className={`
               flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
@@ -270,10 +358,12 @@ function SuperAdminSidebar() {
                   <p className="text-[12px] font-semibold">
                     Logout
                   </p>
+
                   <p className="mt-0.5 text-[9px] text-[#E58B8B]">
                     Sign out of your account
                   </p>
                 </div>
+
                 <ChevronRight size={15} />
               </>
             )}
@@ -318,6 +408,7 @@ function SuperAdminSidebar() {
           bg-[#F5F7FB]
         "
       >
+
         {/* MOBILE TOP BAR */}
         <div className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur-md md:hidden">
           <button
@@ -333,6 +424,7 @@ function SuperAdminSidebar() {
             <p className="text-sm font-bold text-[#123C78]">
               Super Admin
             </p>
+
             <p className="text-[10px] text-slate-400">
               Management Portal
             </p>
@@ -344,6 +436,7 @@ function SuperAdminSidebar() {
           <Outlet />
         </div>
       </main>
+
     </div>
   );
 }
