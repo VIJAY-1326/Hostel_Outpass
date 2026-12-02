@@ -302,11 +302,7 @@ function StudentSidebar() {
             )}
           </button>
 
-          {(!collapsed || mobileOpen) && (
-            <p className="mt-3 text-center text-[9px] text-[#94A3B8]">
-              Hostel Outpass Management System
-            </p>
-          )}
+         
         </div>
 
         {/* DESKTOP COLLAPSE BUTTON */}

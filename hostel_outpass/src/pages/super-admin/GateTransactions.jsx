@@ -1,13 +1,12 @@
 
 import React, { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Search,
   Download,
   Eye,
   LogOut,
   LogIn,
-  Clock,
-  CheckCircle2,
   AlertTriangle,
   X,
   Filter,
@@ -20,7 +19,6 @@ import {
   ShieldCheck,
   ArrowUpRight,
   ArrowDownLeft,
-  Building2,
   ArrowLeftRight,
   FileText,
 } from "lucide-react";
@@ -177,6 +175,36 @@ const typeStyles = {
   "Check-In": "bg-emerald-50 text-emerald-700",
 };
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.07 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: "easeOut" },
+  },
+};
+
+function MotionDiv({ children, reduceMotion, ...props }) {
+  return (
+    <motion.div
+      initial={reduceMotion ? false : "hidden"}
+      animate="visible"
+      variants={itemVariants}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function StatusBadge({ status }) {
   const colors = {
     Outside: "bg-amber-500",
@@ -225,7 +253,11 @@ function StatCard({ title, value, description, icon: Icon, color }) {
   };
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-5">
+    <motion.div
+      variants={itemVariants}
+      whileHover={{ y: -5, transition: { duration: 0.2 } }}
+      className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow hover:border-blue-200 hover:shadow-lg sm:p-5"
+    >
       <div className="absolute -right-7 -top-7 h-24 w-24 rounded-full bg-slate-50 transition-transform duration-500 group-hover:scale-150" />
 
       <div className="relative flex items-center justify-between gap-3">
@@ -234,9 +266,7 @@ function StatCard({ title, value, description, icon: Icon, color }) {
         </p>
 
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 ${
-            colors[color]
-          }`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 ${colors[color]}`}
         >
           <Icon size={20} />
         </div>
@@ -250,7 +280,7 @@ function StatCard({ title, value, description, icon: Icon, color }) {
           {description}
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -261,10 +291,10 @@ function SummaryCard({ title, value, description, icon: Icon, color }) {
   };
 
   return (
-    <div
-      className={`group rounded-2xl border bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5 ${
-        colors[color]
-      }`}
+    <motion.div
+      variants={itemVariants}
+      whileHover={{ y: -4 }}
+      className={`group rounded-2xl border bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5 ${colors[color]}`}
     >
       <div className="flex items-center gap-3">
         <div className="rounded-xl bg-current/10 p-3 transition-transform duration-300 group-hover:scale-110">
@@ -280,7 +310,7 @@ function SummaryCard({ title, value, description, icon: Icon, color }) {
       <p className="mt-3 text-[11px] text-slate-400 sm:text-xs">
         {description}
       </p>
-    </div>
+    </motion.div>
   );
 }
 
@@ -297,7 +327,11 @@ function InfoItem({ label, value }) {
 
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="flex flex-col items-center justify-center px-5 py-12 text-center"
+    >
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
         <FileText size={27} />
       </div>
@@ -307,22 +341,21 @@ function EmptyState() {
       <p className="mt-1 text-xs text-slate-400">
         Try changing your search or filters.
       </p>
-    </div>
+    </motion.div>
   );
 }
 
 export default function GateTransactions() {
-  const [transactions] = useState(initialTransactions);
+  const reduceMotion = useReducedMotion();
 
+  const [transactions] = useState(initialTransactions);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [gateFilter, setGateFilter] = useState("All");
   const [dateFilter, setDateFilter] = useState("");
-
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
-
   const [selectedTransaction, setSelectedTransaction] = useState(null);
 
   const checkOutCount = transactions.filter(
@@ -455,8 +488,7 @@ export default function GateTransactions() {
       .map((row) =>
         row
           .map(
-            (value) =>
-              `"${String(value ?? "").replace(/"/g, '""')}"`
+            (value) => `"${String(value ?? "").replace(/"/g, '""')}"`
           )
           .join(",")
       )
@@ -480,7 +512,12 @@ export default function GateTransactions() {
   };
 
   return (
-    <div className="min-w-0 space-y-5 pb-6 sm:space-y-6">
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.4 }}
+      className="min-w-0 space-y-5 pb-6 sm:space-y-6"
+    >
       {/* PAGE HEADER */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="min-w-0">
@@ -500,27 +537,39 @@ export default function GateTransactions() {
           </p>
         </div>
 
-        <button
+        <motion.button
           type="button"
           onClick={exportCSV}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D2E60] hover:shadow-lg active:translate-y-0 sm:w-auto"
+          whileHover={reduceMotion ? {} : { y: -2, scale: 1.02 }}
+          whileTap={reduceMotion ? {} : { scale: 0.97 }}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0D2E60] hover:shadow-lg sm:w-auto"
         >
           <Download size={17} />
           Export Transactions
-        </button>
+        </motion.button>
       </div>
 
       {/* DEMO NOTICE */}
-      <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800 sm:text-sm">
+      <motion.div
+        variants={itemVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800 sm:text-sm"
+      >
         <ShieldCheck size={18} className="mt-0.5 shrink-0" />
         <p>
           Demo transaction records are shown here. This page does not connect
           to a QR scanner, gate device, or live transaction database.
         </p>
-      </div>
+      </motion.div>
 
       {/* STATISTICS */}
-      <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4 sm:gap-4">
+      <motion.div
+        variants={containerVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4 sm:gap-4"
+      >
         <StatCard
           title="Total Transactions"
           value={transactions.length}
@@ -552,10 +601,15 @@ export default function GateTransactions() {
           icon={AlertTriangle}
           color="red"
         />
-      </div>
+      </motion.div>
 
       {/* MOVEMENT SUMMARY */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+      <motion.div
+        variants={containerVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4"
+      >
         <SummaryCard
           title="Students Currently Outside"
           value={outsideCount}
@@ -571,10 +625,15 @@ export default function GateTransactions() {
           icon={ArrowDownLeft}
           color="green"
         />
-      </div>
+      </motion.div>
 
       {/* FILTER SECTION */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <motion.section
+        variants={itemVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+      >
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#416FB5]">
@@ -680,19 +739,26 @@ export default function GateTransactions() {
             />
           </div>
 
-          <button
+          <motion.button
             type="button"
             onClick={resetFilters}
+            whileHover={reduceMotion ? {} : { scale: 1.03 }}
+            whileTap={reduceMotion ? {} : { scale: 0.97 }}
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:text-sm"
           >
             <X size={15} />
             Reset Filters
-          </button>
+          </motion.button>
         </div>
-      </section>
+      </motion.section>
 
       {/* TRANSACTION RECORDS */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <motion.section
+        variants={itemVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      >
         <div className="flex flex-col justify-between gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:p-5">
           <div>
             <div className="flex items-center gap-2">
@@ -741,85 +807,94 @@ export default function GateTransactions() {
             </thead>
 
             <tbody className="divide-y divide-slate-100">
-              {paginatedTransactions.map((item) => (
-                <tr
-                  key={item.id}
-                  className="transition-colors duration-200 hover:bg-blue-50/40"
-                >
-                  <td className="px-5 py-4">
-                    <p className="text-sm font-bold text-[#123C78]">
-                      {item.id}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {item.outpassId}
-                    </p>
-                  </td>
+              <AnimatePresence mode="popLayout">
+                {paginatedTransactions.map((item, index) => (
+                  <motion.tr
+                    key={item.id}
+                    layout={!reduceMotion}
+                    initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 12 }}
+                    transition={{ duration: 0.22, delay: reduceMotion ? 0 : index * 0.035 }}
+                    className="transition-colors duration-200 hover:bg-blue-50/40"
+                  >
+                    <td className="px-5 py-4">
+                      <p className="text-sm font-bold text-[#123C78]">
+                        {item.id}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        {item.outpassId}
+                      </p>
+                    </td>
 
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#123C78]">
-                        {item.studentName
-                          .split(" ")
-                          .map((word) => word[0])
-                          .slice(0, 2)
-                          .join("")
-                          .toUpperCase()}
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#123C78]">
+                          {item.studentName
+                            .split(" ")
+                            .map((word) => word[0])
+                            .slice(0, 2)
+                            .join("")
+                            .toUpperCase()}
+                        </div>
+
+                        <div>
+                          <p className="text-sm font-semibold text-slate-700">
+                            {item.studentName}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-400">
+                            {item.rollNumber}
+                          </p>
+                          <p className="mt-1 text-[11px] text-slate-400">
+                            {item.hostel} · {item.room}
+                          </p>
+                        </div>
                       </div>
+                    </td>
 
-                      <div>
-                        <p className="text-sm font-semibold text-slate-700">
-                          {item.studentName}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-400">
-                          {item.rollNumber}
-                        </p>
-                        <p className="mt-1 text-[11px] text-slate-400">
-                          {item.hostel} · {item.room}
-                        </p>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-2 text-sm text-slate-700">
+                        <MapPin size={15} className="shrink-0 text-slate-400" />
+                        {item.gate}
                       </div>
-                    </div>
-                  </td>
+                    </td>
 
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-2 text-sm text-slate-700">
-                      <MapPin size={15} className="shrink-0 text-slate-400" />
-                      {item.gate}
-                    </div>
-                  </td>
+                    <td className="px-5 py-4">
+                      <MovementBadge type={item.type} />
+                    </td>
 
-                  <td className="px-5 py-4">
-                    <MovementBadge type={item.type} />
-                  </td>
+                    <td className="whitespace-nowrap px-5 py-4">
+                      <p className="text-sm font-medium text-slate-700">
+                        {formatDateTime(item.dateTime)}
+                      </p>
+                    </td>
 
-                  <td className="whitespace-nowrap px-5 py-4">
-                    <p className="text-sm font-medium text-slate-700">
-                      {formatDateTime(item.dateTime)}
-                    </p>
-                  </td>
+                    <td className="px-5 py-4">
+                      <p className="text-sm text-slate-700">
+                        {item.securityStaff}
+                      </p>
+                    </td>
 
-                  <td className="px-5 py-4">
-                    <p className="text-sm text-slate-700">
-                      {item.securityStaff}
-                    </p>
-                  </td>
+                    <td className="px-5 py-4">
+                      <StatusBadge status={item.status} />
+                    </td>
 
-                  <td className="px-5 py-4">
-                    <StatusBadge status={item.status} />
-                  </td>
-
-                  <td className="px-5 py-4">
-                    <button
-                      type="button"
-                      onClick={() => openDetails(item)}
-                      title="View Transaction"
-                      aria-label={`View transaction ${item.id}`}
-                      className="rounded-lg p-2 text-slate-400 transition-all duration-200 hover:scale-110 hover:bg-blue-50 hover:text-blue-700"
-                    >
-                      <Eye size={17} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
+                    <td className="px-5 py-4">
+                      <motion.button
+                        type="button"
+                        onClick={() => openDetails(item)}
+                        title="View Transaction"
+                        aria-label={`View transaction ${item.id}`}
+                        whileHover={reduceMotion ? {} : { scale: 1.12 }}
+                        whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                        className="rounded-lg p-2 text-slate-400 transition-all hover:bg-blue-50 hover:text-blue-700"
+                      >
+                        <Eye size={17} />
+                      </motion.button>
+                    </td>
+                  </motion.tr>
+                ))}
+              </AnimatePresence>
 
               {paginatedTransactions.length === 0 && (
                 <tr>
@@ -833,107 +908,119 @@ export default function GateTransactions() {
         </div>
 
         {/* MOBILE AND TABLET CARDS */}
-        <div className="grid grid-cols-1 gap-3 bg-slate-50/50 p-3 min-[560px]:grid-cols-2 lg:hidden sm:p-4">
-          {paginatedTransactions.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#123C78]">
-                    <ShieldCheck size={19} />
-                  </div>
+        <motion.div
+          layout
+          className="grid grid-cols-1 gap-3 bg-slate-50/50 p-3 min-[560px]:grid-cols-2 lg:hidden sm:p-4"
+        >
+          <AnimatePresence mode="popLayout">
+            {paginatedTransactions.map((item, index) => (
+              <motion.article
+                key={item.id}
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.25, delay: reduceMotion ? 0 : index * 0.04 }}
+                whileHover={reduceMotion ? {} : { y: -3 }}
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:border-blue-200 hover:shadow-md"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#123C78]">
+                      <ShieldCheck size={19} />
+                    </div>
 
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-[#123C78]">
-                      {item.id}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {item.outpassId}
-                    </p>
-                  </div>
-                </div>
-
-                <StatusBadge status={item.status} />
-              </div>
-
-              <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
-                    {item.studentName
-                      .split(" ")
-                      .map((word) => word[0])
-                      .slice(0, 2)
-                      .join("")
-                      .toUpperCase()}
-                  </div>
-
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-700">
-                      {item.studentName}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
-                      {item.rollNumber}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="min-w-0">
-                    <p className="text-[10px] text-slate-400">Gate</p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                      <MapPin size={13} className="shrink-0 text-slate-400" />
-                      {item.gate}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] text-slate-400">Movement</p>
-                    <div className="mt-1">
-                      <MovementBadge type={item.type} />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-[#123C78]">
+                        {item.id}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        {item.outpassId}
+                      </p>
                     </div>
                   </div>
 
-                  <div>
-                    <p className="text-[10px] text-slate-400">Date & Time</p>
-                    <p className="mt-1 text-xs font-semibold text-slate-700">
-                      {formatDateTime(item.dateTime)}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] text-slate-400">Security Staff</p>
-                    <p className="mt-1 truncate text-xs font-semibold text-slate-700">
-                      {item.securityStaff}
-                    </p>
-                  </div>
+                  <StatusBadge status={item.status} />
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                  <span className="truncate text-[11px] text-slate-400">
-                    {item.hostel} · {item.room}
-                  </span>
+                <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
+                      {item.studentName
+                        .split(" ")
+                        .map((word) => word[0])
+                        .slice(0, 2)
+                        .join("")
+                        .toUpperCase()}
+                    </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openDetails(item)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-100"
-                  >
-                    <Eye size={14} />
-                    Details
-                  </button>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-slate-700">
+                        {item.studentName}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-400">
+                        {item.rollNumber}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] text-slate-400">Gate</p>
+                      <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                        <MapPin size={13} className="shrink-0 text-slate-400" />
+                        {item.gate}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] text-slate-400">Movement</p>
+                      <div className="mt-1">
+                        <MovementBadge type={item.type} />
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] text-slate-400">Date & Time</p>
+                      <p className="mt-1 text-xs font-semibold text-slate-700">
+                        {formatDateTime(item.dateTime)}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] text-slate-400">Security Staff</p>
+                      <p className="mt-1 truncate text-xs font-semibold text-slate-700">
+                        {item.securityStaff}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                    <span className="truncate text-[11px] text-slate-400">
+                      {item.hostel} · {item.room}
+                    </span>
+
+                    <motion.button
+                      type="button"
+                      onClick={() => openDetails(item)}
+                      whileTap={reduceMotion ? {} : { scale: 0.96 }}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-100"
+                    >
+                      <Eye size={14} />
+                      Details
+                    </motion.button>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </motion.article>
+            ))}
+          </AnimatePresence>
 
           {paginatedTransactions.length === 0 && (
             <div className="col-span-full">
               <EmptyState />
             </div>
           )}
-        </div>
+        </motion.div>
 
         {/* PAGINATION */}
         <div className="flex flex-col justify-between gap-3 border-t border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
@@ -968,222 +1055,214 @@ export default function GateTransactions() {
           </div>
 
           <div className="flex items-center justify-center gap-2">
-            <button
+            <motion.button
               type="button"
               disabled={currentPage === 1}
               onClick={() =>
                 setCurrentPage((p) => Math.max(1, p - 1))
               }
               aria-label="Previous page"
+              whileTap={reduceMotion ? {} : { scale: 0.9 }}
               className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft size={17} />
-            </button>
+            </motion.button>
 
             <span className="min-w-24 rounded-lg bg-[#123C78] px-3 py-2 text-center text-xs font-semibold text-white">
               Page {currentPage} of {totalPages}
             </span>
 
-            <button
+            <motion.button
               type="button"
               disabled={currentPage >= totalPages}
               onClick={() =>
                 setCurrentPage((p) => Math.min(totalPages, p + 1))
               }
               aria-label="Next page"
+              whileTap={reduceMotion ? {} : { scale: 0.9 }}
               className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRight size={17} />
-            </button>
+            </motion.button>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* TRANSACTION DETAILS MODAL */}
-      {selectedTransaction && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) closeModal();
-          }}
-        >
-          <div className="my-auto w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl animate-[modalIn_0.2s_ease-out]">
-            {/* MODAL HEADER */}
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-6">
-              <div>
-                <h2 className="text-base font-bold text-[#123C78] sm:text-lg">
-                  Transaction Details
-                </h2>
-                <p className="mt-1 text-xs text-slate-400">
-                  {selectedTransaction.id}
-                </p>
+      <AnimatePresence>
+        {selectedTransaction && (
+          <motion.div
+            key="transaction-modal"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) closeModal();
+            }}
+          >
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="my-auto w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            >
+              {/* MODAL HEADER */}
+              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-6">
+                <div>
+                  <h2 className="text-base font-bold text-[#123C78] sm:text-lg">
+                    Transaction Details
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {selectedTransaction.id}
+                  </p>
+                </div>
+
+                <motion.button
+                  type="button"
+                  onClick={closeModal}
+                  aria-label="Close transaction details"
+                  whileHover={reduceMotion ? {} : { rotate: 90 }}
+                  whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                  className="rounded-xl p-2 text-slate-400 transition-all hover:bg-slate-100 hover:text-slate-700"
+                >
+                  <X size={20} />
+                </motion.button>
               </div>
 
-              <button
-                type="button"
-                onClick={closeModal}
-                aria-label="Close transaction details"
-                className="rounded-xl p-2 text-slate-400 transition-all hover:rotate-90 hover:bg-slate-100 hover:text-slate-700"
-              >
-                <X size={20} />
-              </button>
-            </div>
+              {/* MODAL CONTENT */}
+              <div className="max-h-[calc(100dvh-160px)] space-y-5 overflow-y-auto p-4 sm:p-6">
+                {/* MOVEMENT SUMMARY */}
+                <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-blue-50 p-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#123C78] shadow-sm">
+                    {selectedTransaction.type === "Check-Out" ? (
+                      <LogOut size={23} />
+                    ) : (
+                      <LogIn size={23} />
+                    )}
+                  </div>
 
-            {/* MODAL CONTENT */}
-            <div className="max-h-[calc(100dvh-160px)] space-y-5 overflow-y-auto p-4 sm:p-6">
-              {/* MOVEMENT SUMMARY */}
-              <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-blue-50 p-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#123C78] shadow-sm">
-                  {selectedTransaction.type === "Check-Out" ? (
-                    <LogOut size={23} />
-                  ) : (
-                    <LogIn size={23} />
-                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="font-bold text-slate-800">
+                      {selectedTransaction.type}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {selectedTransaction.outpassId}
+                    </p>
+                  </div>
+
+                  <StatusBadge status={selectedTransaction.status} />
                 </div>
 
-                <div className="min-w-0 flex-1">
-                  <p className="font-bold text-slate-800">
-                    {selectedTransaction.type}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {selectedTransaction.outpassId}
-                  </p>
-                </div>
+                {/* STUDENT INFORMATION */}
+                <section>
+                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
+                    <User size={17} className="text-[#416FB5]" />
+                    Student Information
+                  </h3>
 
-                <StatusBadge status={selectedTransaction.status} />
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <InfoItem
+                      label="Student Name"
+                      value={selectedTransaction.studentName}
+                    />
+                    <InfoItem
+                      label="Roll Number"
+                      value={selectedTransaction.rollNumber}
+                    />
+                    <InfoItem
+                      label="Hostel"
+                      value={selectedTransaction.hostel}
+                    />
+                    <InfoItem
+                      label="Room"
+                      value={selectedTransaction.room}
+                    />
+                  </div>
+                </section>
+
+                {/* GATE MOVEMENT */}
+                <section>
+                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
+                    <CalendarDays size={17} className="text-[#416FB5]" />
+                    Gate Movement
+                  </h3>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <InfoItem
+                      label="Gate"
+                      value={selectedTransaction.gate}
+                    />
+                    <InfoItem
+                      label="Movement Type"
+                      value={selectedTransaction.type}
+                    />
+                    <InfoItem
+                      label="Transaction Time"
+                      value={formatDateTime(selectedTransaction.dateTime)}
+                    />
+                    <InfoItem
+                      label="Expected Return"
+                      value={formatDateTime(selectedTransaction.expectedReturn)}
+                    />
+                    <InfoItem
+                      label="Actual Return"
+                      value={formatDateTime(selectedTransaction.actualReturn)}
+                    />
+                    <InfoItem
+                      label="Security Staff"
+                      value={selectedTransaction.securityStaff}
+                    />
+                  </div>
+                </section>
+
+                {/* QR VERIFICATION */}
+                <section>
+                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
+                    <QrCode size={17} className="text-[#416FB5]" />
+                    QR Verification
+                  </h3>
+
+                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                    <p className="text-[11px] text-slate-400">
+                      QR Reference
+                    </p>
+                    <p className="mt-1 break-all text-sm font-bold text-slate-700">
+                      {selectedTransaction.qrReference}
+                    </p>
+
+                    <div className="my-3 border-t border-slate-200" />
+
+                    <p className="text-[11px] text-slate-400">Remarks</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-700">
+                      {selectedTransaction.remarks || "No remarks available"}
+                    </p>
+                  </div>
+                </section>
               </div>
 
-              {/* STUDENT INFORMATION */}
-              <section>
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
-                  <User size={17} className="text-[#416FB5]" />
-                  Student Information
-                </h3>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <InfoItem
-                    label="Student Name"
-                    value={selectedTransaction.studentName}
-                  />
-                  <InfoItem
-                    label="Roll Number"
-                    value={selectedTransaction.rollNumber}
-                  />
-                  <InfoItem
-                    label="Hostel"
-                    value={selectedTransaction.hostel}
-                  />
-                  <InfoItem
-                    label="Room"
-                    value={selectedTransaction.room}
-                  />
-                </div>
-              </section>
-
-              {/* GATE MOVEMENT */}
-              <section>
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
-                  <CalendarDays size={17} className="text-[#416FB5]" />
-                  Gate Movement
-                </h3>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <InfoItem
-                    label="Gate"
-                    value={selectedTransaction.gate}
-                  />
-                  <InfoItem
-                    label="Movement Type"
-                    value={selectedTransaction.type}
-                  />
-                  <InfoItem
-                    label="Transaction Time"
-                    value={formatDateTime(selectedTransaction.dateTime)}
-                  />
-                  <InfoItem
-                    label="Expected Return"
-                    value={formatDateTime(selectedTransaction.expectedReturn)}
-                  />
-                  <InfoItem
-                    label="Actual Return"
-                    value={formatDateTime(selectedTransaction.actualReturn)}
-                  />
-                  <InfoItem
-                    label="Security Staff"
-                    value={selectedTransaction.securityStaff}
-                  />
-                </div>
-              </section>
-
-              {/* QR VERIFICATION */}
-              <section>
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
-                  <QrCode size={17} className="text-[#416FB5]" />
-                  QR Verification
-                </h3>
-
-                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
-                  <p className="text-[11px] text-slate-400">QR Reference</p>
-                  <p className="mt-1 break-all text-sm font-bold text-slate-700">
-                    {selectedTransaction.qrReference}
-                  </p>
-
-                  <div className="my-3 border-t border-slate-200" />
-
-                  <p className="text-[11px] text-slate-400">Remarks</p>
-                  <p className="mt-1 text-sm leading-6 text-slate-700">
-                    {selectedTransaction.remarks || "No remarks available"}
-                  </p>
-                </div>
-              </section>
-            </div>
-
-            {/* MODAL FOOTER */}
-            <div className="border-t border-slate-100 p-4 sm:px-6">
-              <button
-                type="button"
-                onClick={closeModal}
-                className="w-full rounded-xl bg-[#123C78] py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#0D2E60] hover:shadow-md active:translate-y-0"
-              >
-                Close Details
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              {/* MODAL FOOTER */}
+              <div className="border-t border-slate-100 p-4 sm:px-6">
+                <motion.button
+                  type="button"
+                  onClick={closeModal}
+                  whileHover={reduceMotion ? {} : { y: -2 }}
+                  whileTap={reduceMotion ? {} : { scale: 0.98 }}
+                  className="w-full rounded-xl bg-[#123C78] py-3 text-sm font-semibold text-white transition-all hover:bg-[#0D2E60] hover:shadow-md"
+                >
+                  Close Details
+                </motion.button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <p className="pt-1 text-center text-[10px] text-slate-400 sm:text-xs">
         Hostel Outpass Management System · Gate Monitoring · Demo Data
       </p>
-
-      <style>{`
-        @keyframes modalIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px) scale(0.98);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
-        @media (max-width: 380px) {
-          input,
-          select {
-            font-size: 13px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          *,
-          *::before,
-          *::after {
-            animation-duration: 0.01ms !important;
-            transition-duration: 0.01ms !important;
-          }
-        }
-      `}</style>
-    </div>
+    </motion.div>
   );
 }

@@ -449,10 +449,7 @@ function SuperAdminDashboard() {
 
           <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="min-w-0">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-semibold text-blue-100 backdrop-blur-sm sm:text-[11px]">
-                <Sparkles size={13} />
-                ADMINISTRATION OVERVIEW
-              </div>
+              
 
               <p className="text-sm font-medium text-blue-100">
                 Welcome back, Administrator
@@ -487,7 +484,6 @@ function SuperAdminDashboard() {
 
           <div className="relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/15 pt-5 text-[10px] text-blue-100/90 sm:mt-7 sm:gap-x-6 sm:text-[11px]">
             <span className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]" />
               Dashboard active
             </span>
 
@@ -794,14 +790,7 @@ function SuperAdminDashboard() {
         </section>
 
         {/* FOOTER */}
-        <div className="flex flex-wrap items-center justify-center gap-2 border-t border-slate-200/80 pt-5 text-center text-[10px] text-slate-400">
-          <CircleCheck size={13} className="text-emerald-500" />
-          Hostel Outpass Management System
-          <span className="text-slate-300">•</span>
-          Super Admin Portal
-          <span className="text-slate-300">•</span>
-          Demo Data
-        </div>
+        
       </div>
 
       {/* LOCAL ANIMATIONS */}

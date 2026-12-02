@@ -7,27 +7,19 @@ import {
   useLocation,
 } from "react-router-dom";
 
-// ==========================================
 // COMMON
-// ==========================================
-
 import Header from "./components/common/Header";
+import Footer from "./components/common/Footer";
 import Login from "./pages/Login";
 
-// ==========================================
 // SIDEBARS
-// ==========================================
-
 import SuperAdminSidebar from "./components/organisms/SuperAdminSidebar";
 import HostelAdminSidebar from "./components/organisms/HostelAdminSidebar";
 import CaretakerSidebar from "./components/organisms/CaretakerSidebar";
 import SecuritySidebar from "./components/organisms/SecuritySidebar";
 import StudentSidebar from "./components/organisms/StudentSidebar";
 
-// ==========================================
 // SUPER ADMIN PAGES
-// ==========================================
-
 import SuperAdminDashboard from "./pages/super-admin/SuperAdminDashboard";
 import Users from "./pages/super-admin/Users";
 import Students from "./pages/super-admin/Students";
@@ -45,10 +37,7 @@ import Reports from "./pages/super-admin/Reports";
 import SuperAdminSettings from "./pages/super-admin/SuperAdminSettings";
 import SuperAdminNotifications from "./pages/super-admin/Notifications";
 
-// ==========================================
 // HOSTEL ADMIN PAGES
-// ==========================================
-
 import HostelAdminDashboard from "./pages/hostel-admin/HostelAdminDashboard";
 import HostelOutpassRequests from "./pages/hostel-admin/OutpassRequests";
 import HostelOTPVerification from "./pages/hostel-admin/OTPVerification";
@@ -66,10 +55,7 @@ import HostelMyProfile from "./pages/hostel-admin/MyProfile";
 import HostelAccountSettings from "./pages/hostel-admin/AccountSettings";
 import HostelAdminNotifications from "./pages/hostel-admin/Notifications";
 
-// ==========================================
 // CARETAKER PAGES
-// ==========================================
-
 import CaretakerDashboard from "./pages/caretaker/CaretakerDashboard";
 import CaretakerOutpassRequests from "./pages/caretaker/OutPassRequests";
 import CaretakerOTPVerification from "./pages/caretaker/OTPVerification";
@@ -83,10 +69,7 @@ import CaretakerMyProfile from "./pages/caretaker/MyProfile";
 import CaretakerAccountSettings from "./pages/caretaker/AccountSettings";
 import CaretakerNotifications from "./pages/caretaker/Notifications";
 
-// ==========================================
 // STUDENT PAGES
-// ==========================================
-
 import StudentDashboard from "./pages/student/StudentDashboard";
 import ApplyForOutpass from "./pages/student/ApplyForOutpass";
 import PendingRequestsStudent from "./pages/student/PendingRequests";
@@ -97,14 +80,9 @@ import HelpSupport from "./pages/student/Help&Support";
 import AccountSettings from "./pages/student/AccountSettings";
 import StudentLateReturns from "./pages/student/LateReturns";
 import StudentReports from "./pages/student/Reports";
-
-// NEW: STUDENT NOTIFICATIONS
 import StudentNotifications from "./pages/student/Notifications";
 
-// ==========================================
 // SECURITY PAGES
-// ==========================================
-
 import SecurityDashboard from "./pages/security/SecurityDashboard";
 import ScanQRCode from "./pages/security/ScanQRCode";
 import ManualQRReference from "./pages/security/ManualQRReference";
@@ -119,14 +97,15 @@ import SecurityOutpassHistory from "./pages/security/OutpassHistory";
 import SecurityAccountSettings from "./pages/security/AccountSettings";
 import SecurityNotifications from "./pages/security/Notifications";
 
-// ==========================================
 // APP CONTENT
-// ==========================================
-
 function AppContent() {
   const location = useLocation();
 
   const hideHeader =
+    location.pathname === "/" ||
+    location.pathname === "/login";
+
+  const hideFooter =
     location.pathname === "/" ||
     location.pathname === "/login";
 
@@ -135,22 +114,12 @@ function AppContent() {
       {!hideHeader && <Header />}
 
       <Routes>
-
-        {/* ==================================
-            LOGIN
-        ================================== */}
-
+        {/* LOGIN */}
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
 
-        {/* ==================================
-            SUPER ADMIN
-        ================================== */}
-
-        <Route
-          path="/super-admin"
-          element={<SuperAdminSidebar />}
-        >
+        {/* SUPER ADMIN */}
+        <Route path="/super-admin" element={<SuperAdminSidebar />}>
           <Route
             index
             element={<Navigate to="dashboard" replace />}
@@ -196,14 +165,8 @@ function AppContent() {
           />
         </Route>
 
-        {/* ==================================
-            HOSTEL ADMIN
-        ================================== */}
-
-        <Route
-          path="/hostel-admin"
-          element={<HostelAdminSidebar />}
-        >
+        {/* HOSTEL ADMIN */}
+        <Route path="/hostel-admin" element={<HostelAdminSidebar />}>
           <Route
             index
             element={<Navigate to="dashboard" replace />}
@@ -237,7 +200,6 @@ function AppContent() {
           />
 
           <Route path="history" element={<HostelOutpassHistory />} />
-
           <Route path="students" element={<HostelStudents />} />
 
           <Route
@@ -251,7 +213,6 @@ function AppContent() {
           />
 
           <Route path="gate-reports" element={<GateReports />} />
-
           <Route path="qr-records" element={<QRCodeRecords />} />
 
           <Route
@@ -260,7 +221,6 @@ function AppContent() {
           />
 
           <Route path="profile" element={<HostelMyProfile />} />
-
           <Route path="settings" element={<HostelAccountSettings />} />
 
           <Route
@@ -269,14 +229,8 @@ function AppContent() {
           />
         </Route>
 
-        {/* ==================================
-            CARETAKER
-        ================================== */}
-
-        <Route
-          path="/caretaker"
-          element={<CaretakerSidebar />}
-        >
+        {/* CARETAKER */}
+        <Route path="/caretaker" element={<CaretakerSidebar />}>
           <Route
             index
             element={<Navigate to="dashboard" replace />}
@@ -343,14 +297,8 @@ function AppContent() {
           />
         </Route>
 
-        {/* ==================================
-            STUDENT
-        ================================== */}
-
-        <Route
-          path="/student"
-          element={<StudentSidebar />}
-        >
+        {/* STUDENT */}
+        <Route path="/student" element={<StudentSidebar />}>
           <Route
             index
             element={<Navigate to="dashboard" replace />}
@@ -394,21 +342,14 @@ function AppContent() {
 
           <Route path="reports" element={<StudentReports />} />
 
-          {/* NEW: STUDENT NOTIFICATIONS */}
           <Route
             path="notifications"
             element={<StudentNotifications />}
           />
         </Route>
 
-        {/* ==================================
-            SECURITY
-        ================================== */}
-
-        <Route
-          path="/security"
-          element={<SecuritySidebar />}
-        >
+        {/* SECURITY */}
+        <Route path="/security" element={<SecuritySidebar />}>
           <Route
             index
             element={<Navigate to="dashboard" replace />}
@@ -416,7 +357,10 @@ function AppContent() {
 
           <Route path="dashboard" element={<SecurityDashboard />} />
 
-          <Route path="scan-qr-code" element={<ScanQRCode />} />
+          <Route
+            path="scan-qr-code"
+            element={<ScanQRCode />}
+          />
 
           <Route
             path="manual-qr-reference"
@@ -448,9 +392,15 @@ function AppContent() {
             element={<TransactionSearch />}
           />
 
-          <Route path="profile" element={<SecurityMyProfile />} />
+          <Route
+            path="profile"
+            element={<SecurityMyProfile />}
+          />
 
-          <Route path="reports" element={<SecurityReports />} />
+          <Route
+            path="reports"
+            element={<SecurityReports />}
+          />
 
           <Route
             path="outpass-history"
@@ -468,24 +418,19 @@ function AppContent() {
           />
         </Route>
 
-        {/* ==================================
-            404 - UNKNOWN ROUTE
-        ================================== */}
-
+        {/* 404 - UNKNOWN ROUTE */}
         <Route
           path="*"
           element={<Navigate to="/login" replace />}
         />
-
       </Routes>
+
+      {!hideFooter && <Footer />}
     </>
   );
 }
 
-// ==========================================
 // MAIN APP
-// ==========================================
-
 export default function App() {
   return <AppContent />;
 }

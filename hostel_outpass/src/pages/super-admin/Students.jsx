@@ -647,16 +647,7 @@ function Students() {
         </div>
 
         {/* DEMO NOTICE */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3.5 text-blue-800">
-          <GraduationCap size={19} className="mt-0.5 shrink-0" />
-          <div>
-            <p className="text-sm font-semibold">Student Directory</p>
-            <p className="mt-1 text-xs leading-5 text-blue-700">
-              This page currently uses sample student records. Changes are
-              stored in local React state for demonstration.
-            </p>
-          </div>
-        </div>
+       
 
         {/* STAT CARDS */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -1001,9 +992,7 @@ function Students() {
           </div>
         </section>
 
-        <p className="text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Student Records · Demo Data
-        </p>
+        
       </div>
 
       {/* ADD / EDIT MODAL */}

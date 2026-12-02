@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ShieldCheck,
   Search,
@@ -17,10 +18,8 @@ import {
   ChevronRight,
   Mail,
   Phone,
-  Filter,
-  UserRound,
-  CalendarDays,
   BriefcaseBusiness,
+  CalendarDays,
 } from "lucide-react";
 
 const initialAdmins = [
@@ -107,6 +106,23 @@ const getInitials = (name = "") =>
     .join("")
     .toUpperCase();
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.07 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: "easeOut" },
+  },
+};
+
 function StatusBadge({ status }) {
   const active = status === "Active";
 
@@ -137,7 +153,11 @@ function StatCard({ title, value, description, icon: Icon, color }) {
   };
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-5">
+    <motion.div
+      variants={itemVariants}
+      whileHover={{ y: -5, transition: { duration: 0.2 } }}
+      className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-shadow hover:border-blue-200 hover:shadow-lg sm:p-5"
+    >
       <div className="absolute -right-7 -top-7 h-24 w-24 rounded-full bg-slate-50 transition-transform duration-500 group-hover:scale-150" />
 
       <div className="relative flex items-center justify-between gap-3">
@@ -160,11 +180,11 @@ function StatCard({ title, value, description, icon: Icon, color }) {
           {description}
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
-function ModalHeader({ title, subtitle, onClose }) {
+function ModalHeader({ title, subtitle, onClose, reduceMotion }) {
   return (
     <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
       <div className="min-w-0">
@@ -174,14 +194,16 @@ function ModalHeader({ title, subtitle, onClose }) {
         <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
       </div>
 
-      <button
+      <motion.button
         type="button"
         onClick={onClose}
         aria-label="Close modal"
-        className="shrink-0 rounded-xl p-2 text-slate-400 transition-all hover:rotate-90 hover:bg-slate-100 hover:text-slate-700"
+        whileHover={reduceMotion ? {} : { rotate: 90 }}
+        whileTap={reduceMotion ? {} : { scale: 0.9 }}
+        className="shrink-0 rounded-xl p-2 text-slate-400 transition-all hover:bg-slate-100 hover:text-slate-700"
       >
         <X size={20} />
-      </button>
+      </motion.button>
     </div>
   );
 }
@@ -207,7 +229,11 @@ function DetailItem({ label, value, icon: Icon }) {
 
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="flex flex-col items-center justify-center px-5 py-12 text-center"
+    >
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
         <ShieldCheck size={27} />
       </div>
@@ -219,11 +245,39 @@ function EmptyState() {
       <p className="mt-1 text-xs text-slate-400">
         Try changing your search or filters.
       </p>
-    </div>
+    </motion.div>
+  );
+}
+
+function ModalOverlay({ children, onClose, reduceMotion, zIndex = 100 }) {
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className={`fixed inset-0 z-[${zIndex}] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5`}
+      style={{ zIndex }}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 12, scale: 0.97 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
+        className="my-auto w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+      >
+        {children}
+      </motion.div>
+    </motion.div>
   );
 }
 
 function HostelAdmin() {
+  const reduceMotion = useReducedMotion();
+
   const [admins, setAdmins] = useState(initialAdmins);
   const [search, setSearch] = useState("");
   const [hostelFilter, setHostelFilter] = useState("All");
@@ -239,7 +293,6 @@ function HostelAdmin() {
 
   const pageSize = 5;
 
-  // FILTER ADMINS
   const filteredAdmins = useMemo(() => {
     return admins.filter((admin) => {
       const query = search.trim().toLowerCase();
@@ -261,7 +314,6 @@ function HostelAdmin() {
     });
   }, [admins, search, hostelFilter, statusFilter]);
 
-  // PAGINATION
   const totalPages = Math.max(
     1,
     Math.ceil(filteredAdmins.length / pageSize)
@@ -274,7 +326,6 @@ function HostelAdmin() {
     safePage * pageSize
   );
 
-  // STATISTICS
   const activeCount = admins.filter(
     (admin) => admin.status === "Active"
   ).length;
@@ -286,14 +337,12 @@ function HostelAdmin() {
     0
   );
 
-  // OPEN ADD MODAL
   const openAddModal = () => {
     setEditingAdmin(null);
     setForm({ ...emptyForm });
     setShowModal(true);
   };
 
-  // OPEN EDIT MODAL
   const openEditModal = (admin) => {
     setEditingAdmin(admin);
 
@@ -311,14 +360,12 @@ function HostelAdmin() {
     setShowModal(true);
   };
 
-  // CLOSE FORM MODAL
   const closeFormModal = () => {
     setShowModal(false);
     setEditingAdmin(null);
     setForm({ ...emptyForm });
   };
 
-  // SAVE ADMIN
   const handleSave = (e) => {
     e.preventDefault();
 
@@ -370,13 +417,11 @@ function HostelAdmin() {
     setCurrentPage(1);
   };
 
-  // DELETE ADMIN
   const handleDelete = () => {
     setAdmins((prev) => prev.filter((admin) => admin.id !== deleteId));
     setDeleteId(null);
   };
 
-  // CSV EXPORT
   const exportCSV = () => {
     const headers = [
       "Name",
@@ -406,8 +451,7 @@ function HostelAdmin() {
       .map((row) =>
         row
           .map(
-            (value) =>
-              `"${String(value ?? "").replace(/"/g, '""')}"`
+            (value) => `"${String(value ?? "").replace(/"/g, '""')}"`
           )
           .join(",")
       )
@@ -431,7 +475,12 @@ function HostelAdmin() {
   };
 
   return (
-    <div className="min-w-0 space-y-5 pb-6 sm:space-y-6">
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.4 }}
+      className="min-w-0 space-y-5 pb-6 sm:space-y-6"
+    >
       {/* PAGE HEADER */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="min-w-0">
@@ -454,28 +503,37 @@ function HostelAdmin() {
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          <button
+          <motion.button
             type="button"
             onClick={exportCSV}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:px-4 sm:text-sm"
+            whileHover={reduceMotion ? {} : { y: -2, scale: 1.02 }}
+            whileTap={reduceMotion ? {} : { scale: 0.97 }}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:px-4 sm:text-sm"
           >
             <Download size={16} />
             Export CSV
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#123C78] px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#0D2E60] hover:shadow-lg sm:px-4 sm:text-sm"
+            whileHover={reduceMotion ? {} : { y: -2, scale: 1.02 }}
+            whileTap={reduceMotion ? {} : { scale: 0.97 }}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#123C78] px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#0D2E60] hover:shadow-lg sm:px-4 sm:text-sm"
           >
             <Plus size={17} />
             Add Hostel Admin
-          </button>
+          </motion.button>
         </div>
       </div>
 
       {/* STATISTICS */}
-      <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4 sm:gap-4">
+      <motion.div
+        variants={containerVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4 sm:gap-4"
+      >
         <StatCard
           title="Total Admins"
           value={admins.length}
@@ -507,10 +565,15 @@ function HostelAdmin() {
           color="violet"
           description="Students under administration"
         />
-      </div>
+      </motion.div>
 
       {/* ADMIN DIRECTORY */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <motion.section
+        variants={itemVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+      >
         {/* FILTER BAR */}
         <div className="flex flex-col gap-4 border-b border-slate-100 p-4 sm:p-5 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex items-center gap-3">
@@ -606,105 +669,117 @@ function HostelAdmin() {
             </thead>
 
             <tbody className="divide-y divide-slate-100">
-              {paginatedAdmins.map((admin) => (
-                <tr
-                  key={admin.id}
-                  className="transition-colors duration-200 hover:bg-blue-50/40"
-                >
-                  {/* ADMIN */}
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-sm font-bold text-[#123C78]">
-                        {getInitials(admin.name)}
+              <AnimatePresence mode="popLayout">
+                {paginatedAdmins.map((admin, index) => (
+                  <motion.tr
+                    key={admin.id}
+                    layout={!reduceMotion}
+                    initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 12 }}
+                    transition={{
+                      duration: 0.22,
+                      delay: reduceMotion ? 0 : index * 0.035,
+                    }}
+                    className="transition-colors duration-200 hover:bg-blue-50/40"
+                  >
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-sm font-bold text-[#123C78]">
+                          {getInitials(admin.name)}
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-700">
+                            {admin.name}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-400">
+                            {admin.email}
+                          </p>
+                        </div>
                       </div>
+                    </td>
 
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-700">
-                          {admin.name}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-400">
-                          {admin.email}
-                        </p>
+                    <td className="whitespace-nowrap px-5 py-4 text-sm font-bold text-[#123C78]">
+                      {admin.employeeId}
+                    </td>
+
+                    <td className="whitespace-nowrap px-5 py-4">
+                      <div className="flex items-center gap-2 text-sm text-slate-700">
+                        <Phone size={14} className="text-slate-400" />
+                        {admin.phone}
                       </div>
-                    </div>
-                  </td>
+                    </td>
 
-                  {/* EMPLOYEE ID */}
-                  <td className="whitespace-nowrap px-5 py-4 text-sm font-bold text-[#123C78]">
-                    {admin.employeeId}
-                  </td>
-
-                  {/* CONTACT */}
-                  <td className="whitespace-nowrap px-5 py-4">
-                    <div className="flex items-center gap-2 text-sm text-slate-700">
-                      <Phone size={14} className="text-slate-400" />
-                      {admin.phone}
-                    </div>
-                  </td>
-
-                  {/* HOSTEL */}
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-2">
-                      <Building2 size={16} className="shrink-0 text-[#416FB5]" />
-                      <div>
-                        <p className="text-sm font-medium text-slate-700">
-                          {admin.hostel}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-400">
-                          {admin.blocks}
-                        </p>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-2">
+                        <Building2
+                          size={16}
+                          className="shrink-0 text-[#416FB5]"
+                        />
+                        <div>
+                          <p className="text-sm font-medium text-slate-700">
+                            {admin.hostel}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-400">
+                            {admin.blocks}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </td>
+                    </td>
 
-                  {/* STUDENTS */}
-                  <td className="px-5 py-4">
-                    <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">
-                      {admin.students}
-                    </span>
-                  </td>
+                    <td className="px-5 py-4">
+                      <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">
+                        {admin.students}
+                      </span>
+                    </td>
 
-                  {/* STATUS */}
-                  <td className="px-5 py-4">
-                    <StatusBadge status={admin.status} />
-                  </td>
+                    <td className="px-5 py-4">
+                      <StatusBadge status={admin.status} />
+                    </td>
 
-                  {/* ACTIONS */}
-                  <td className="px-5 py-4">
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        title="View Admin"
-                        aria-label={`View ${admin.name}`}
-                        onClick={() => setViewingAdmin(admin)}
-                        className="rounded-lg p-2 text-slate-400 transition-all hover:scale-110 hover:bg-blue-50 hover:text-blue-600"
-                      >
-                        <Eye size={16} />
-                      </button>
+                    <td className="px-5 py-4">
+                      <div className="flex items-center gap-1">
+                        <motion.button
+                          type="button"
+                          title="View Admin"
+                          aria-label={`View ${admin.name}`}
+                          onClick={() => setViewingAdmin(admin)}
+                          whileHover={reduceMotion ? {} : { scale: 1.12 }}
+                          whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                          className="rounded-lg p-2 text-slate-400 transition-all hover:bg-blue-50 hover:text-blue-600"
+                        >
+                          <Eye size={16} />
+                        </motion.button>
 
-                      <button
-                        type="button"
-                        title="Edit Admin"
-                        aria-label={`Edit ${admin.name}`}
-                        onClick={() => openEditModal(admin)}
-                        className="rounded-lg p-2 text-slate-400 transition-all hover:scale-110 hover:bg-orange-50 hover:text-orange-600"
-                      >
-                        <Pencil size={16} />
-                      </button>
+                        <motion.button
+                          type="button"
+                          title="Edit Admin"
+                          aria-label={`Edit ${admin.name}`}
+                          onClick={() => openEditModal(admin)}
+                          whileHover={reduceMotion ? {} : { scale: 1.12 }}
+                          whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                          className="rounded-lg p-2 text-slate-400 transition-all hover:bg-orange-50 hover:text-orange-600"
+                        >
+                          <Pencil size={16} />
+                        </motion.button>
 
-                      <button
-                        type="button"
-                        title="Delete Admin"
-                        aria-label={`Delete ${admin.name}`}
-                        onClick={() => setDeleteId(admin.id)}
-                        className="rounded-lg p-2 text-slate-400 transition-all hover:scale-110 hover:bg-red-50 hover:text-red-600"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                        <motion.button
+                          type="button"
+                          title="Delete Admin"
+                          aria-label={`Delete ${admin.name}`}
+                          onClick={() => setDeleteId(admin.id)}
+                          whileHover={reduceMotion ? {} : { scale: 1.12 }}
+                          whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                          className="rounded-lg p-2 text-slate-400 transition-all hover:bg-red-50 hover:text-red-600"
+                        >
+                          <Trash2 size={16} />
+                        </motion.button>
+                      </div>
+                    </td>
+                  </motion.tr>
+                ))}
+              </AnimatePresence>
 
               {paginatedAdmins.length === 0 && (
                 <tr>
@@ -718,102 +793,119 @@ function HostelAdmin() {
         </div>
 
         {/* MOBILE AND TABLET ADMIN CARDS */}
-        <div className="grid grid-cols-1 gap-3 bg-slate-50/50 p-3 min-[560px]:grid-cols-2 lg:hidden sm:p-4">
-          {paginatedAdmins.map((admin) => (
-            <article
-              key={admin.id}
-              className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-sm font-bold text-[#123C78]">
-                    {getInitials(admin.name)}
+        <motion.div
+          layout
+          className="grid grid-cols-1 gap-3 bg-slate-50/50 p-3 min-[560px]:grid-cols-2 lg:hidden sm:p-4"
+        >
+          <AnimatePresence mode="popLayout">
+            {paginatedAdmins.map((admin, index) => (
+              <motion.article
+                key={admin.id}
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{
+                  duration: 0.25,
+                  delay: reduceMotion ? 0 : index * 0.04,
+                }}
+                whileHover={reduceMotion ? {} : { y: -3 }}
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:border-blue-200 hover:shadow-md"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-sm font-bold text-[#123C78]">
+                      {getInitials(admin.name)}
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-slate-800">
+                        {admin.name}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-[#416FB5]">
+                        {admin.employeeId}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-slate-800">
-                      {admin.name}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-[#416FB5]">
-                      {admin.employeeId}
-                    </p>
+                  <StatusBadge status={admin.status} />
+                </div>
+
+                <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
+                  <div className="flex min-w-0 items-center gap-2 text-xs text-slate-500">
+                    <Mail size={14} className="shrink-0 text-slate-400" />
+                    <span className="truncate">{admin.email}</span>
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                    <Phone size={14} className="shrink-0 text-slate-400" />
+                    {admin.phone}
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                    <Building2 size={14} className="shrink-0 text-slate-400" />
+                    <span>
+                      {admin.hostel} · {admin.blocks}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+                    <span className="text-xs text-slate-500">
+                      Managed Students
+                    </span>
+                    <span className="text-sm font-bold text-[#123C78]">
+                      {admin.students}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+                    <span className="text-[11px] text-slate-400">
+                      Joined {admin.joined}
+                    </span>
+
+                    <div className="flex items-center gap-1">
+                      <motion.button
+                        type="button"
+                        title="View Admin"
+                        onClick={() => setViewingAdmin(admin)}
+                        whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                        className="rounded-lg p-2 text-slate-400 transition-all hover:bg-blue-50 hover:text-blue-600"
+                      >
+                        <Eye size={16} />
+                      </motion.button>
+
+                      <motion.button
+                        type="button"
+                        title="Edit Admin"
+                        onClick={() => openEditModal(admin)}
+                        whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                        className="rounded-lg p-2 text-slate-400 transition-all hover:bg-orange-50 hover:text-orange-600"
+                      >
+                        <Pencil size={16} />
+                      </motion.button>
+
+                      <motion.button
+                        type="button"
+                        title="Delete Admin"
+                        onClick={() => setDeleteId(admin.id)}
+                        whileTap={reduceMotion ? {} : { scale: 0.9 }}
+                        className="rounded-lg p-2 text-slate-400 transition-all hover:bg-red-50 hover:text-red-600"
+                      >
+                        <Trash2 size={16} />
+                      </motion.button>
+                    </div>
                   </div>
                 </div>
-
-                <StatusBadge status={admin.status} />
-              </div>
-
-              <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
-                <div className="flex min-w-0 items-center gap-2 text-xs text-slate-500">
-                  <Mail size={14} className="shrink-0 text-slate-400" />
-                  <span className="truncate">{admin.email}</span>
-                </div>
-
-                <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <Phone size={14} className="shrink-0 text-slate-400" />
-                  {admin.phone}
-                </div>
-
-                <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <Building2 size={14} className="shrink-0 text-slate-400" />
-                  <span>
-                    {admin.hostel} · {admin.blocks}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
-                  <span className="text-xs text-slate-500">
-                    Managed Students
-                  </span>
-                  <span className="text-sm font-bold text-[#123C78]">
-                    {admin.students}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                  <span className="text-[11px] text-slate-400">
-                    Joined {admin.joined}
-                  </span>
-
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      title="View Admin"
-                      onClick={() => setViewingAdmin(admin)}
-                      className="rounded-lg p-2 text-slate-400 transition-all hover:bg-blue-50 hover:text-blue-600"
-                    >
-                      <Eye size={16} />
-                    </button>
-
-                    <button
-                      type="button"
-                      title="Edit Admin"
-                      onClick={() => openEditModal(admin)}
-                      className="rounded-lg p-2 text-slate-400 transition-all hover:bg-orange-50 hover:text-orange-600"
-                    >
-                      <Pencil size={16} />
-                    </button>
-
-                    <button
-                      type="button"
-                      title="Delete Admin"
-                      onClick={() => setDeleteId(admin.id)}
-                      className="rounded-lg p-2 text-slate-400 transition-all hover:bg-red-50 hover:text-red-600"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+              </motion.article>
+            ))}
+          </AnimatePresence>
 
           {paginatedAdmins.length === 0 && (
             <div className="col-span-full">
               <EmptyState />
             </div>
           )}
-        </div>
+        </motion.div>
 
         {/* PAGINATION */}
         <div className="flex flex-col justify-between gap-3 border-t border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
@@ -821,63 +913,63 @@ function HostelAdmin() {
             Showing{" "}
             {filteredAdmins.length === 0
               ? 0
-              : (safePage - 1) * pageSize + 1}
-            {" "}to{" "}
-            {Math.min(safePage * pageSize, filteredAdmins.length)}
-            {" "}of {filteredAdmins.length} administrators
+              : (safePage - 1) * pageSize + 1}{" "}
+            to {Math.min(safePage * pageSize, filteredAdmins.length)} of{" "}
+            {filteredAdmins.length} administrators
           </p>
 
           <div className="flex items-center justify-center gap-2">
-            <button
+            <motion.button
               type="button"
               disabled={safePage === 1}
               onClick={() =>
                 setCurrentPage((p) => Math.max(1, p - 1))
               }
               aria-label="Previous page"
+              whileTap={reduceMotion ? {} : { scale: 0.9 }}
               className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft size={17} />
-            </button>
+            </motion.button>
 
             <span className="min-w-20 rounded-lg bg-[#123C78] px-3 py-2 text-center text-xs font-semibold text-white">
               {safePage} / {totalPages}
             </span>
 
-            <button
+            <motion.button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() =>
                 setCurrentPage((p) => Math.min(totalPages, p + 1))
               }
               aria-label="Next page"
+              whileTap={reduceMotion ? {} : { scale: 0.9 }}
               className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRight size={17} />
-            </button>
+            </motion.button>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ADD / EDIT MODAL */}
-      {showModal && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) closeFormModal();
-          }}
-        >
-          <div className="my-auto w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl animate-[modalIn_0.2s_ease-out]">
+      <AnimatePresence>
+        {showModal && (
+          <ModalOverlay
+            onClose={closeFormModal}
+            reduceMotion={reduceMotion}
+            zIndex={100}
+          >
             <ModalHeader
               title={editingAdmin ? "Edit Hostel Admin" : "Add Hostel Admin"}
               subtitle="Enter administrator details and hostel assignment."
               onClose={closeFormModal}
+              reduceMotion={reduceMotion}
             />
 
             <form onSubmit={handleSave}>
               <div className="max-h-[calc(100dvh-190px)] space-y-4 overflow-y-auto p-4 sm:p-6">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {/* FULL NAME */}
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="admin-name"
@@ -898,7 +990,6 @@ function HostelAdmin() {
                     />
                   </div>
 
-                  {/* EMPLOYEE ID */}
                   <div>
                     <label
                       htmlFor="admin-employee-id"
@@ -922,7 +1013,6 @@ function HostelAdmin() {
                     />
                   </div>
 
-                  {/* PHONE */}
                   <div>
                     <label
                       htmlFor="admin-phone"
@@ -950,7 +1040,6 @@ function HostelAdmin() {
                     />
                   </div>
 
-                  {/* EMAIL */}
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="admin-email"
@@ -972,7 +1061,6 @@ function HostelAdmin() {
                     />
                   </div>
 
-                  {/* HOSTEL */}
                   <div>
                     <label
                       htmlFor="admin-hostel"
@@ -999,7 +1087,6 @@ function HostelAdmin() {
                     </select>
                   </div>
 
-                  {/* BLOCK */}
                   <div>
                     <label
                       htmlFor="admin-block"
@@ -1026,7 +1113,6 @@ function HostelAdmin() {
                     </select>
                   </div>
 
-                  {/* STUDENTS */}
                   <div>
                     <label
                       htmlFor="admin-students"
@@ -1050,7 +1136,6 @@ function HostelAdmin() {
                     />
                   </div>
 
-                  {/* STATUS */}
                   <div>
                     <label
                       htmlFor="admin-status"
@@ -1074,45 +1159,51 @@ function HostelAdmin() {
                 </div>
               </div>
 
-              {/* FORM FOOTER */}
               <div className="flex flex-col-reverse gap-2 border-t border-slate-100 p-4 sm:flex-row sm:justify-end sm:px-6">
-                <button
+                <motion.button
                   type="button"
                   onClick={closeFormModal}
+                  whileTap={reduceMotion ? {} : { scale: 0.97 }}
                   className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition-all hover:bg-slate-50"
                 >
                   Cancel
-                </button>
+                </motion.button>
 
-                <button
+                <motion.button
                   type="submit"
-                  className="rounded-xl bg-[#123C78] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#0D2E60] hover:shadow-md"
+                  whileHover={reduceMotion ? {} : { y: -2 }}
+                  whileTap={reduceMotion ? {} : { scale: 0.97 }}
+                  className="rounded-xl bg-[#123C78] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#0D2E60] hover:shadow-md"
                 >
                   {editingAdmin ? "Save Changes" : "Add Admin"}
-                </button>
+                </motion.button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+          </ModalOverlay>
+        )}
+      </AnimatePresence>
 
       {/* VIEW ADMIN MODAL */}
-      {viewingAdmin && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setViewingAdmin(null);
-          }}
-        >
-          <div className="my-auto w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl animate-[modalIn_0.2s_ease-out]">
+      <AnimatePresence>
+        {viewingAdmin && (
+          <ModalOverlay
+            onClose={() => setViewingAdmin(null)}
+            reduceMotion={reduceMotion}
+            zIndex={100}
+          >
             <ModalHeader
               title="Administrator Details"
               subtitle="Hostel administrator profile information"
               onClose={() => setViewingAdmin(null)}
+              reduceMotion={reduceMotion}
             />
 
             <div className="max-h-[calc(100dvh-150px)] overflow-y-auto p-4 sm:p-6">
-              <div className="flex flex-col items-center text-center">
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-col items-center text-center"
+              >
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#EEF4FF] text-xl font-bold text-[#123C78] ring-4 ring-blue-50">
                   {getInitials(viewingAdmin.name)}
                 </div>
@@ -1128,7 +1219,7 @@ function HostelAdmin() {
                 <div className="mt-3">
                   <StatusBadge status={viewingAdmin.status} />
                 </div>
-              </div>
+              </motion.div>
 
               <div className="mt-6 grid grid-cols-1 gap-3">
                 <DetailItem
@@ -1168,79 +1259,86 @@ function HostelAdmin() {
                 />
               </div>
 
-              <button
+              <motion.button
                 type="button"
                 onClick={() => setViewingAdmin(null)}
-                className="mt-5 w-full rounded-xl bg-[#123C78] py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#0D2E60] hover:shadow-md"
+                whileHover={reduceMotion ? {} : { y: -2 }}
+                whileTap={reduceMotion ? {} : { scale: 0.98 }}
+                className="mt-5 w-full rounded-xl bg-[#123C78] py-3 text-sm font-semibold text-white transition-all hover:bg-[#0D2E60] hover:shadow-md"
               >
                 Close
-              </button>
+              </motion.button>
             </div>
-          </div>
-        </div>
-      )}
+          </ModalOverlay>
+        )}
+      </AnimatePresence>
 
       {/* DELETE CONFIRMATION */}
-      {deleteId !== null && (
-        <div
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setDeleteId(null);
-          }}
-        >
-          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl animate-[modalIn_0.2s_ease-out] sm:p-6">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
-              <Trash2 size={22} />
-            </div>
-
-            <h2 className="mt-4 text-lg font-bold text-slate-800">
-              Delete Hostel Admin?
-            </h2>
-
-            <p className="mt-2 text-sm leading-6 text-slate-500">
-              Are you sure you want to delete this administrator from the demo
-              list? This action cannot be undone.
-            </p>
-
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setDeleteId(null)}
-                className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all hover:bg-slate-50"
+      <AnimatePresence>
+        {deleteId !== null && (
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/50 p-3 backdrop-blur-sm"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setDeleteId(null);
+            }}
+          >
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.97 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
+            >
+              <motion.div
+                initial={reduceMotion ? false : { scale: 0.7 }}
+                animate={{ scale: 1 }}
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600"
               >
-                Cancel
-              </button>
+                <Trash2 size={22} />
+              </motion.div>
 
-              <button
-                type="button"
-                onClick={handleDelete}
-                className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-rose-700 hover:shadow-md"
-              >
-                Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              <h2 className="mt-4 text-lg font-bold text-slate-800">
+                Delete Hostel Admin?
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-slate-500">
+                Are you sure you want to delete this administrator from the demo
+                list? This action cannot be undone.
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <motion.button
+                  type="button"
+                  onClick={() => setDeleteId(null)}
+                  whileTap={reduceMotion ? {} : { scale: 0.97 }}
+                  className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all hover:bg-slate-50"
+                >
+                  Cancel
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  onClick={handleDelete}
+                  whileTap={reduceMotion ? {} : { scale: 0.97 }}
+                  className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-rose-700 hover:shadow-md"
+                >
+                  Delete
+                </motion.button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* FOOTER */}
       <p className="pt-1 text-center text-[10px] text-slate-400 sm:text-xs">
         Hostel Outpass Management System · Hostel Admin Records · Demo Data
       </p>
 
-      {/* RESPONSIVE ANIMATION */}
       <style>{`
-        @keyframes modalIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px) scale(0.98);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
         @media (max-width: 380px) {
           input,
           select {
@@ -1257,7 +1355,7 @@ function HostelAdmin() {
           }
         }
       `}</style>
-    </div>
+    </motion.div>
   );
 }
 
