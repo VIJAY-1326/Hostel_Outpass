@@ -98,6 +98,9 @@ import AccountSettings from "./pages/student/AccountSettings";
 import StudentLateReturns from "./pages/student/LateReturns";
 import StudentReports from "./pages/student/Reports";
 
+// NEW: STUDENT NOTIFICATIONS
+import StudentNotifications from "./pages/student/Notifications";
+
 // ==========================================
 // SECURITY PAGES
 // ==========================================
@@ -114,8 +117,6 @@ import SecurityMyProfile from "./pages/security/MyProfile";
 import SecurityReports from "./pages/security/Reports";
 import SecurityOutpassHistory from "./pages/security/OutpassHistory";
 import SecurityAccountSettings from "./pages/security/AccountSettings";
-
-// NEW: SECURITY NOTIFICATIONS
 import SecurityNotifications from "./pages/security/Notifications";
 
 // ==========================================
@@ -392,6 +393,12 @@ function AppContent() {
           />
 
           <Route path="reports" element={<StudentReports />} />
+
+          {/* NEW: STUDENT NOTIFICATIONS */}
+          <Route
+            path="notifications"
+            element={<StudentNotifications />}
+          />
         </Route>
 
         {/* ==================================
@@ -455,7 +462,6 @@ function AppContent() {
             element={<SecurityAccountSettings />}
           />
 
-          {/* NEW SECURITY NOTIFICATIONS ROUTE */}
           <Route
             path="notifications"
             element={<SecurityNotifications />}

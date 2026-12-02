@@ -13,7 +13,7 @@ import {
   Settings,
   ClockAlert,
   BarChart3,
-  UserRound,
+  Bell,
   LogOut,
   ChevronRight,
   Building2,
@@ -31,31 +31,76 @@ function StudentSidebar() {
     {
       title: "OVERVIEW",
       items: [
-        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
+        {
+          name: "Dashboard",
+          path: "dashboard",
+          icon: LayoutDashboard,
+        },
       ],
     },
     {
       title: "OUTPASS MANAGEMENT",
       items: [
-        { name: "Apply for Outpass", path: "apply-for-outpass", icon: FilePlus2 },
-        { name: "Pending Requests", path: "pending-requests", icon: Clock },
-        { name: "Approved Outpasses", path: "approved-outpasses", icon: ClipboardCheck },
-        { name: "My QR Code", path: "my-qr-code", icon: QrCode },
-        { name: "Outpass & History", path: "history", icon: History },
+        {
+          name: "Apply for Outpass",
+          path: "apply-for-outpass",
+          icon: FilePlus2,
+        },
+        {
+          name: "Pending Requests",
+          path: "pending-requests",
+          icon: Clock,
+        },
+        {
+          name: "Approved Outpasses",
+          path: "approved-outpasses",
+          icon: ClipboardCheck,
+        },
+        {
+          name: "My QR Code",
+          path: "my-qr-code",
+          icon: QrCode,
+        },
+        {
+          name: "Outpass & History",
+          path: "history",
+          icon: History,
+        },
       ],
     },
     {
       title: "SUPPORT & REPORTS",
       items: [
-        { name: "Help & Support", path: "help-support", icon: Headset },
-        { name: "Late Returns", path: "late-returns", icon: ClockAlert },
-        { name: "Reports", path: "reports", icon: BarChart3 },
+        {
+          name: "Notifications",
+          path: "notifications",
+          icon: Bell,
+        },
+        {
+          name: "Help & Support",
+          path: "help-support",
+          icon: Headset,
+        },
+        {
+          name: "Late Returns",
+          path: "late-returns",
+          icon: ClockAlert,
+        },
+        {
+          name: "Reports",
+          path: "reports",
+          icon: BarChart3,
+        },
       ],
     },
     {
       title: "ACCOUNT",
       items: [
-        { name: "Account Settings", path: "account-settings", icon: Settings },
+        {
+          name: "Account Settings",
+          path: "account-settings",
+          icon: Settings,
+        },
       ],
     },
   ];
