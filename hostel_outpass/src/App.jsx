@@ -7,10 +7,21 @@ import {
   useLocation,
 } from "react-router-dom";
 
-// COMMON
+// COMMON COMPONENTS
 import Header from "./components/common/Header";
 import Footer from "./components/common/Footer";
 import Login from "./pages/Login";
+
+// PUBLIC WEBSITE COMPONENTS
+import Navbar from "./components/public/Navbar";
+import PublicFooter from "./components/public/Footer";
+
+// PUBLIC WEBSITE PAGES
+import Home from "./pages/public/Home";
+import About from "./pages/public/About";
+import Features from "./pages/public/Features";
+import HowItWorks from "./pages/public/HowItWorks.jsx";
+import Contact from "./pages/public/Contact";
 
 // SIDEBARS
 import SuperAdminSidebar from "./components/organisms/SuperAdminSidebar";
@@ -100,39 +111,110 @@ import SecurityNotifications from "./pages/security/Notifications";
 // APP CONTENT
 function AppContent() {
   const location = useLocation();
+  const pathname = location.pathname;
 
-  const hideHeader =
-    location.pathname === "/" ||
-    location.pathname === "/login";
+  // PUBLIC WEBSITE ROUTES
+  const publicPaths = [
+    "/",
+    "/about",
+    "/features",
+    "/how-it-works",
+    "/contact",
+  ];
 
-  const hideFooter =
-    location.pathname === "/" ||
-    location.pathname === "/login";
+  const isPublicPage = publicPaths.includes(pathname);
+
+  // LOGIN PAGE
+  const isLoginPage = pathname === "/login";
+
+  // DASHBOARD PAGES
+  const dashboardPrefixes = [
+    "/super-admin",
+    "/hostel-admin",
+    "/caretaker",
+    "/student",
+    "/security",
+  ];
+
+  const isDashboardPage = dashboardPrefixes.some((prefix) =>
+    pathname.startsWith(prefix)
+  );
 
   return (
     <>
-      {!hideHeader && <Header />}
+      {/* PUBLIC NAVBAR */}
+      {isPublicPage && <Navbar />}
+
+      {/* DASHBOARD HEADER */}
+      {isDashboardPage && <Header />}
 
       <Routes>
+        {/* ===================================== */}
+        {/* PUBLIC WEBSITE ROUTES */}
+        {/* ===================================== */}
+
+        <Route path="/" element={<Home />} />
+
+        <Route path="/about" element={<About />} />
+
+        <Route path="/features" element={<Features />} />
+
+        <Route path="/how-it-works" element={<HowItWorks />} />
+
+        <Route path="/contact" element={<Contact />} />
+
+        {/* ===================================== */}
         {/* LOGIN */}
-        <Route path="/" element={<Login />} />
+        {/* ===================================== */}
+
         <Route path="/login" element={<Login />} />
 
+        {/* ===================================== */}
         {/* SUPER ADMIN */}
-        <Route path="/super-admin" element={<SuperAdminSidebar />}>
+        {/* ===================================== */}
+
+        <Route
+          path="/super-admin"
+          element={<SuperAdminSidebar />}
+        >
           <Route
             index
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<SuperAdminDashboard />} />
+          <Route
+            path="dashboard"
+            element={<SuperAdminDashboard />}
+          />
+
           <Route path="users" element={<Users />} />
+
           <Route path="students" element={<Students />} />
-          <Route path="hostel-admins" element={<HostelAdmin />} />
-          <Route path="caretakers" element={<Caretaker />} />
-          <Route path="security-staff" element={<SecurityStaff />} />
-          <Route path="hostel-blocks" element={<HostelBlocks />} />
-          <Route path="outpasses" element={<Outpass />} />
+
+          <Route
+            path="hostel-admins"
+            element={<HostelAdmin />}
+          />
+
+          <Route
+            path="caretakers"
+            element={<Caretaker />}
+          />
+
+          <Route
+            path="security-staff"
+            element={<SecurityStaff />}
+          />
+
+          <Route
+            path="hostel-blocks"
+            element={<HostelBlocks />}
+          />
+
+          <Route
+            path="outpasses"
+            element={<Outpass />}
+          />
 
           <Route
             path="gate-transactions"
@@ -154,10 +236,25 @@ function AppContent() {
             element={<QrCodesRecords />}
           />
 
-          <Route path="late-returns" element={<LateReturns />} />
-          <Route path="audit-logs" element={<AuditLogs />} />
-          <Route path="reports" element={<Reports />} />
-          <Route path="settings" element={<SuperAdminSettings />} />
+          <Route
+            path="late-returns"
+            element={<LateReturns />}
+          />
+
+          <Route
+            path="audit-logs"
+            element={<AuditLogs />}
+          />
+
+          <Route
+            path="reports"
+            element={<Reports />}
+          />
+
+          <Route
+            path="settings"
+            element={<SuperAdminSettings />}
+          />
 
           <Route
             path="notifications"
@@ -165,14 +262,23 @@ function AppContent() {
           />
         </Route>
 
+        {/* ===================================== */}
         {/* HOSTEL ADMIN */}
-        <Route path="/hostel-admin" element={<HostelAdminSidebar />}>
+        {/* ===================================== */}
+
+        <Route
+          path="/hostel-admin"
+          element={<HostelAdminSidebar />}
+        >
           <Route
             index
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<HostelAdminDashboard />} />
+          <Route
+            path="dashboard"
+            element={<HostelAdminDashboard />}
+          />
 
           <Route
             path="requests"
@@ -199,8 +305,15 @@ function AppContent() {
             element={<HostelRejectedOutpasses />}
           />
 
-          <Route path="history" element={<HostelOutpassHistory />} />
-          <Route path="students" element={<HostelStudents />} />
+          <Route
+            path="history"
+            element={<HostelOutpassHistory />}
+          />
+
+          <Route
+            path="students"
+            element={<HostelStudents />}
+          />
 
           <Route
             path="rooms-occupancy"
@@ -212,16 +325,30 @@ function AppContent() {
             element={<CaretakerManagement />}
           />
 
-          <Route path="gate-reports" element={<GateReports />} />
-          <Route path="qr-records" element={<QRCodeRecords />} />
+          <Route
+            path="gate-reports"
+            element={<GateReports />}
+          />
+
+          <Route
+            path="qr-records"
+            element={<QRCodeRecords />}
+          />
 
           <Route
             path="gate-transactions"
             element={<HostelGateTransactions />}
           />
 
-          <Route path="profile" element={<HostelMyProfile />} />
-          <Route path="settings" element={<HostelAccountSettings />} />
+          <Route
+            path="profile"
+            element={<HostelMyProfile />}
+          />
+
+          <Route
+            path="settings"
+            element={<HostelAccountSettings />}
+          />
 
           <Route
             path="notifications"
@@ -229,8 +356,14 @@ function AppContent() {
           />
         </Route>
 
+        {/* ===================================== */}
         {/* CARETAKER */}
-        <Route path="/caretaker" element={<CaretakerSidebar />}>
+        {/* ===================================== */}
+
+        <Route
+          path="/caretaker"
+          element={<CaretakerSidebar />}
+        >
           <Route
             index
             element={<Navigate to="dashboard" replace />}
@@ -297,14 +430,23 @@ function AppContent() {
           />
         </Route>
 
+        {/* ===================================== */}
         {/* STUDENT */}
-        <Route path="/student" element={<StudentSidebar />}>
+        {/* ===================================== */}
+
+        <Route
+          path="/student"
+          element={<StudentSidebar />}
+        >
           <Route
             index
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<StudentDashboard />} />
+          <Route
+            path="dashboard"
+            element={<StudentDashboard />}
+          />
 
           <Route
             path="apply-for-outpass"
@@ -321,14 +463,20 @@ function AppContent() {
             element={<ApprovedOutpassesStudent />}
           />
 
-          <Route path="my-qr-code" element={<MyQRCode />} />
+          <Route
+            path="my-qr-code"
+            element={<MyQRCode />}
+          />
 
           <Route
             path="history"
             element={<StudentOutpassHistory />}
           />
 
-          <Route path="help-support" element={<HelpSupport />} />
+          <Route
+            path="help-support"
+            element={<HelpSupport />}
+          />
 
           <Route
             path="account-settings"
@@ -340,7 +488,10 @@ function AppContent() {
             element={<StudentLateReturns />}
           />
 
-          <Route path="reports" element={<StudentReports />} />
+          <Route
+            path="reports"
+            element={<StudentReports />}
+          />
 
           <Route
             path="notifications"
@@ -348,14 +499,23 @@ function AppContent() {
           />
         </Route>
 
+        {/* ===================================== */}
         {/* SECURITY */}
-        <Route path="/security" element={<SecuritySidebar />}>
+        {/* ===================================== */}
+
+        <Route
+          path="/security"
+          element={<SecuritySidebar />}
+        >
           <Route
             index
             element={<Navigate to="dashboard" replace />}
           />
 
-          <Route path="dashboard" element={<SecurityDashboard />} />
+          <Route
+            path="dashboard"
+            element={<SecurityDashboard />}
+          />
 
           <Route
             path="scan-qr-code"
@@ -418,14 +578,21 @@ function AppContent() {
           />
         </Route>
 
+        {/* ===================================== */}
         {/* 404 - UNKNOWN ROUTE */}
+        {/* ===================================== */}
+
         <Route
           path="*"
-          element={<Navigate to="/login" replace />}
+          element={<Navigate to="/" replace />}
         />
       </Routes>
 
-      {!hideFooter && <Footer />}
+      {/* PUBLIC WEBSITE FOOTER */}
+      {isPublicPage && <PublicFooter />}
+
+      {/* DASHBOARD FOOTER */}
+      {isDashboardPage && <Footer />}
     </>
   );
 }
