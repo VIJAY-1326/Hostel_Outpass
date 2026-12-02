@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import {
   Search,
   Plus,
@@ -102,7 +102,75 @@ const emptyForm = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-700 outline-none transition-all duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";
+
+function StatCard({ title, value, subtitle, icon: Icon, color }) {
+  return (
+    <div className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-slate-500">{title}</p>
+          <h3 className="mt-2 text-2xl font-bold text-slate-800">
+            {value}
+          </h3>
+          <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
+        </div>
+        <div
+          className={`rounded-xl p-3 transition-transform duration-300 group-hover:scale-110 ${color}`}
+        >
+          <Icon size={21} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StatusBadge({ status }) {
+  const active = status === "Active";
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
+        active
+          ? "bg-emerald-50 text-emerald-700"
+          : "bg-slate-100 text-slate-500"
+      }`}
+    >
+      {active ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
+      {status}
+    </span>
+  );
+}
+
+function ModalHeader({ title, description, onClose }) {
+  return (
+    <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+      <div>
+        <h2 className="text-lg font-bold text-slate-800">{title}</h2>
+        <p className="mt-1 text-xs text-slate-500">{description}</p>
+      </div>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close modal"
+        className="rounded-xl p-2 text-slate-400 transition hover:rotate-90 hover:bg-slate-100 hover:text-slate-700"
+      >
+        <X size={20} />
+      </button>
+    </div>
+  );
+}
+
+function DetailItem({ label, value }) {
+  return (
+    <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+      <p className="text-xs text-slate-400">{label}</p>
+      <p className="mt-1 break-words text-sm font-semibold text-slate-700">
+        {value}
+      </p>
+    </div>
+  );
+}
 
 export default function HostelBlocks() {
   const [blocks, setBlocks] = useState(initialBlocks);
@@ -119,17 +187,28 @@ export default function HostelBlocks() {
 
   const totalBlocks = blocks.length;
   const activeBlocks = blocks.filter((b) => b.status === "Active").length;
-  const totalRooms = blocks.reduce((sum, b) => sum + Number(b.totalRooms), 0);
-  const totalBeds = blocks.reduce((sum, b) => sum + Number(b.totalBeds), 0);
+  const totalRooms = blocks.reduce(
+    (sum, b) => sum + Number(b.totalRooms),
+    0
+  );
+  const totalBeds = blocks.reduce(
+    (sum, b) => sum + Number(b.totalBeds),
+    0
+  );
   const occupiedBeds = blocks.reduce(
     (sum, b) => sum + Number(b.occupiedBeds),
     0
   );
 
-  const filteredBlocks = useMemo(() => {
-    return blocks.filter((block) => {
-      const searchText = search.toLowerCase();
+  const availableBeds = Math.max(totalBeds - occupiedBeds, 0);
+  const occupancyPercentage = totalBeds
+    ? Math.min((occupiedBeds / totalBeds) * 100, 100)
+    : 0;
 
+  const filteredBlocks = useMemo(() => {
+    const searchText = search.trim().toLowerCase();
+
+    return blocks.filter((block) => {
       const matchesSearch =
         block.blockName.toLowerCase().includes(searchText) ||
         block.blockCode.toLowerCase().includes(searchText) ||
@@ -146,11 +225,22 @@ export default function HostelBlocks() {
     });
   }, [blocks, search, typeFilter, statusFilter]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredBlocks.length / pageSize));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredBlocks.length / pageSize)
+  );
+
+  const safePage = Math.min(currentPage, totalPages);
+
+  useEffect(() => {
+    if (currentPage !== safePage) {
+      setCurrentPage(safePage);
+    }
+  }, [currentPage, safePage]);
 
   const paginatedBlocks = filteredBlocks.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
+    (safePage - 1) * pageSize,
+    safePage * pageSize
   );
 
   const updateForm = (field, value) => {
@@ -177,12 +267,19 @@ export default function HostelBlocks() {
     setModal("edit");
   };
 
+  const closeModal = () => {
+    setModal("");
+    setSelectedBlock(null);
+    setFormError("");
+  };
+
   const handleSave = (e) => {
     e.preventDefault();
 
     const totalRoomsValue = Number(form.totalRooms);
     const totalBedsValue = Number(form.totalBeds);
     const occupiedBedsValue = Number(form.occupiedBeds);
+    const floorsValue = Number(form.floors);
 
     if (
       !form.blockName.trim() ||
@@ -197,16 +294,18 @@ export default function HostelBlocks() {
     }
 
     if (
-      !Number.isInteger(Number(form.floors)) ||
+      !Number.isInteger(floorsValue) ||
       !Number.isInteger(totalRoomsValue) ||
       !Number.isInteger(totalBedsValue) ||
       !Number.isInteger(occupiedBedsValue) ||
-      Number(form.floors) < 1 ||
+      floorsValue < 1 ||
       totalRoomsValue < 1 ||
       totalBedsValue < 1 ||
       occupiedBedsValue < 0
     ) {
-      setFormError("Enter valid positive whole numbers for room and bed details.");
+      setFormError(
+        "Enter valid positive whole numbers for room and bed details."
+      );
       return;
     }
 
@@ -217,7 +316,8 @@ export default function HostelBlocks() {
 
     const duplicateCode = blocks.some(
       (b) =>
-        b.blockCode.toLowerCase() === form.blockCode.trim().toLowerCase() &&
+        b.blockCode.toLowerCase() ===
+          form.blockCode.trim().toLowerCase() &&
         b.id !== selectedBlock?.id
     );
 
@@ -232,7 +332,7 @@ export default function HostelBlocks() {
       blockCode: form.blockCode.trim().toUpperCase(),
       warden: form.warden.trim() || "Not Assigned",
       location: form.location.trim(),
-      floors: Number(form.floors),
+      floors: floorsValue,
       totalRooms: totalRoomsValue,
       totalBeds: totalBedsValue,
       occupiedBeds: occupiedBedsValue,
@@ -241,7 +341,9 @@ export default function HostelBlocks() {
     if (modal === "edit" && selectedBlock) {
       setBlocks((prev) =>
         prev.map((b) =>
-          b.id === selectedBlock.id ? { ...blockData, id: b.id } : b
+          b.id === selectedBlock.id
+            ? { ...blockData, id: b.id }
+            : b
         )
       );
     } else {
@@ -249,12 +351,11 @@ export default function HostelBlocks() {
         ...prev,
         { ...blockData, id: Date.now() },
       ]);
+      setCurrentPage(1);
     }
 
-    setModal("");
+    closeModal();
     setForm(emptyForm);
-    setSelectedBlock(null);
-    setFormError("");
   };
 
   const handleDelete = () => {
@@ -264,8 +365,7 @@ export default function HostelBlocks() {
       prev.filter((b) => b.id !== selectedBlock.id)
     );
 
-    setSelectedBlock(null);
-    setModal("");
+    closeModal();
   };
 
   const exportCSV = () => {
@@ -305,7 +405,7 @@ export default function HostelBlocks() {
       )
       .join("\n");
 
-    const blob = new Blob([csv], {
+    const blob = new Blob(["\uFEFF" + csv], {
       type: "text/csv;charset=utf-8;",
     });
 
@@ -313,7 +413,9 @@ export default function HostelBlocks() {
     const link = document.createElement("a");
     link.href = url;
     link.download = "hostel-blocks.csv";
+    document.body.appendChild(link);
     link.click();
+    link.remove();
     URL.revokeObjectURL(url);
   };
 
@@ -324,53 +426,151 @@ export default function HostelBlocks() {
     setCurrentPage(1);
   };
 
-  const StatCard = ({ title, value, subtitle, icon: Icon }) => (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
-          <h3 className="mt-2 text-2xl font-bold text-slate-800">
-            {value}
-          </h3>
-          <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
-        </div>
-        <div className="rounded-xl bg-blue-50 p-3 text-[#123C78]">
-          <Icon size={21} />
-        </div>
-      </div>
+  const openViewModal = (block) => {
+    setSelectedBlock(block);
+    setModal("view");
+  };
+
+  const openDeleteModal = (block) => {
+    setSelectedBlock(block);
+    setModal("delete");
+  };
+
+  const ActionButtons = ({ block }) => (
+    <div className="flex items-center gap-2">
+      <button
+        onClick={() => openViewModal(block)}
+        title="View Details"
+        aria-label="View details"
+        className="rounded-lg p-2 text-slate-500 transition-all hover:scale-110 hover:bg-blue-50 hover:text-blue-700"
+      >
+        <Eye size={17} />
+      </button>
+      <button
+        onClick={() => openEditModal(block)}
+        title="Edit Block"
+        aria-label="Edit block"
+        className="rounded-lg p-2 text-slate-500 transition-all hover:scale-110 hover:bg-amber-50 hover:text-amber-700"
+      >
+        <Pencil size={17} />
+      </button>
+      <button
+        onClick={() => openDeleteModal(block)}
+        title="Delete Block"
+        aria-label="Delete block"
+        className="rounded-lg p-2 text-slate-500 transition-all hover:scale-110 hover:bg-red-50 hover:text-red-600"
+      >
+        <Trash2 size={17} />
+      </button>
     </div>
   );
 
-  const closeModal = () => {
-    setModal("");
-    setSelectedBlock(null);
-    setFormError("");
+  const BlockCard = ({ block }) => {
+    const percentage = block.totalBeds
+      ? (block.occupiedBeds / block.totalBeds) * 100
+      : 0;
+
+    return (
+      <div className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="rounded-xl bg-blue-50 p-3 text-[#123C78] transition-transform group-hover:scale-110">
+              <Building2 size={21} />
+            </div>
+            <div className="min-w-0">
+              <h3 className="truncate font-bold text-slate-800">
+                {block.blockName}
+              </h3>
+              <p className="mt-1 text-xs text-slate-500">
+                {block.blockCode}
+              </p>
+            </div>
+          </div>
+          <StatusBadge status={block.status} />
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              block.hostelType === "Boys"
+                ? "bg-blue-50 text-blue-700"
+                : "bg-pink-50 text-pink-700"
+            }`}
+          >
+            {block.hostelType} Hostel
+          </span>
+          <span className="flex items-center gap-1 text-xs text-slate-500">
+            <MapPin size={13} />
+            {block.location}
+          </span>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <DetailItem label="Total Rooms" value={block.totalRooms} />
+          <DetailItem label="Floors" value={block.floors} />
+          <DetailItem label="Total Beds" value={block.totalBeds} />
+          <DetailItem
+            label="Available Beds"
+            value={block.totalBeds - block.occupiedBeds}
+          />
+        </div>
+
+        <div className="mt-4">
+          <div className="mb-2 flex justify-between text-xs">
+            <span className="font-medium text-slate-600">
+              Bed Occupancy
+            </span>
+            <span className="font-bold text-[#123C78]">
+              {Math.round(percentage)}%
+            </span>
+          </div>
+          <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full rounded-full bg-[#123C78] transition-all duration-700"
+              style={{ width: `${Math.min(percentage, 100)}%` }}
+            />
+          </div>
+          <p className="mt-2 text-xs text-slate-500">
+            {block.occupiedBeds} of {block.totalBeds} beds occupied
+          </p>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
+          <div className="min-w-0">
+            <p className="text-xs text-slate-400">Warden</p>
+            <p className="truncate text-sm font-semibold text-slate-700">
+              {block.warden}
+            </p>
+          </div>
+          <ActionButtons block={block} />
+        </div>
+      </div>
+    );
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FB] p-4 sm:p-6 lg:p-8">
+    <div className="hostel-blocks-page min-h-full bg-[#F5F7FB] p-3 sm:p-5 lg:p-7 xl:p-8">
       {/* Page Header */}
-      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="flex items-center gap-2 text-sm text-slate-500">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 sm:text-sm">
             <Building2 size={16} />
             <span>Super Admin</span>
             <span>/</span>
-            <span>Hostel Blocks</span>
+            <span className="text-[#123C78]">Hostel Blocks</span>
           </div>
 
-          <h1 className="mt-2 text-2xl font-bold text-slate-800">
+          <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-800 sm:text-2xl lg:text-3xl">
             Hostel Block Management
           </h1>
-
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm">
             Manage hostel blocks, rooms, capacity and occupancy details.
           </p>
         </div>
 
         <button
           onClick={openAddModal}
-          className="flex items-center justify-center gap-2 rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0d2f61]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#123C78] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0d2f61] hover:shadow-lg sm:w-auto"
         >
           <Plus size={18} />
           Add Hostel Block
@@ -378,9 +578,12 @@ export default function HostelBlocks() {
       </div>
 
       {/* Demo Notice */}
-      <div className="mb-6 rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
-        Demo data is displayed on this page. Changes are temporary and are not
-        saved to a backend.
+      <div className="mb-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800 sm:text-sm">
+        <Building2 size={18} className="mt-0.5 shrink-0" />
+        <p>
+          Demo data is displayed on this page. Changes are temporary and
+          are not saved to a backend.
+        </p>
       </div>
 
       {/* Statistics */}
@@ -390,73 +593,68 @@ export default function HostelBlocks() {
           value={totalBlocks}
           subtitle="Registered hostel blocks"
           icon={Building2}
+          color="bg-blue-50 text-blue-700"
         />
         <StatCard
           title="Active Blocks"
           value={activeBlocks}
           subtitle="Currently operational"
           icon={CheckCircle2}
+          color="bg-emerald-50 text-emerald-700"
         />
         <StatCard
           title="Total Rooms"
           value={totalRooms}
           subtitle="Rooms across all blocks"
           icon={DoorOpen}
+          color="bg-violet-50 text-violet-700"
         />
         <StatCard
           title="Total Bed Capacity"
           value={totalBeds}
           subtitle={`${occupiedBeds} beds currently occupied`}
           icon={BedDouble}
+          color="bg-amber-50 text-amber-700"
         />
       </div>
 
       {/* Occupancy Overview */}
-      <div className="mb-6 rounded-xl border border-slate-200 bg-white p-5">
-        <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-semibold text-slate-800">
+            <h2 className="font-bold text-slate-800">
               Overall Hostel Occupancy
             </h2>
             <p className="mt-1 text-xs text-slate-500">
               Occupied beds compared with total available capacity
             </p>
           </div>
-
-          <span className="text-lg font-bold text-[#123C78]">
-            {totalBeds
-              ? `${Math.round((occupiedBeds / totalBeds) * 100)}%`
-              : "0%"}
+          <span className="text-2xl font-bold text-[#123C78]">
+            {Math.round(occupancyPercentage)}%
           </span>
         </div>
 
         <div className="h-3 overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-[#123C78] transition-all"
-            style={{
-              width: `${
-                totalBeds
-                  ? Math.min((occupiedBeds / totalBeds) * 100, 100)
-                  : 0
-              }%`,
-            }}
+            className="h-full rounded-full bg-gradient-to-r from-[#123C78] to-blue-500 transition-all duration-700"
+            style={{ width: `${occupancyPercentage}%` }}
           />
         </div>
 
-        <div className="mt-3 flex flex-wrap justify-between gap-2 text-xs text-slate-500">
+        <div className="mt-3 grid grid-cols-1 gap-2 text-xs text-slate-500 sm:grid-cols-3">
           <span>Occupied: {occupiedBeds} beds</span>
-          <span>Available: {Math.max(totalBeds - occupiedBeds, 0)} beds</span>
+          <span>Available: {availableBeds} beds</span>
           <span>Total: {totalBeds} beds</span>
         </div>
       </div>
 
       {/* Search and Filters */}
-      <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-          <div className="relative flex-1">
+          <div className="relative min-w-0 flex-1">
             <Search
               size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
             />
             <input
               value={search}
@@ -465,18 +663,18 @@ export default function HostelBlocks() {
                 setCurrentPage(1);
               }}
               placeholder="Search block name, code, warden or location..."
-              className="w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className={`${inputClass} pl-10`}
             />
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex">
             <select
               value={typeFilter}
               onChange={(e) => {
                 setTypeFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className={inputClass}
+              className={`${inputClass} lg:min-w-[155px]`}
             >
               <option value="All">All Hostel Types</option>
               <option value="Boys">Boys Hostel</option>
@@ -489,7 +687,7 @@ export default function HostelBlocks() {
                 setStatusFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className={inputClass}
+              className={`${inputClass} lg:min-w-[140px]`}
             >
               <option value="All">All Status</option>
               <option value="Active">Active</option>
@@ -498,7 +696,7 @@ export default function HostelBlocks() {
 
             <button
               onClick={resetFilters}
-              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
             >
               <Filter size={16} />
               Reset
@@ -506,7 +704,7 @@ export default function HostelBlocks() {
 
             <button
               onClick={exportCSV}
-              className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
             >
               <Download size={16} />
               Export
@@ -515,25 +713,33 @@ export default function HostelBlocks() {
         </div>
       </div>
 
-      {/* Blocks Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-col justify-between gap-2 border-b border-slate-100 p-5 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="font-semibold text-slate-800">
-              Hostel Blocks Directory
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              View and manage all registered hostel blocks.
-            </p>
-          </div>
-          <span className="text-sm text-slate-500">
-            {filteredBlocks.length} records found
-          </span>
+      {/* Directory Heading */}
+      <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="text-lg font-bold text-slate-800">
+            Hostel Blocks Directory
+          </h2>
+          <p className="mt-1 text-xs text-slate-500">
+            View and manage all registered hostel blocks.
+          </p>
         </div>
+        <span className="text-sm font-medium text-slate-500">
+          {filteredBlocks.length} records found
+        </span>
+      </div>
 
+      {/* Mobile and Tablet Cards */}
+      <div className="mb-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:hidden">
+        {paginatedBlocks.map((block) => (
+          <BlockCard key={block.id} block={block} />
+        ))}
+      </div>
+
+      {/* Desktop Table */}
+      <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1050px] text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-5 py-4 font-semibold">Block Details</th>
                 <th className="px-5 py-4 font-semibold">Hostel Type</th>
@@ -547,21 +753,19 @@ export default function HostelBlocks() {
 
             <tbody className="divide-y divide-slate-100">
               {paginatedBlocks.map((block) => {
-                const availableBeds =
-                  block.totalBeds - block.occupiedBeds;
-
-                const occupancy = block.totalBeds
+                const available = block.totalBeds - block.occupiedBeds;
+                const percentage = block.totalBeds
                   ? (block.occupiedBeds / block.totalBeds) * 100
                   : 0;
 
                 return (
                   <tr
                     key={block.id}
-                    className="transition hover:bg-slate-50"
+                    className="transition-colors duration-200 hover:bg-blue-50/40"
                   >
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="rounded-lg bg-blue-50 p-2.5 text-[#123C78]">
+                        <div className="rounded-xl bg-blue-50 p-3 text-[#123C78]">
                           <Building2 size={20} />
                         </div>
                         <div>
@@ -581,7 +785,7 @@ export default function HostelBlocks() {
 
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                           block.hostelType === "Boys"
                             ? "bg-blue-50 text-blue-700"
                             : "bg-pink-50 text-pink-700"
@@ -602,22 +806,24 @@ export default function HostelBlocks() {
 
                     <td className="px-5 py-4">
                       <div className="w-40">
-                        <div className="mb-1 flex justify-between text-xs">
-                          <span className="font-medium text-slate-700">
+                        <div className="mb-2 flex justify-between text-xs">
+                          <span className="font-semibold text-slate-700">
                             {block.occupiedBeds}/{block.totalBeds}
                           </span>
                           <span className="text-slate-500">
-                            {Math.round(occupancy)}%
+                            {Math.round(percentage)}%
                           </span>
                         </div>
                         <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                           <div
-                            className="h-full rounded-full bg-[#123C78]"
-                            style={{ width: `${Math.min(occupancy, 100)}%` }}
+                            className="h-full rounded-full bg-[#123C78] transition-all duration-500"
+                            style={{
+                              width: `${Math.min(percentage, 100)}%`,
+                            }}
                           />
                         </div>
-                        <p className="mt-1 text-xs text-slate-400">
-                          {availableBeds} beds available
+                        <p className="mt-1.5 text-xs text-slate-400">
+                          {available} beds available
                         </p>
                       </div>
                     </td>
@@ -629,157 +835,120 @@ export default function HostelBlocks() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
-                          block.status === "Active"
-                            ? "bg-green-50 text-green-700"
-                            : "bg-slate-100 text-slate-500"
-                        }`}
-                      >
-                        {block.status === "Active" ? (
-                          <CheckCircle2 size={13} />
-                        ) : (
-                          <XCircle size={13} />
-                        )}
-                        {block.status}
-                      </span>
+                      <StatusBadge status={block.status} />
                     </td>
 
                     <td className="px-5 py-4">
-                      <div className="flex items-center justify-center gap-2">
-                        <button
-                          onClick={() => {
-                            setSelectedBlock(block);
-                            setModal("view");
-                          }}
-                          title="View Details"
-                          className="rounded-lg p-2 text-slate-500 hover:bg-blue-50 hover:text-blue-700"
-                        >
-                          <Eye size={17} />
-                        </button>
-
-                        <button
-                          onClick={() => openEditModal(block)}
-                          title="Edit Block"
-                          className="rounded-lg p-2 text-slate-500 hover:bg-amber-50 hover:text-amber-700"
-                        >
-                          <Pencil size={17} />
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setSelectedBlock(block);
-                            setModal("delete");
-                          }}
-                          title="Delete Block"
-                          className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600"
-                        >
-                          <Trash2 size={17} />
-                        </button>
+                      <div className="flex justify-center">
+                        <ActionButtons block={block} />
                       </div>
                     </td>
                   </tr>
                 );
               })}
-
-              {paginatedBlocks.length === 0 && (
-                <tr>
-                  <td colSpan="7" className="px-5 py-12 text-center">
-                    <Building2
-                      size={32}
-                      className="mx-auto mb-3 text-slate-300"
-                    />
-                    <p className="font-medium text-slate-600">
-                      No hostel blocks found
-                    </p>
-                    <p className="mt-1 text-sm text-slate-400">
-                      Try changing your search or filter options.
-                    </p>
-                  </td>
-                </tr>
-              )}
             </tbody>
           </table>
         </div>
+      </div>
 
-        {/* Pagination */}
-        <div className="flex flex-col justify-between gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2 text-sm text-slate-500">
-            <span>Rows per page:</span>
-            <select
-              value={pageSize}
-              onChange={(e) => {
-                setPageSize(Number(e.target.value));
-                setCurrentPage(1);
-              }}
-              className="rounded-md border border-slate-200 px-2 py-1 outline-none"
-            >
-              <option value={5}>5</option>
-              <option value={10}>10</option>
-              <option value={20}>20</option>
-            </select>
-            <span>
-              Showing{" "}
-              {filteredBlocks.length === 0
-                ? 0
-                : (currentPage - 1) * pageSize + 1}
-              {" - "}
-              {Math.min(currentPage * pageSize, filteredBlocks.length)} of{" "}
-              {filteredBlocks.length}
-            </span>
+      {/* Empty State */}
+      {paginatedBlocks.length === 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center shadow-sm">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+            <Building2 size={28} />
           </div>
+          <h3 className="font-semibold text-slate-700">
+            No hostel blocks found
+          </h3>
+          <p className="mt-1 text-sm text-slate-400">
+            Try changing your search or filter options.
+          </p>
+          <button
+            onClick={resetFilters}
+            className="mt-4 text-sm font-semibold text-[#123C78] hover:underline"
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
 
-          <div className="flex items-center gap-2">
-            <button
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <ChevronLeft size={17} />
-            </button>
+      {/* Pagination */}
+      <div className="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:px-5">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:text-sm">
+          <span>Rows per page:</span>
+          <select
+            value={pageSize}
+            onChange={(e) => {
+              setPageSize(Number(e.target.value));
+              setCurrentPage(1);
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 outline-none focus:border-blue-500"
+          >
+            <option value={5}>5</option>
+            <option value={10}>10</option>
+            <option value={20}>20</option>
+          </select>
+          <span>
+            Showing{" "}
+            {filteredBlocks.length === 0
+              ? 0
+              : (safePage - 1) * pageSize + 1}
+            {" - "}
+            {Math.min(safePage * pageSize, filteredBlocks.length)} of{" "}
+            {filteredBlocks.length}
+          </span>
+        </div>
 
-            <span className="px-2 text-sm text-slate-600">
-              Page {currentPage} of {totalPages}
-            </span>
+        <div className="flex items-center justify-between gap-3 sm:justify-end">
+          <button
+            disabled={safePage === 1}
+            onClick={() =>
+              setCurrentPage((p) => Math.max(1, p - 1))
+            }
+            aria-label="Previous page"
+            className="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronLeft size={17} />
+          </button>
 
-            <button
-              disabled={currentPage >= totalPages}
-              onClick={() =>
-                setCurrentPage((p) => Math.min(totalPages, p + 1))
-              }
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <ChevronRight size={17} />
-            </button>
-          </div>
+          <span className="text-sm font-medium text-slate-600">
+            Page {safePage} of {totalPages}
+          </span>
+
+          <button
+            disabled={safePage >= totalPages}
+            onClick={() =>
+              setCurrentPage((p) => Math.min(totalPages, p + 1))
+            }
+            aria-label="Next page"
+            className="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ChevronRight size={17} />
+          </button>
         </div>
       </div>
 
       {/* Add / Edit Modal */}
       {(modal === "add" || modal === "edit") && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4">
-          <div className="my-auto w-full max-w-2xl rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-              <div>
-                <h2 className="text-lg font-bold text-slate-800">
-                  {modal === "add" ? "Add Hostel Block" : "Edit Hostel Block"}
-                </h2>
-                <p className="mt-1 text-xs text-slate-500">
-                  Enter the hostel block and capacity information.
-                </p>
-              </div>
-              <button
-                onClick={closeModal}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-              >
-                <X size={20} />
-              </button>
-            </div>
+        <div
+          className="modal-overlay fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-5"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+        >
+          <div className="modal-panel my-auto w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <ModalHeader
+              title={
+                modal === "add" ? "Add Hostel Block" : "Edit Hostel Block"
+              }
+              description="Enter the hostel block and capacity information."
+              onClose={closeModal}
+            />
 
-            <form onSubmit={handleSave} className="p-6">
+            <form onSubmit={handleSave} className="max-h-[78vh] overflow-y-auto p-5 sm:p-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Block Name *
                   </label>
                   <input
@@ -791,7 +960,7 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Block Code *
                   </label>
                   <input
@@ -803,7 +972,7 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Hostel Type *
                   </label>
                   <select
@@ -817,12 +986,13 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Number of Floors *
                   </label>
                   <input
                     type="number"
                     min="1"
+                    step="1"
                     value={form.floors}
                     onChange={(e) => updateForm("floors", e.target.value)}
                     placeholder="Enter floors"
@@ -831,12 +1001,13 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Total Rooms *
                   </label>
                   <input
                     type="number"
                     min="1"
+                    step="1"
                     value={form.totalRooms}
                     onChange={(e) => updateForm("totalRooms", e.target.value)}
                     placeholder="Enter total rooms"
@@ -845,12 +1016,13 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Total Beds *
                   </label>
                   <input
                     type="number"
                     min="1"
+                    step="1"
                     value={form.totalBeds}
                     onChange={(e) => updateForm("totalBeds", e.target.value)}
                     placeholder="Enter total beds"
@@ -859,12 +1031,13 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Occupied Beds *
                   </label>
                   <input
                     type="number"
                     min="0"
+                    step="1"
                     value={form.occupiedBeds}
                     onChange={(e) =>
                       updateForm("occupiedBeds", e.target.value)
@@ -875,7 +1048,7 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Warden Name
                   </label>
                   <input
@@ -887,7 +1060,7 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Campus / Location *
                   </label>
                   <input
@@ -899,7 +1072,7 @@ export default function HostelBlocks() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">
                     Status
                   </label>
                   <select
@@ -914,22 +1087,22 @@ export default function HostelBlocks() {
               </div>
 
               {formError && (
-                <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+                <p className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600">
                   {formError}
                 </p>
               )}
 
-              <div className="mt-6 flex justify-end gap-3 border-t border-slate-100 pt-5">
+              <div className="mt-6 flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-5 sm:flex-row">
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                  className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#123C78] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0d2f61]"
+                  className="rounded-xl bg-[#123C78] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#0d2f61] hover:shadow-lg"
                 >
                   {modal === "add" ? "Add Block" : "Save Changes"}
                 </button>
@@ -941,31 +1114,25 @@ export default function HostelBlocks() {
 
       {/* View Details Modal */}
       {modal === "view" && selectedBlock && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-              <div>
-                <h2 className="text-lg font-bold text-slate-800">
-                  Block Details
-                </h2>
-                <p className="mt-1 text-xs text-slate-500">
-                  Complete hostel block information
-                </p>
-              </div>
-              <button
-                onClick={closeModal}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
-              >
-                <X size={20} />
-              </button>
-            </div>
+        <div
+          className="modal-overlay fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-5"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+        >
+          <div className="modal-panel my-auto w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <ModalHeader
+              title="Block Details"
+              description="Complete hostel block information"
+              onClose={closeModal}
+            />
 
-            <div className="p-6">
-              <div className="mb-5 flex items-center gap-3 rounded-xl bg-blue-50 p-4">
-                <div className="rounded-lg bg-white p-3 text-[#123C78]">
+            <div className="p-5 sm:p-6">
+              <div className="mb-5 flex items-center gap-3 rounded-2xl bg-blue-50 p-4">
+                <div className="rounded-xl bg-white p-3 text-[#123C78] shadow-sm">
                   <Building2 size={25} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-bold text-slate-800">
                     {selectedBlock.blockName}
                   </h3>
@@ -973,38 +1140,45 @@ export default function HostelBlocks() {
                     {selectedBlock.blockCode}
                   </p>
                 </div>
+                <div className="ml-auto">
+                  <StatusBadge status={selectedBlock.status} />
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  ["Hostel Type", selectedBlock.hostelType],
-                  ["Status", selectedBlock.status],
-                  ["Floors", selectedBlock.floors],
-                  ["Total Rooms", selectedBlock.totalRooms],
-                  ["Total Beds", selectedBlock.totalBeds],
-                  ["Occupied Beds", selectedBlock.occupiedBeds],
-                  [
-                    "Available Beds",
-                    selectedBlock.totalBeds - selectedBlock.occupiedBeds,
-                  ],
-                  ["Warden", selectedBlock.warden],
-                  ["Location", selectedBlock.location],
-                ].map(([label, value]) => (
-                  <div
-                    key={label}
-                    className="rounded-lg border border-slate-100 p-3"
-                  >
-                    <p className="text-xs text-slate-400">{label}</p>
-                    <p className="mt-1 break-words text-sm font-semibold text-slate-700">
-                      {value}
-                    </p>
-                  </div>
-                ))}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <DetailItem
+                  label="Hostel Type"
+                  value={selectedBlock.hostelType}
+                />
+                <DetailItem label="Floors" value={selectedBlock.floors} />
+                <DetailItem
+                  label="Total Rooms"
+                  value={selectedBlock.totalRooms}
+                />
+                <DetailItem
+                  label="Total Beds"
+                  value={selectedBlock.totalBeds}
+                />
+                <DetailItem
+                  label="Occupied Beds"
+                  value={selectedBlock.occupiedBeds}
+                />
+                <DetailItem
+                  label="Available Beds"
+                  value={
+                    selectedBlock.totalBeds - selectedBlock.occupiedBeds
+                  }
+                />
+                <DetailItem label="Warden" value={selectedBlock.warden} />
+                <DetailItem
+                  label="Location"
+                  value={selectedBlock.location}
+                />
               </div>
 
               <button
                 onClick={closeModal}
-                className="mt-6 w-full rounded-lg bg-[#123C78] py-2.5 text-sm font-semibold text-white hover:bg-[#0d2f61]"
+                className="mt-6 w-full rounded-xl bg-[#123C78] py-3 text-sm font-semibold text-white transition hover:bg-[#0d2f61]"
               >
                 Close
               </button>
@@ -1015,33 +1189,39 @@ export default function HostelBlocks() {
 
       {/* Delete Confirmation Modal */}
       {modal === "delete" && selectedBlock && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
-              <Trash2 size={23} />
+        <div
+          className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-sm"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+        >
+          <div className="modal-panel w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-7">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+              <Trash2 size={25} />
             </div>
 
             <h2 className="text-center text-lg font-bold text-slate-800">
               Delete Hostel Block?
             </h2>
 
-            <p className="mt-2 text-center text-sm text-slate-500">
+            <p className="mt-2 text-center text-sm leading-6 text-slate-500">
               Are you sure you want to delete{" "}
-              <strong>{selectedBlock.blockName}</strong>? This action cannot be
-              undone in this demo.
+              <strong className="text-slate-700">
+                {selectedBlock.blockName}
+              </strong>
+              ? This action cannot be undone in this demo.
             </p>
 
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
               <button
                 onClick={closeModal}
-                className="flex-1 rounded-lg border border-slate-200 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                className="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
               >
                 Cancel
               </button>
-
               <button
                 onClick={handleDelete}
-                className="flex-1 rounded-lg bg-red-600 py-2.5 text-sm font-semibold text-white hover:bg-red-700"
+                className="flex-1 rounded-xl bg-red-600 py-3 text-sm font-semibold text-white transition hover:bg-red-700 hover:shadow-lg"
               >
                 Delete Block
               </button>
@@ -1049,6 +1229,83 @@ export default function HostelBlocks() {
           </div>
         </div>
       )}
+
+      {/* Component-specific responsive styles */}
+      <style>{`
+        .hostel-blocks-page {
+          width: 100%;
+          min-width: 0;
+          animation: pageFadeIn 0.35s ease-out;
+        }
+
+        .modal-overlay {
+          animation: overlayFade 0.2s ease-out;
+        }
+
+        .modal-panel {
+          animation: modalEnter 0.25s ease-out;
+        }
+
+        @keyframes pageFadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes overlayFade {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes modalEnter {
+          from {
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .hostel-blocks-page {
+            padding: 12px;
+          }
+        }
+
+        @media (min-width: 641px) and (max-width: 1023px) {
+          .hostel-blocks-page {
+            padding: 20px;
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .hostel-blocks-page {
+            padding: 28px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hostel-blocks-page,
+          .modal-overlay,
+          .modal-panel {
+            animation: none !important;
+          }
+
+          .hostel-blocks-page *,
+          .hostel-blocks-page *::before,
+          .hostel-blocks-page *::after {
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

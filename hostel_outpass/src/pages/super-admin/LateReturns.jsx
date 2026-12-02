@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import {
   Search,
   Download,
@@ -161,6 +161,71 @@ const statusStyles = {
   Resolved: "bg-emerald-50 text-emerald-700 border-emerald-200",
 };
 
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-700 outline-none transition-all duration-200 focus:border-[#123C78] focus:ring-4 focus:ring-blue-100";
+
+function StatCard({ title, value, icon: Icon, color, subtitle }) {
+  return (
+    <div className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-slate-500">{title}</p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-800">
+            {value}
+          </h2>
+          <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
+        </div>
+        <div
+          className={`rounded-xl p-3 transition-transform duration-300 group-hover:scale-110 ${color}`}
+        >
+          <Icon size={22} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StatusBadge({ status }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${statusStyles[status]}`}
+    >
+      {status === "Resolved" ? (
+        <CheckCircle size={13} />
+      ) : (
+        <Clock size={13} />
+      )}
+      {status}
+    </span>
+  );
+}
+
+function SeverityBadge({ severity }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${severityStyles[severity]}`}
+    >
+      {severity === "Critical" && <ShieldAlert size={13} />}
+      {severity === "High" && <AlertTriangle size={13} />}
+      {severity}
+    </span>
+  );
+}
+
+function DetailItem({ label, value, icon: Icon }) {
+  return (
+    <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+      <div className="flex items-center gap-2 text-xs text-slate-400">
+        {Icon && <Icon size={14} />}
+        {label}
+      </div>
+      <p className="mt-2 break-words text-sm font-semibold text-slate-700">
+        {value}
+      </p>
+    </div>
+  );
+}
+
 export default function LateReturns() {
   const [records, setRecords] = useState(initialRecords);
   const [search, setSearch] = useState("");
@@ -207,35 +272,57 @@ export default function LateReturns() {
     Math.ceil(filteredRecords.length / pageSize)
   );
 
+  const safePage = Math.min(currentPage, totalPages);
+
+  useEffect(() => {
+    if (currentPage !== safePage) {
+      setCurrentPage(safePage);
+    }
+  }, [currentPage, safePage]);
+
   const paginatedRecords = filteredRecords.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
+    (safePage - 1) * pageSize,
+    safePage * pageSize
   );
+
+  const pendingCount = records.filter(
+    (r) => r.status === "Pending"
+  ).length;
+
+  const resolvedCount = records.filter(
+    (r) => r.status === "Resolved"
+  ).length;
+
+  const criticalCount = records.filter(
+    (r) => r.severity === "Critical" && r.status === "Pending"
+  ).length;
 
   const stats = [
     {
       title: "Total Late Returns",
       value: records.length,
+      subtitle: "All recorded cases",
       icon: Clock,
       color: "bg-blue-50 text-blue-600",
     },
     {
       title: "Pending Cases",
-      value: records.filter((r) => r.status === "Pending").length,
+      value: pendingCount,
+      subtitle: "Require follow-up",
       icon: AlertTriangle,
       color: "bg-amber-50 text-amber-600",
     },
     {
       title: "Resolved Cases",
-      value: records.filter((r) => r.status === "Resolved").length,
+      value: resolvedCount,
+      subtitle: "Successfully closed",
       icon: CheckCircle,
       color: "bg-emerald-50 text-emerald-600",
     },
     {
       title: "Critical Cases",
-      value: records.filter(
-        (r) => r.severity === "Critical" && r.status === "Pending"
-      ).length,
+      value: criticalCount,
+      subtitle: "Pending critical cases",
       icon: ShieldAlert,
       color: "bg-red-50 text-red-600",
     },
@@ -259,7 +346,7 @@ export default function LateReturns() {
 
   const exportCSV = () => {
     if (filteredRecords.length === 0) {
-      alert("No records available to export.");
+      window.alert("No records available to export.");
       return;
     }
 
@@ -334,24 +421,91 @@ export default function LateReturns() {
     setCurrentPage(1);
   };
 
-  return (
-    <div className="min-h-screen bg-[#F5F7FB] p-4 sm:p-6 lg:p-8">
-      <div className="mx-auto max-w-7xl space-y-6">
+  const openDetails = (record) => {
+    setSelectedRecord(record);
+  };
 
+  const closeDetails = () => {
+    setSelectedRecord(null);
+  };
+
+  const LateReturnCard = ({ record }) => (
+    <div className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="rounded-xl bg-blue-50 p-3 text-[#123C78] transition-transform group-hover:scale-110">
+            <User size={20} />
+          </div>
+          <div className="min-w-0">
+            <h3 className="truncate font-bold text-slate-800">
+              {record.studentName}
+            </h3>
+            <p className="mt-1 text-xs text-slate-500">
+              {record.rollNumber}
+            </p>
+          </div>
+        </div>
+        <StatusBadge status={record.status} />
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <SeverityBadge severity={record.severity} />
+        <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-600">
+          {record.id}
+        </span>
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <DetailItem label="Outpass ID" value={record.outpassId} />
+        <DetailItem label="Hostel" value={record.hostel} />
+        <DetailItem label="Room" value={record.room} />
+        <DetailItem
+          label="Expected Return"
+          value={record.expectedReturn}
+          icon={Calendar}
+        />
+      </div>
+
+      <div className="mt-4 flex items-center justify-between rounded-xl bg-red-50 px-4 py-3">
+        <div>
+          <p className="text-xs text-red-500">Late Duration</p>
+          <p className="mt-1 text-lg font-bold text-red-700">
+            {record.lateMinutes} minutes
+          </p>
+        </div>
+        <Clock size={22} className="text-red-400" />
+      </div>
+
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
+        <span className="text-xs text-slate-400">{record.gate}</span>
+        <button
+          onClick={() => openDetails(record)}
+          className="flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 text-sm font-semibold text-[#123C78] transition hover:bg-[#123C78] hover:text-white"
+        >
+          <Eye size={16} />
+          View Details
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="late-returns-page min-h-full bg-[#F5F7FB] p-3 sm:p-5 lg:p-7 xl:p-8">
+      <div className="mx-auto max-w-7xl space-y-6">
         {/* Page Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-sm text-slate-500">
+            <div className="flex items-center gap-2 text-xs font-medium text-slate-500 sm:text-sm">
               <span>Super Admin</span>
               <span>/</span>
               <span className="text-[#123C78]">Late Returns</span>
             </div>
 
-            <h1 className="mt-2 text-2xl font-bold text-slate-800">
+            <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-800 sm:text-2xl lg:text-3xl">
               Late Return Monitoring
             </h1>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 sm:text-sm">
               Monitor students who have not returned within their approved
               outpass time.
             </p>
@@ -359,7 +513,7 @@ export default function LateReturns() {
 
           <button
             onClick={exportCSV}
-            className="flex items-center justify-center gap-2 rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d2e5e]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#123C78] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0d2e5e] hover:shadow-lg sm:w-auto"
           >
             <Download size={17} />
             Export CSV
@@ -368,39 +522,16 @@ export default function LateReturns() {
 
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map((stat) => {
-            const Icon = stat.icon;
-
-            return (
-              <div
-                key={stat.title}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-slate-500">
-                      {stat.title}
-                    </p>
-                    <h2 className="mt-2 text-2xl font-bold text-slate-800">
-                      {stat.value}
-                    </h2>
-                  </div>
-
-                  <div className={`rounded-xl p-3 ${stat.color}`}>
-                    <Icon size={22} />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {stats.map((stat) => (
+            <StatCard key={stat.title} {...stat} />
+          ))}
         </div>
 
-        {/* Late Return Table */}
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
-          <div className="flex flex-col gap-4 border-b border-slate-200 p-5 lg:flex-row lg:items-center lg:justify-between">
+        {/* Late Return Records */}
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex flex-col gap-4 border-b border-slate-200 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="font-semibold text-slate-800">
+              <h2 className="font-bold text-slate-800">
                 Late Return Records
               </h2>
               <p className="mt-1 text-xs text-slate-500">
@@ -409,12 +540,11 @@ export default function LateReturns() {
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row">
-              <div className="relative">
+              <div className="relative min-w-0 flex-1">
                 <Search
                   size={17}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
                 />
-
                 <input
                   type="text"
                   value={search}
@@ -423,13 +553,17 @@ export default function LateReturns() {
                     setCurrentPage(1);
                   }}
                   placeholder="Search student, roll no, ID..."
-                  className="w-full rounded-lg border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#123C78] sm:w-72"
+                  className={`${inputClass} pl-9 sm:w-72`}
                 />
               </div>
 
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition ${
+                  showFilters
+                    ? "border-blue-200 bg-blue-50 text-[#123C78]"
+                    : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                }`}
               >
                 <Filter size={16} />
                 Filters
@@ -437,20 +571,20 @@ export default function LateReturns() {
             </div>
           </div>
 
+          {/* Filters */}
           {showFilters && (
-            <div className="grid grid-cols-1 gap-4 border-b border-slate-200 bg-slate-50 p-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 border-b border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4 sm:p-5">
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-600">
                   Status
                 </label>
-
                 <select
                   value={statusFilter}
                   onChange={(e) => {
                     setStatusFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                  className={inputClass}
                 >
                   <option value="All">All Statuses</option>
                   <option value="Pending">Pending</option>
@@ -462,14 +596,13 @@ export default function LateReturns() {
                 <label className="mb-1.5 block text-xs font-semibold text-slate-600">
                   Hostel
                 </label>
-
                 <select
                   value={hostelFilter}
                   onChange={(e) => {
                     setHostelFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                  className={inputClass}
                 >
                   <option value="All">All Hostels</option>
                   <option value="Boys Hostel">Boys Hostel</option>
@@ -481,14 +614,13 @@ export default function LateReturns() {
                 <label className="mb-1.5 block text-xs font-semibold text-slate-600">
                   Severity
                 </label>
-
                 <select
                   value={severityFilter}
                   onChange={(e) => {
                     setSeverityFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                  className={inputClass}
                 >
                   <option value="All">All Severities</option>
                   <option value="Low">Low</option>
@@ -501,7 +633,7 @@ export default function LateReturns() {
               <div className="flex items-end">
                 <button
                   onClick={resetFilters}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100"
                 >
                   <RefreshCw size={15} />
                   Reset Filters
@@ -510,8 +642,33 @@ export default function LateReturns() {
             </div>
           )}
 
-          {/* Table */}
-          <div className="overflow-x-auto">
+          {/* Result Count */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
+            <p className="text-xs text-slate-500">
+              Showing {filteredRecords.length} matching records
+            </p>
+            {(search ||
+              statusFilter !== "All" ||
+              hostelFilter !== "All" ||
+              severityFilter !== "All") && (
+              <button
+                onClick={resetFilters}
+                className="text-xs font-semibold text-[#123C78] hover:underline"
+              >
+                Clear all filters
+              </button>
+            )}
+          </div>
+
+          {/* Mobile and Tablet Cards */}
+          <div className="grid grid-cols-1 gap-4 px-4 pb-4 md:grid-cols-2 lg:hidden">
+            {paginatedRecords.map((record) => (
+              <LateReturnCard key={record.id} record={record} />
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[1100px] text-left">
               <thead className="bg-slate-50">
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
@@ -522,7 +679,9 @@ export default function LateReturns() {
                   <th className="px-5 py-4 font-semibold">Late Duration</th>
                   <th className="px-5 py-4 font-semibold">Severity</th>
                   <th className="px-5 py-4 font-semibold">Status</th>
-                  <th className="px-5 py-4 text-center font-semibold">Action</th>
+                  <th className="px-5 py-4 text-center font-semibold">
+                    Action
+                  </th>
                 </tr>
               </thead>
 
@@ -530,7 +689,7 @@ export default function LateReturns() {
                 {paginatedRecords.map((record) => (
                   <tr
                     key={record.id}
-                    className="transition hover:bg-slate-50"
+                    className="transition-colors duration-200 hover:bg-blue-50/40"
                   >
                     <td className="px-5 py-4">
                       <p className="text-sm font-semibold text-slate-800">
@@ -541,7 +700,7 @@ export default function LateReturns() {
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-sm font-medium text-[#123C78]">
+                    <td className="px-5 py-4 text-sm font-semibold text-[#123C78]">
                       {record.outpassId}
                     </td>
 
@@ -559,71 +718,67 @@ export default function LateReturns() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="text-sm font-semibold text-red-600">
+                      <span className="text-sm font-bold text-red-600">
                         {record.lateMinutes} mins
                       </span>
                     </td>
 
                     <td className="px-5 py-4">
-                      <span
-                        className={`rounded-full border px-3 py-1 text-xs font-semibold ${severityStyles[record.severity]}`}
-                      >
-                        {record.severity}
-                      </span>
+                      <SeverityBadge severity={record.severity} />
                     </td>
 
                     <td className="px-5 py-4">
-                      <span
-                        className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[record.status]}`}
-                      >
-                        {record.status}
-                      </span>
+                      <StatusBadge status={record.status} />
                     </td>
 
                     <td className="px-5 py-4 text-center">
                       <button
-                        onClick={() => setSelectedRecord(record)}
+                        onClick={() => openDetails(record)}
                         title="View Details"
-                        className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-[#123C78] hover:bg-blue-50 hover:text-[#123C78]"
+                        className="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition-all hover:scale-110 hover:border-[#123C78] hover:bg-blue-50 hover:text-[#123C78]"
                       >
                         <Eye size={17} />
                       </button>
                     </td>
                   </tr>
                 ))}
-
-                {paginatedRecords.length === 0 && (
-                  <tr>
-                    <td colSpan="8" className="px-5 py-12 text-center">
-                      <Clock
-                        size={35}
-                        className="mx-auto mb-3 text-slate-300"
-                      />
-                      <p className="font-medium text-slate-600">
-                        No late return records found
-                      </p>
-                      <p className="mt-1 text-sm text-slate-400">
-                        Try changing your search or filters.
-                      </p>
-                    </td>
-                  </tr>
-                )}
               </tbody>
             </table>
           </div>
 
+          {/* Empty State */}
+          {paginatedRecords.length === 0 && (
+            <div className="px-5 py-12 text-center">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                <Clock size={28} />
+              </div>
+              <p className="font-semibold text-slate-700">
+                No late return records found
+              </p>
+              <p className="mt-1 text-sm text-slate-400">
+                Try changing your search or filters.
+              </p>
+              <button
+                onClick={resetFilters}
+                className="mt-4 text-sm font-semibold text-[#123C78] hover:underline"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+
           {/* Pagination */}
-          <div className="flex flex-col gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-slate-500">
+          <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <p className="text-xs text-slate-500 sm:text-sm">
               Showing{" "}
               <span className="font-semibold text-slate-700">
                 {filteredRecords.length === 0
                   ? 0
-                  : (currentPage - 1) * pageSize + 1}
+                  : (safePage - 1) * pageSize + 1}
               </span>
               {" "}to{" "}
               <span className="font-semibold text-slate-700">
-                {Math.min(currentPage * pageSize, filteredRecords.length)}
+                {Math.min(safePage * pageSize, filteredRecords.length)}
               </span>
               {" "}of{" "}
               <span className="font-semibold text-slate-700">
@@ -632,27 +787,29 @@ export default function LateReturns() {
               {" "}records
             </p>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2 sm:justify-end">
               <button
-                disabled={currentPage === 1}
+                disabled={safePage === 1}
                 onClick={() =>
                   setCurrentPage((p) => Math.max(1, p - 1))
                 }
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Previous page"
+                className="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-blue-50 hover:text-[#123C78] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft size={17} />
               </button>
 
               <span className="px-3 text-sm font-medium text-slate-600">
-                Page {currentPage} of {totalPages}
+                Page {safePage} of {totalPages}
               </span>
 
               <button
-                disabled={currentPage >= totalPages}
+                disabled={safePage >= totalPages}
                 onClick={() =>
                   setCurrentPage((p) => Math.min(totalPages, p + 1))
                 }
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Next page"
+                className="rounded-xl border border-slate-200 p-2.5 text-slate-600 transition hover:bg-blue-50 hover:text-[#123C78] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight size={17} />
               </button>
@@ -660,7 +817,7 @@ export default function LateReturns() {
           </div>
         </div>
 
-        <p className="text-xs text-slate-400">
+        <p className="text-xs leading-5 text-slate-400">
           Demo interface only. Records and status updates are stored in
           temporary React state. Live gate tracking and parent notifications
           are not connected.
@@ -669,10 +826,14 @@ export default function LateReturns() {
 
       {/* Details Modal */}
       {selectedRecord && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl">
-
-            <div className="flex items-center justify-between border-b border-slate-200 p-5">
+        <div
+          className="late-modal-overlay fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-sm sm:p-5"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) closeDetails();
+          }}
+        >
+          <div className="late-modal-panel my-auto max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 p-4 backdrop-blur sm:p-5">
               <div>
                 <h2 className="font-bold text-slate-800">
                   Late Return Details
@@ -683,23 +844,23 @@ export default function LateReturns() {
               </div>
 
               <button
-                onClick={() => setSelectedRecord(null)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                onClick={closeDetails}
+                aria-label="Close details"
+                className="rounded-xl p-2 text-slate-500 transition hover:rotate-90 hover:bg-slate-100"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="space-y-5 p-5">
-
-              {/* Student */}
-              <div className="flex items-center gap-4 rounded-xl bg-slate-50 p-4">
-                <div className="rounded-full bg-blue-100 p-3 text-[#123C78]">
+            <div className="space-y-5 p-4 sm:p-6">
+              {/* Student Information */}
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-blue-50 p-4">
+                <div className="rounded-xl bg-white p-3 text-[#123C78] shadow-sm">
                   <User size={25} />
                 </div>
 
-                <div className="flex-1">
-                  <h3 className="font-semibold text-slate-800">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-bold text-slate-800">
                     {selectedRecord.studentName}
                   </h3>
                   <p className="mt-1 text-sm text-slate-500">
@@ -707,77 +868,77 @@ export default function LateReturns() {
                   </p>
                 </div>
 
-                <span
-                  className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[selectedRecord.status]}`}
-                >
-                  {selectedRecord.status}
-                </span>
+                <StatusBadge status={selectedRecord.status} />
               </div>
 
               {/* Contact */}
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-slate-800">
+                <h3 className="mb-3 text-sm font-bold text-slate-800">
                   Contact Information
                 </h3>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-slate-200 p-3">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <Phone size={14} />
-                      Student Phone
-                    </div>
-                    <p className="mt-2 text-sm font-medium text-slate-700">
-                      {selectedRecord.phone}
-                    </p>
-                  </div>
-
-                  <div className="rounded-lg border border-slate-200 p-3">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <Phone size={14} />
-                      Parent Phone
-                    </div>
-                    <p className="mt-2 text-sm font-medium text-slate-700">
-                      {selectedRecord.parentPhone}
-                    </p>
-                  </div>
+                  <DetailItem
+                    label="Student Phone"
+                    value={selectedRecord.phone}
+                    icon={Phone}
+                  />
+                  <DetailItem
+                    label="Parent Phone"
+                    value={selectedRecord.parentPhone}
+                    icon={Phone}
+                  />
                 </div>
               </div>
 
               {/* Outpass Information */}
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-slate-800">
+                <h3 className="mb-3 text-sm font-bold text-slate-800">
                   Outpass Information
                 </h3>
 
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    ["Outpass ID", selectedRecord.outpassId],
-                    ["Room Number", selectedRecord.room],
-                    ["Departure Time", selectedRecord.departureTime],
-                    ["Expected Return", selectedRecord.expectedReturn],
-                    ["Actual Return", selectedRecord.actualReturn],
-                    ["Gate", selectedRecord.gate],
-                  ].map(([label, value]) => (
-                    <div key={label}>
-                      <p className="text-xs text-slate-400">{label}</p>
-                      <p className="mt-1 text-sm font-medium text-slate-700">
-                        {value}
-                      </p>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <DetailItem
+                    label="Outpass ID"
+                    value={selectedRecord.outpassId}
+                  />
+                  <DetailItem
+                    label="Room Number"
+                    value={selectedRecord.room}
+                  />
+                  <DetailItem
+                    label="Departure Time"
+                    value={selectedRecord.departureTime}
+                    icon={Calendar}
+                  />
+                  <DetailItem
+                    label="Expected Return"
+                    value={selectedRecord.expectedReturn}
+                    icon={Calendar}
+                  />
+                  <DetailItem
+                    label="Actual Return"
+                    value={selectedRecord.actualReturn}
+                    icon={Clock}
+                  />
+                  <DetailItem
+                    label="Gate"
+                    value={selectedRecord.gate}
+                    icon={MapPin}
+                  />
                 </div>
               </div>
 
-              {/* Delay */}
-              <div className="rounded-xl border border-red-100 bg-red-50 p-4">
+              {/* Delay Information */}
+              <div className="rounded-2xl border border-red-100 bg-red-50 p-4">
                 <div className="flex items-center gap-2 text-red-700">
                   <AlertTriangle size={18} />
-                  <h3 className="text-sm font-semibold">
+                  <h3 className="text-sm font-bold">
                     Late Return Information
                   </h3>
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs text-red-500">
                       Recorded Delay
@@ -787,17 +948,13 @@ export default function LateReturns() {
                     </p>
                   </div>
 
-                  <span
-                    className={`rounded-full border px-3 py-1 text-xs font-semibold ${severityStyles[selectedRecord.severity]}`}
-                  >
-                    {selectedRecord.severity} Severity
-                  </span>
+                  <SeverityBadge severity={selectedRecord.severity} />
                 </div>
               </div>
 
               {/* Remarks */}
               <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="mb-2 text-sm font-semibold text-slate-800">
+                <h3 className="mb-2 text-sm font-bold text-slate-800">
                   Remarks / Follow-up
                 </h3>
                 <p className="text-sm leading-6 text-slate-600">
@@ -808,7 +965,7 @@ export default function LateReturns() {
               {selectedRecord.status === "Pending" && (
                 <button
                   onClick={() => updateStatus(selectedRecord.id)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-lg"
                 >
                   <Check size={17} />
                   Mark as Resolved
@@ -816,8 +973,8 @@ export default function LateReturns() {
               )}
 
               <button
-                onClick={() => setSelectedRecord(null)}
-                className="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                onClick={closeDetails}
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
               >
                 Close Details
               </button>
@@ -825,6 +982,82 @@ export default function LateReturns() {
           </div>
         </div>
       )}
+
+      {/* Responsive CSS and Animations */}
+      <style>{`
+        .late-returns-page {
+          width: 100%;
+          min-width: 0;
+          animation: latePageFade 0.35s ease-out;
+        }
+
+        .late-modal-overlay {
+          animation: lateOverlayFade 0.2s ease-out;
+        }
+
+        .late-modal-panel {
+          animation: lateModalEnter 0.25s ease-out;
+        }
+
+        @keyframes latePageFade {
+          from {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes lateOverlayFade {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes lateModalEnter {
+          from {
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .late-returns-page {
+            padding: 12px;
+          }
+        }
+
+        @media (min-width: 641px) and (max-width: 1023px) {
+          .late-returns-page {
+            padding: 20px;
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .late-returns-page {
+            padding: 28px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .late-returns-page,
+          .late-modal-overlay,
+          .late-modal-panel {
+            animation: none !important;
+          }
+
+          .late-returns-page *,
+          .late-returns-page *::before,
+          .late-returns-page *::after {
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

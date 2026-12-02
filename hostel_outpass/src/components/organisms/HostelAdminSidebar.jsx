@@ -23,10 +23,13 @@ import {
   Building2,
   PanelLeftClose,
   PanelLeftOpen,
+  Menu,
+  X,
 } from "lucide-react";
 
 function HostelAdminSidebar() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuGroups = [
     {
@@ -71,16 +74,36 @@ function HostelAdminSidebar() {
     },
   ];
 
+  const closeMobileMenu = () => setMobileOpen(false);
+
   return (
-    <div className="flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="relative flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
+
+      {/* MOBILE OVERLAY */}
+      {mobileOpen && (
+        <button
+          type="button"
+          aria-label="Close sidebar"
+          onClick={closeMobileMenu}
+          className="fixed inset-0 top-[76px] z-40 bg-slate-950/40 backdrop-blur-[2px] md:hidden"
+        />
+      )}
 
       {/* SIDEBAR */}
       <aside
         className={`
-          relative z-30 flex h-full shrink-0 flex-col
-          bg-white border-r border-[#E8EDF4]
+          fixed bottom-0 left-0 top-[76px] z-50
+          flex h-[calc(100dvh-76px)] shrink-0 flex-col
+          border-r border-[#E8EDF4] bg-white
+          shadow-xl shadow-slate-900/5
           transition-all duration-300 ease-in-out
-          ${collapsed ? "w-[76px]" : "w-[260px]"}
+          md:relative md:inset-auto md:z-30 md:h-full md:shadow-none
+          ${
+            mobileOpen
+              ? "w-[270px] translate-x-0"
+              : "-translate-x-full md:translate-x-0"
+          }
+          ${collapsed ? "md:w-[76px]" : "md:w-[260px]"}
         `}
       >
 
@@ -89,15 +112,16 @@ function HostelAdminSidebar() {
           className={`
             flex h-[76px] shrink-0 items-center
             border-b border-[#F0F2F6]
-            ${collapsed ? "justify-center" : "gap-3 px-5"}
+            ${collapsed ? "md:justify-center" : "gap-3 px-5"}
+            ${mobileOpen ? "justify-start gap-3 px-5" : ""}
           `}
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#123C78]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#123C78] transition-all duration-300 hover:rotate-6 hover:scale-105">
             <Building2 size={22} strokeWidth={2} />
           </div>
 
-          {!collapsed && (
-            <div>
+          {(!collapsed || mobileOpen) && (
+            <div className="min-w-0">
               <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
                 Hostel Admin
               </h2>
@@ -106,26 +130,34 @@ function HostelAdminSidebar() {
               </p>
             </div>
           )}
+
+          {/* MOBILE CLOSE */}
+          <button
+            type="button"
+            onClick={closeMobileMenu}
+            aria-label="Close sidebar"
+            className="ml-auto rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#123C78] md:hidden"
+          >
+            <X size={19} />
+          </button>
         </div>
 
         {/* NAVIGATION */}
-        <nav className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-3 py-3">
-
+        <nav className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
-              {!collapsed && (
+              {(!collapsed || mobileOpen) && (
                 <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
                   {group.title}
                 </p>
               )}
 
-              {collapsed && (
+              {collapsed && !mobileOpen && (
                 <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
               )}
 
               <div className="space-y-1">
-
                 {group.items.map((item) => {
                   const Icon = item.icon;
 
@@ -134,33 +166,35 @@ function HostelAdminSidebar() {
                       key={item.path}
                       to={`/hostel-admin/${item.path}`}
                       end
-                      title={collapsed ? item.name : undefined}
+                      onClick={closeMobileMenu}
+                      title={collapsed && !mobileOpen ? item.name : undefined}
                       className={({ isActive }) => `
-                        group relative flex w-full items-center
-                        rounded-lg transition-all duration-200
+                        group relative flex min-h-[42px] w-full items-center
+                        rounded-lg border transition-all duration-200
                         ${
-                          collapsed
-                            ? "h-10 justify-center px-2"
-                            : "min-h-[42px] gap-3 px-3"
+                          collapsed && !mobileOpen
+                            ? "justify-center px-2"
+                            : "gap-3 px-3"
                         }
                         ${
                           isActive
-                            ? "bg-[#EAF2FF] text-[#123C78] border border-[#DCE9FF]"
-                            : "border border-transparent text-[#475569] hover:bg-[#F7F9FC] hover:text-[#123C78]"
+                            ? "border-[#DCE9FF] bg-[#EAF2FF] text-[#123C78] shadow-sm shadow-blue-900/5"
+                            : "border-transparent text-[#475569] hover:border-[#E8EDF4] hover:bg-[#F7F9FC] hover:text-[#123C78]"
                         }
                       `}
                     >
                       {({ isActive }) => (
                         <>
                           {isActive && (
-                            <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#416FB5]" />
+                            <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#416FB5]" />
                           )}
 
                           <Icon
                             size={18}
                             strokeWidth={isActive ? 2.2 : 1.8}
                             className={`
-                              shrink-0 transition-colors duration-200
+                              shrink-0 transition-all duration-200
+                              group-hover:scale-110
                               ${
                                 isActive
                                   ? "text-[#123C78]"
@@ -169,7 +203,7 @@ function HostelAdminSidebar() {
                             `}
                           />
 
-                          {!collapsed && (
+                          {(!collapsed || mobileOpen) && (
                             <span
                               className={`
                                 min-w-0 flex-1 truncate text-[12px]
@@ -184,10 +218,10 @@ function HostelAdminSidebar() {
                             </span>
                           )}
 
-                          {!collapsed && isActive && (
+                          {(!collapsed || mobileOpen) && isActive && (
                             <ChevronRight
                               size={15}
-                              className="text-[#416FB5]"
+                              className="shrink-0 text-[#416FB5] transition-transform duration-200 group-hover:translate-x-1"
                             />
                           )}
                         </>
@@ -195,35 +229,33 @@ function HostelAdminSidebar() {
                     </NavLink>
                   );
                 })}
-
               </div>
             </div>
           ))}
-
         </nav>
 
-        {/* LOGOUT - FIXED BOTTOM */}
+        {/* LOGOUT */}
         <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
-
           <button
             type="button"
-            title={collapsed ? "Logout" : undefined}
+            title={collapsed && !mobileOpen ? "Logout" : undefined}
             className={`
               flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
-              transition-colors duration-200 hover:bg-[#FDEEEE]
+              transition-all duration-200
+              hover:bg-[#FDEEEE] hover:shadow-sm
               ${
-                collapsed
+                collapsed && !mobileOpen
                   ? "justify-center px-2"
                   : "gap-3 px-3 py-2.5"
               }
             `}
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FDE8E8]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FDE8E8] transition-transform duration-200 hover:scale-105">
               <LogOut size={17} />
             </div>
 
-            {!collapsed && (
+            {(!collapsed || mobileOpen) && (
               <>
                 <div className="min-w-0 flex-1 text-left">
                   <p className="text-[12px] font-semibold">
@@ -239,26 +271,27 @@ function HostelAdminSidebar() {
             )}
           </button>
 
-          {!collapsed && (
+          {(!collapsed || mobileOpen) && (
             <p className="mt-3 text-center text-[9px] text-[#94A3B8]">
               Hostel Outpass Management System
             </p>
           )}
-
         </div>
 
-        {/* COLLAPSE BUTTON */}
+        {/* DESKTOP COLLAPSE BUTTON */}
         <button
           type="button"
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={() => setCollapsed((prev) => !prev)}
           title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           className="
-            absolute -right-3 top-7 z-50
-            flex h-7 w-7 items-center justify-center
+            absolute -right-3 top-7 z-50 hidden
+            h-7 w-7 items-center justify-center
             rounded-full border border-[#E2E8F0]
-            bg-white text-[#123C78]
-            shadow-sm transition-colors
-            hover:bg-[#EEF4FF]
+            bg-white text-[#123C78] shadow-sm
+            transition-all duration-200
+            hover:scale-110 hover:bg-[#EEF4FF] hover:shadow-md
+            md:flex
           "
         >
           {collapsed ? (
@@ -267,21 +300,42 @@ function HostelAdminSidebar() {
             <PanelLeftClose size={15} />
           )}
         </button>
-
       </aside>
 
       {/* MAIN CONTENT */}
       <main
         className="
-          min-w-0 min-h-0 flex-1 h-full
+          flex h-full min-h-0 min-w-0 flex-1 flex-col
           overflow-x-hidden overflow-y-auto
           bg-[#F5F7FB]
-          p-5 md:p-7 lg:p-8
         "
       >
-        <Outlet />
-      </main>
+        {/* MOBILE TOP BAR */}
+        <div className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur-md md:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation menu"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#123C78] transition-all duration-200 hover:bg-[#EEF4FF] active:scale-95"
+          >
+            <Menu size={20} />
+          </button>
 
+          <div>
+            <p className="text-sm font-bold text-[#123C78]">
+              Hostel Admin
+            </p>
+            <p className="text-[10px] text-slate-400">
+              Management Portal
+            </p>
+          </div>
+        </div>
+
+        {/* PAGE CONTENT */}
+        <div className="min-w-0 flex-1 p-3 sm:p-5 md:p-6 lg:p-8">
+          <Outlet />
+        </div>
+      </main>
     </div>
   );
 }

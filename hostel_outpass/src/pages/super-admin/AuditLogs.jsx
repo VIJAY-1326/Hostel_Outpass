@@ -18,7 +18,6 @@ import {
   Calendar,
   Monitor,
   Globe,
-  FileText,
 } from "lucide-react";
 
 const initialLogs = [
@@ -175,9 +174,43 @@ const initialLogs = [
 ];
 
 const statusStyles = {
-  Success: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  Failed: "bg-red-50 text-red-700 border-red-200",
+  Success: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  Failed: "border-red-200 bg-red-50 text-red-700",
 };
+
+const inputClass =
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition-all duration-200 focus:border-[#123C78] focus:ring-4 focus:ring-blue-900/5";
+
+function StatCard({ title, value, icon: Icon, color }) {
+  return (
+    <div className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-medium text-slate-500">{title}</p>
+          <h2 className="mt-2 text-2xl font-bold text-slate-800">
+            {value}
+          </h2>
+        </div>
+        <div
+          className={`rounded-xl p-3 transition-transform duration-300 group-hover:scale-110 ${color}`}
+        >
+          <Icon size={22} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DetailItem({ label, value }) {
+  return (
+    <div className="flex flex-col gap-1 rounded-lg border border-slate-200 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <span className="text-xs text-slate-500">{label}</span>
+      <span className="break-words text-sm font-medium text-slate-700 sm:text-right">
+        {value}
+      </span>
+    </div>
+  );
+}
 
 export default function AuditLogs() {
   const [logs] = useState(initialLogs);
@@ -260,7 +293,7 @@ export default function AuditLogs() {
 
   const exportCSV = () => {
     if (filteredLogs.length === 0) {
-      alert("No records available to export.");
+      window.alert("No records available to export.");
       return;
     }
 
@@ -313,12 +346,11 @@ export default function AuditLogs() {
 
     link.href = url;
     link.download = "system-audit-logs.csv";
-
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
 
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const resetFilters = () => {
@@ -329,70 +361,52 @@ export default function AuditLogs() {
     setCurrentPage(1);
   };
 
-  return (
-    <div className="min-h-screen bg-[#F5F7FB] p-4 sm:p-6 lg:p-8">
-      <div className="mx-auto max-w-7xl space-y-6">
+  const closeModal = () => setSelectedLog(null);
 
-        {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2 text-sm text-slate-500">
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-[#F5F7FB] p-3 sm:p-5 lg:p-8">
+      <div className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-6">
+
+        {/* Page Header */}
+        <header className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 sm:text-sm">
               <span>Super Admin</span>
               <span>/</span>
               <span className="text-[#123C78]">Audit Logs</span>
             </div>
 
-            <h1 className="mt-2 text-2xl font-bold text-slate-800">
+            <h1 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl lg:text-3xl">
               System Audit Logs
             </h1>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-sm">
               Track user activities, administrative actions and system events.
             </p>
           </div>
 
           <button
+            type="button"
             onClick={exportCSV}
-            className="flex items-center justify-center gap-2 rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d2e5e]"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#123C78] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0d2e5e] hover:shadow-lg active:translate-y-0 sm:w-auto"
           >
             <Download size={17} />
             Export CSV
           </button>
-        </div>
+        </header>
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map((stat) => {
-            const Icon = stat.icon;
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map((stat) => (
+            <StatCard key={stat.title} {...stat} />
+          ))}
+        </section>
 
-            return (
-              <div
-                key={stat.title}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-slate-500">
-                      {stat.title}
-                    </p>
-                    <h2 className="mt-2 text-2xl font-bold text-slate-800">
-                      {stat.value}
-                    </h2>
-                  </div>
+        {/* Activity History */}
+        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
 
-                  <div className={`rounded-xl p-3 ${stat.color}`}>
-                    <Icon size={22} />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Audit Logs Table */}
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
-          <div className="flex flex-col gap-4 border-b border-slate-200 p-5 lg:flex-row lg:items-center lg:justify-between">
+          {/* Search and Filter Header */}
+          <div className="flex flex-col gap-4 border-b border-slate-200 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="font-semibold text-slate-800">
                 Activity History
@@ -402,13 +416,12 @@ export default function AuditLogs() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <div className="relative">
+            <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto">
+              <div className="relative min-w-0">
                 <Search
                   size={17}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
                 />
-
                 <input
                   type="text"
                   value={search}
@@ -417,13 +430,19 @@ export default function AuditLogs() {
                     setCurrentPage(1);
                   }}
                   placeholder="Search user, action, log ID..."
-                  className="w-full rounded-lg border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#123C78] sm:w-72"
+                  className={`${inputClass} pl-9 sm:w-72`}
                 />
               </div>
 
               <button
-                onClick={() => setShowFilters(!showFilters)}
-                className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                type="button"
+                onClick={() => setShowFilters((prev) => !prev)}
+                aria-expanded={showFilters}
+                className={`flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
+                  showFilters
+                    ? "border-blue-200 bg-blue-50 text-[#123C78]"
+                    : "border-slate-200 text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-[#123C78]"
+                }`}
               >
                 <Filter size={16} />
                 Filters
@@ -431,20 +450,20 @@ export default function AuditLogs() {
             </div>
           </div>
 
+          {/* Filters */}
           {showFilters && (
-            <div className="grid grid-cols-1 gap-4 border-b border-slate-200 bg-slate-50 p-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 border-b border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-slate-600">
                   User Role
                 </label>
-
                 <select
                   value={roleFilter}
                   onChange={(e) => {
                     setRoleFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                  className={inputClass}
                 >
                   <option value="All">All Roles</option>
                   <option value="Super Admin">Super Admin</option>
@@ -459,14 +478,13 @@ export default function AuditLogs() {
                 <label className="mb-1.5 block text-xs font-semibold text-slate-600">
                   Activity Status
                 </label>
-
                 <select
                   value={statusFilter}
                   onChange={(e) => {
                     setStatusFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                  className={inputClass}
                 >
                   <option value="All">All Statuses</option>
                   <option value="Success">Success</option>
@@ -478,14 +496,13 @@ export default function AuditLogs() {
                 <label className="mb-1.5 block text-xs font-semibold text-slate-600">
                   Module
                 </label>
-
                 <select
                   value={moduleFilter}
                   onChange={(e) => {
                     setModuleFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#123C78]"
+                  className={inputClass}
                 >
                   <option value="All">All Modules</option>
                   <option value="User Management">User Management</option>
@@ -500,8 +517,9 @@ export default function AuditLogs() {
 
               <div className="flex items-end">
                 <button
+                  type="button"
                   onClick={resetFilters}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:border-blue-200 hover:bg-blue-50 hover:text-[#123C78]"
                 >
                   <RefreshCw size={15} />
                   Reset Filters
@@ -510,9 +528,9 @@ export default function AuditLogs() {
             </div>
           )}
 
-          {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1100px] text-left">
+          {/* Responsive Table */}
+          <div className="w-full overflow-x-auto overscroll-x-contain">
+            <table className="w-full min-w-[950px] text-left">
               <thead className="bg-slate-50">
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
                   <th className="px-5 py-4 font-semibold">Log ID</th>
@@ -529,7 +547,7 @@ export default function AuditLogs() {
                 {paginatedLogs.map((log) => (
                   <tr
                     key={log.id}
-                    className="transition hover:bg-slate-50"
+                    className="transition-colors duration-200 hover:bg-blue-50/60"
                   >
                     <td className="px-5 py-4">
                       <span className="text-sm font-semibold text-[#123C78]">
@@ -560,17 +578,13 @@ export default function AuditLogs() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="text-sm text-slate-700">
-                        {log.date}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500">
-                        {log.time}
-                      </p>
+                      <p className="text-sm text-slate-700">{log.date}</p>
+                      <p className="mt-1 text-xs text-slate-500">{log.time}</p>
                     </td>
 
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[log.status]}`}
+                        className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[log.status]}`}
                       >
                         {log.status}
                       </span>
@@ -578,9 +592,11 @@ export default function AuditLogs() {
 
                     <td className="px-5 py-4 text-center">
                       <button
+                        type="button"
                         onClick={() => setSelectedLog(log)}
                         title="View Details"
-                        className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-[#123C78] hover:bg-blue-50 hover:text-[#123C78]"
+                        aria-label={`View details for ${log.id}`}
+                        className="rounded-lg border border-slate-200 p-2 text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#123C78] hover:bg-blue-50 hover:text-[#123C78] hover:shadow-sm"
                       >
                         <Eye size={17} />
                       </button>
@@ -590,7 +606,7 @@ export default function AuditLogs() {
 
                 {paginatedLogs.length === 0 && (
                   <tr>
-                    <td colSpan="7" className="px-5 py-12 text-center">
+                    <td colSpan={7} className="px-5 py-12 text-center">
                       <Activity
                         size={35}
                         className="mx-auto mb-3 text-slate-300"
@@ -609,8 +625,8 @@ export default function AuditLogs() {
           </div>
 
           {/* Pagination */}
-          <div className="flex flex-col gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-slate-500">
+          <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <p className="text-center text-xs text-slate-500 sm:text-left sm:text-sm">
               Showing{" "}
               <span className="font-semibold text-slate-700">
                 {filteredLogs.length === 0
@@ -628,13 +644,14 @@ export default function AuditLogs() {
               {" "}records
             </p>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center gap-2">
               <button
+                type="button"
                 disabled={currentPage === 1}
                 onClick={() =>
-                  setCurrentPage((p) => Math.max(1, p - 1))
+                  setCurrentPage((page) => Math.max(1, page - 1))
                 }
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-slate-200 p-2 text-slate-600 transition-colors hover:bg-blue-50 hover:text-[#123C78] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft size={17} />
               </button>
@@ -644,33 +661,46 @@ export default function AuditLogs() {
               </span>
 
               <button
+                type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() =>
-                  setCurrentPage((p) => Math.min(totalPages, p + 1))
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
                 }
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-slate-200 p-2 text-slate-600 transition-colors hover:bg-blue-50 hover:text-[#123C78] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight size={17} />
               </button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <p className="text-xs text-slate-400">
+        <p className="text-xs leading-5 text-slate-400">
           Demo interface only. These sample audit logs are not connected to
           a live audit service. Production audit logs should be recorded
           securely on the server and should not be editable by users.
         </p>
       </div>
 
-      {/* Details Modal */}
+      {/* Activity Details Modal */}
       {selectedLog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-xl">
-
-            <div className="flex items-center justify-between border-b border-slate-200 p-5">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-5"
+          onClick={closeModal}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="audit-modal-title"
+            className="my-auto max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-white/70 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 p-4 backdrop-blur sm:p-5">
               <div>
-                <h2 className="font-bold text-slate-800">
+                <h2
+                  id="audit-modal-title"
+                  className="font-bold text-slate-800"
+                >
                   Activity Details
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
@@ -679,17 +709,19 @@ export default function AuditLogs() {
               </div>
 
               <button
-                onClick={() => setSelectedLog(null)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                type="button"
+                onClick={closeModal}
+                aria-label="Close modal"
+                className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="space-y-5 p-5">
+            <div className="space-y-5 p-4 sm:p-5">
 
               {/* Status */}
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-4">
                 <div className="flex items-center gap-3">
                   <div className="rounded-lg bg-blue-100 p-2.5 text-[#123C78]">
                     <ShieldCheck size={22} />
@@ -735,7 +767,7 @@ export default function AuditLogs() {
                     </p>
                   </div>
 
-                  <div className="col-span-full rounded-lg border border-slate-200 p-3">
+                  <div className="rounded-lg border border-slate-200 p-3 sm:col-span-2">
                     <p className="text-xs text-slate-500">Email Address</p>
                     <p className="mt-2 break-all text-sm font-medium text-slate-700">
                       {selectedLog.email}
@@ -750,23 +782,14 @@ export default function AuditLogs() {
                   Activity Information
                 </h3>
 
-                <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-                  {[
-                    ["Action", selectedLog.action],
-                    ["Module", selectedLog.module],
-                    ["Target Reference", selectedLog.target],
-                    ["Log ID", selectedLog.id],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="flex justify-between gap-3 text-sm"
-                    >
-                      <span className="text-slate-500">{label}</span>
-                      <span className="text-right font-medium text-slate-700">
-                        {value}
-                      </span>
-                    </div>
-                  ))}
+                <div className="space-y-2 rounded-xl border border-slate-200 p-3 sm:p-4">
+                  <DetailItem label="Action" value={selectedLog.action} />
+                  <DetailItem label="Module" value={selectedLog.module} />
+                  <DetailItem
+                    label="Target Reference"
+                    value={selectedLog.target}
+                  />
+                  <DetailItem label="Log ID" value={selectedLog.id} />
 
                   <div className="border-t border-slate-100 pt-3">
                     <p className="text-xs text-slate-500">Description</p>
@@ -802,12 +825,12 @@ export default function AuditLogs() {
                       <Monitor size={14} />
                       Device
                     </div>
-                    <p className="mt-2 text-sm font-medium text-slate-700">
+                    <p className="mt-2 break-words text-sm font-medium text-slate-700">
                       {selectedLog.device}
                     </p>
                   </div>
 
-                  <div className="col-span-full rounded-lg border border-slate-200 p-3">
+                  <div className="rounded-lg border border-slate-200 p-3 sm:col-span-2">
                     <div className="flex items-center gap-2 text-xs text-slate-500">
                       <Globe size={14} />
                       IP Address
@@ -820,8 +843,9 @@ export default function AuditLogs() {
               </div>
 
               <button
-                onClick={() => setSelectedLog(null)}
-                className="w-full rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0d2e5e]"
+                type="button"
+                onClick={closeModal}
+                className="w-full rounded-lg bg-[#123C78] px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0d2e5e] hover:shadow-md active:translate-y-0"
               >
                 Close Details
               </button>

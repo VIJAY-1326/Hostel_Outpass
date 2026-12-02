@@ -20,6 +20,9 @@ import {
   ShieldCheck,
   ArrowUpRight,
   ArrowDownLeft,
+  Building2,
+  ArrowLeftRight,
+  FileText,
 } from "lucide-react";
 
 const initialTransactions = [
@@ -145,12 +148,16 @@ const initialTransactions = [
 ];
 
 const inputClass =
-  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-[#416FB5] focus:ring-4 focus:ring-blue-50";
 
 const formatDateTime = (value) => {
   if (!value) return "—";
 
-  return new Date(value).toLocaleString("en-IN", {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "—";
+
+  return date.toLocaleString("en-IN", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -161,22 +168,162 @@ const formatDateTime = (value) => {
 
 const statusStyles = {
   Outside: "bg-amber-50 text-amber-700",
-  Returned: "bg-green-50 text-green-700",
-  "Late Return": "bg-red-50 text-red-700",
+  Returned: "bg-emerald-50 text-emerald-700",
+  "Late Return": "bg-rose-50 text-rose-700",
 };
 
+const typeStyles = {
+  "Check-Out": "bg-amber-50 text-amber-700",
+  "Check-In": "bg-emerald-50 text-emerald-700",
+};
+
+function StatusBadge({ status }) {
+  const colors = {
+    Outside: "bg-amber-500",
+    Returned: "bg-emerald-500",
+    "Late Return": "bg-rose-500",
+  };
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
+        statusStyles[status] || "bg-slate-100 text-slate-600"
+      }`}
+    >
+      <span
+        className={`h-1.5 w-1.5 rounded-full ${
+          colors[status] || "bg-slate-400"
+        }`}
+      />
+      {status}
+    </span>
+  );
+}
+
+function MovementBadge({ type }) {
+  const isCheckout = type === "Check-Out";
+  const Icon = isCheckout ? LogOut : LogIn;
+
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold ${
+        typeStyles[type] || "bg-slate-100 text-slate-600"
+      }`}
+    >
+      <Icon size={13} />
+      {type}
+    </span>
+  );
+}
+
+function StatCard({ title, value, description, icon: Icon, color }) {
+  const colors = {
+    blue: "bg-blue-50 text-blue-600 ring-blue-100",
+    amber: "bg-amber-50 text-amber-600 ring-amber-100",
+    green: "bg-emerald-50 text-emerald-600 ring-emerald-100",
+    red: "bg-rose-50 text-rose-600 ring-rose-100",
+  };
+
+  return (
+    <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-5">
+      <div className="absolute -right-7 -top-7 h-24 w-24 rounded-full bg-slate-50 transition-transform duration-500 group-hover:scale-150" />
+
+      <div className="relative flex items-center justify-between gap-3">
+        <p className="text-xs font-semibold text-slate-500 sm:text-sm">
+          {title}
+        </p>
+
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 ${
+            colors[color]
+          }`}
+        >
+          <Icon size={20} />
+        </div>
+      </div>
+
+      <div className="relative mt-4">
+        <h3 className="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
+          {value}
+        </h3>
+        <p className="mt-1 text-[11px] text-slate-400 sm:text-xs">
+          {description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function SummaryCard({ title, value, description, icon: Icon, color }) {
+  const colors = {
+    amber: "bg-amber-50 text-amber-700 border-amber-100",
+    green: "bg-emerald-50 text-emerald-700 border-emerald-100",
+  };
+
+  return (
+    <div
+      className={`group rounded-2xl border bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-5 ${
+        colors[color]
+      }`}
+    >
+      <div className="flex items-center gap-3">
+        <div className="rounded-xl bg-current/10 p-3 transition-transform duration-300 group-hover:scale-110">
+          <Icon size={22} />
+        </div>
+
+        <div className="min-w-0">
+          <p className="text-xs text-slate-500 sm:text-sm">{title}</p>
+          <h2 className="mt-1 text-2xl font-bold text-slate-800">{value}</h2>
+        </div>
+      </div>
+
+      <p className="mt-3 text-[11px] text-slate-400 sm:text-xs">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+function InfoItem({ label, value }) {
+  return (
+    <div className="min-w-0 rounded-xl border border-slate-100 bg-white p-3">
+      <p className="text-[11px] text-slate-400">{label}</p>
+      <p className="mt-1 break-words text-sm font-semibold text-slate-700">
+        {value || "—"}
+      </p>
+    </div>
+  );
+}
+
+function EmptyState() {
+  return (
+    <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+        <FileText size={27} />
+      </div>
+      <p className="mt-4 text-sm font-semibold text-slate-700">
+        No transactions found
+      </p>
+      <p className="mt-1 text-xs text-slate-400">
+        Try changing your search or filters.
+      </p>
+    </div>
+  );
+}
+
 export default function GateTransactions() {
-  const [transactions, setTransactions] = useState(initialTransactions);
+  const [transactions] = useState(initialTransactions);
+
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [gateFilter, setGateFilter] = useState("All");
   const [dateFilter, setDateFilter] = useState("");
+
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
 
   const [selectedTransaction, setSelectedTransaction] = useState(null);
-  const [modal, setModal] = useState("");
 
   const checkOutCount = transactions.filter(
     (t) => t.type === "Check-Out"
@@ -194,9 +341,13 @@ export default function GateTransactions() {
     (t) => t.status === "Late Return"
   ).length;
 
+  const returnedCount = transactions.filter(
+    (t) => t.status === "Returned" || t.status === "Late Return"
+  ).length;
+
   const filteredTransactions = useMemo(() => {
     return transactions.filter((item) => {
-      const searchText = search.toLowerCase();
+      const searchText = search.trim().toLowerCase();
 
       const matchesSearch =
         item.id.toLowerCase().includes(searchText) ||
@@ -204,7 +355,8 @@ export default function GateTransactions() {
         item.studentName.toLowerCase().includes(searchText) ||
         item.rollNumber.toLowerCase().includes(searchText) ||
         item.qrReference.toLowerCase().includes(searchText) ||
-        item.securityStaff.toLowerCase().includes(searchText);
+        item.securityStaff.toLowerCase().includes(searchText) ||
+        item.hostel.toLowerCase().includes(searchText);
 
       const matchesType =
         typeFilter === "All" || item.type === typeFilter;
@@ -256,7 +408,10 @@ export default function GateTransactions() {
 
   const openDetails = (transaction) => {
     setSelectedTransaction(transaction);
-    setModal("view");
+  };
+
+  const closeModal = () => {
+    setSelectedTransaction(null);
   };
 
   const exportCSV = () => {
@@ -299,89 +454,79 @@ export default function GateTransactions() {
     const csv = [headers, ...rows]
       .map((row) =>
         row
-          .map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`)
+          .map(
+            (value) =>
+              `"${String(value ?? "").replace(/"/g, '""')}"`
+          )
           .join(",")
       )
       .join("\n");
 
-    const blob = new Blob([csv], {
+    const blob = new Blob(["\uFEFF" + csv], {
       type: "text/csv;charset=utf-8;",
     });
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
+
     link.href = url;
     link.download = "gate-transactions.csv";
+
+    document.body.appendChild(link);
     link.click();
+    link.remove();
+
     URL.revokeObjectURL(url);
   };
 
-  const StatCard = ({ title, value, description, icon: Icon, color }) => (
-    <div className="rounded-xl border border-slate-200 bg-white p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
-          <h3 className="mt-2 text-2xl font-bold text-slate-800">
-            {value}
-          </h3>
-          <p className="mt-1 text-xs text-slate-400">{description}</p>
-        </div>
-        <div className={`rounded-xl p-3 ${color}`}>
-          <Icon size={21} />
-        </div>
-      </div>
-    </div>
-  );
-
-  const closeModal = () => {
-    setModal("");
-    setSelectedTransaction(null);
-  };
-
   return (
-    <div className="min-h-screen bg-[#F5F7FB] p-4 sm:p-6 lg:p-8">
-      {/* Header */}
-      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-2 text-sm text-slate-500">
-            <ShieldCheck size={16} />
+    <div className="min-w-0 space-y-5 pb-6 sm:space-y-6">
+      {/* PAGE HEADER */}
+      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
+            <ShieldCheck size={15} />
             <span>Super Admin</span>
             <span>/</span>
-            <span>Gate Transactions</span>
+            <span className="text-[#416FB5]">Gate Transactions</span>
           </div>
 
-          <h1 className="mt-2 text-2xl font-bold text-slate-800">
+          <h1 className="mt-2 text-xl font-bold tracking-tight text-[#123C78] sm:text-2xl lg:text-3xl">
             Gate Transactions
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500 sm:text-sm">
             Monitor student check-out and check-in activities across all gates.
           </p>
         </div>
 
         <button
+          type="button"
           onClick={exportCSV}
-          className="flex items-center justify-center gap-2 rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0d2f61]"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0D2E60] hover:shadow-lg active:translate-y-0 sm:w-auto"
         >
-          <Download size={18} />
+          <Download size={17} />
           Export Transactions
         </button>
       </div>
 
-      {/* Demo Notice */}
-      <div className="mb-6 rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
-        Demo transaction records are shown here. This page does not connect to
-        a QR scanner, gate device, or live transaction database.
+      {/* DEMO NOTICE */}
+      <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800 sm:text-sm">
+        <ShieldCheck size={18} className="mt-0.5 shrink-0" />
+        <p>
+          Demo transaction records are shown here. This page does not connect
+          to a QR scanner, gate device, or live transaction database.
+        </p>
       </div>
 
-      {/* Statistics */}
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* STATISTICS */}
+      <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4 sm:gap-4">
         <StatCard
           title="Total Transactions"
           value={transactions.length}
           description="All gate records"
           icon={ShieldCheck}
-          color="bg-blue-50 text-blue-700"
+          color="blue"
         />
 
         <StatCard
@@ -389,7 +534,7 @@ export default function GateTransactions() {
           value={checkOutCount}
           description="Student exit records"
           icon={LogOut}
-          color="bg-amber-50 text-amber-700"
+          color="amber"
         />
 
         <StatCard
@@ -397,7 +542,7 @@ export default function GateTransactions() {
           value={checkInCount}
           description="Student entry records"
           icon={LogIn}
-          color="bg-green-50 text-green-700"
+          color="green"
         />
 
         <StatCard
@@ -405,66 +550,58 @@ export default function GateTransactions() {
           value={lateCount}
           description="Recorded late check-ins"
           icon={AlertTriangle}
-          color="bg-red-50 text-red-700"
+          color="red"
         />
       </div>
 
-      {/* Live Movement Summary */}
-      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-amber-100 bg-white p-5">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-amber-50 p-3 text-amber-700">
-              <ArrowUpRight size={22} />
-            </div>
-            <div>
-              <p className="text-sm text-slate-500">
-                Students Currently Outside
-              </p>
-              <h2 className="mt-1 text-2xl font-bold text-slate-800">
-                {outsideCount}
-              </h2>
-            </div>
-          </div>
-          <p className="mt-3 text-xs text-slate-400">
-            Based on demo transactions marked as Outside.
-          </p>
-        </div>
+      {/* MOVEMENT SUMMARY */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+        <SummaryCard
+          title="Students Currently Outside"
+          value={outsideCount}
+          description="Based on records marked as Outside."
+          icon={ArrowUpRight}
+          color="amber"
+        />
 
-        <div className="rounded-xl border border-green-100 bg-white p-5">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-green-50 p-3 text-green-700">
-              <ArrowDownLeft size={22} />
-            </div>
-            <div>
-              <p className="text-sm text-slate-500">
-                Students Returned
-              </p>
-              <h2 className="mt-1 text-2xl font-bold text-slate-800">
-                {transactions.filter(
-                  (t) => t.status === "Returned" || t.status === "Late Return"
-                ).length}
-              </h2>
-            </div>
-          </div>
-          <p className="mt-3 text-xs text-slate-400">
-            Includes on-time and late return records.
-          </p>
-        </div>
+        <SummaryCard
+          title="Students Returned"
+          value={returnedCount}
+          description="Includes on-time and late return records."
+          icon={ArrowDownLeft}
+          color="green"
+        />
       </div>
 
-      {/* Filters */}
-      <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4">
-        <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
-          <Filter size={17} />
-          Search & Filters
+      {/* FILTER SECTION */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#416FB5]">
+              <Filter size={17} />
+            </div>
+            <div>
+              <h2 className="text-sm font-bold text-slate-800">
+                Search & Filters
+              </h2>
+              <p className="mt-0.5 text-[11px] text-slate-400">
+                Find specific gate transactions
+              </p>
+            </div>
+          </div>
+
+          <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-500 sm:inline-flex">
+            {filteredTransactions.length} results
+          </span>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-          <div className="relative xl:col-span-2">
+          <div className="relative min-w-0 xl:col-span-2">
             <Search
-              size={18}
+              size={17}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
             />
+
             <input
               value={search}
               onChange={(e) => {
@@ -472,6 +609,7 @@ export default function GateTransactions() {
                 setCurrentPage(1);
               }}
               placeholder="Search transaction, student, QR..."
+              aria-label="Search transactions"
               className={`${inputClass} pl-10`}
             />
           </div>
@@ -482,6 +620,7 @@ export default function GateTransactions() {
               setTypeFilter(e.target.value);
               setCurrentPage(1);
             }}
+            aria-label="Filter transaction type"
             className={inputClass}
           >
             <option value="All">All Transaction Types</option>
@@ -495,6 +634,7 @@ export default function GateTransactions() {
               setStatusFilter(e.target.value);
               setCurrentPage(1);
             }}
+            aria-label="Filter transaction status"
             className={inputClass}
           >
             <option value="All">All Status</option>
@@ -509,6 +649,7 @@ export default function GateTransactions() {
               setGateFilter(e.target.value);
               setCurrentPage(1);
             }}
+            aria-label="Filter gate"
             className={inputClass}
           >
             <option value="All">All Gates</option>
@@ -518,68 +659,95 @@ export default function GateTransactions() {
           </select>
         </div>
 
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
-            <label className="text-sm text-slate-500">
-              Transaction Date:
+        <div className="mt-3 flex flex-col gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <label
+              htmlFor="transaction-date"
+              className="text-xs font-medium text-slate-500"
+            >
+              Transaction Date
             </label>
+
             <input
+              id="transaction-date"
               type="date"
               value={dateFilter}
               onChange={(e) => {
                 setDateFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className={`${inputClass} sm:max-w-xs`}
+              className={`${inputClass} sm:w-auto`}
             />
           </div>
 
           <button
+            type="button"
             onClick={resetFilters}
-            className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 sm:text-sm"
           >
+            <X size={15} />
             Reset Filters
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* Transactions Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-col justify-between gap-2 border-b border-slate-100 p-5 sm:flex-row sm:items-center">
+      {/* TRANSACTION RECORDS */}
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex flex-col justify-between gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:p-5">
           <div>
-            <h2 className="font-semibold text-slate-800">
-              Gate Transaction Records
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Student movement history recorded at hostel gates.
-            </p>
+            <div className="flex items-center gap-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#416FB5]">
+                <ArrowLeftRight size={18} />
+              </div>
+              <div>
+                <h2 className="text-sm font-bold text-slate-800 sm:text-base">
+                  Gate Transaction Records
+                </h2>
+                <p className="mt-0.5 text-[11px] text-slate-400">
+                  Student movement history recorded at hostel gates.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <span className="text-sm text-slate-500">
+          <span className="text-xs font-semibold text-slate-500">
             {filteredTransactions.length} records found
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[1150px] text-left">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+        {/* DESKTOP TABLE */}
+        <div className="hidden overflow-x-auto lg:block">
+          <table className="w-full min-w-[1100px] text-left">
+            <thead className="bg-slate-50/80">
               <tr>
-                <th className="px-5 py-4 font-semibold">Transaction ID</th>
-                <th className="px-5 py-4 font-semibold">Student</th>
-                <th className="px-5 py-4 font-semibold">Gate</th>
-                <th className="px-5 py-4 font-semibold">Movement</th>
-                <th className="px-5 py-4 font-semibold">Date & Time</th>
-                <th className="px-5 py-4 font-semibold">Security Staff</th>
-                <th className="px-5 py-4 font-semibold">Status</th>
-                <th className="px-5 py-4 text-center font-semibold">Action</th>
+                {[
+                  "TRANSACTION ID",
+                  "STUDENT",
+                  "GATE",
+                  "MOVEMENT",
+                  "DATE & TIME",
+                  "SECURITY STAFF",
+                  "STATUS",
+                  "ACTION",
+                ].map((heading) => (
+                  <th
+                    key={heading}
+                    className="whitespace-nowrap px-5 py-4 text-[10px] font-bold tracking-wider text-slate-500"
+                  >
+                    {heading}
+                  </th>
+                ))}
               </tr>
             </thead>
 
             <tbody className="divide-y divide-slate-100">
               {paginatedTransactions.map((item) => (
-                <tr key={item.id} className="transition hover:bg-slate-50">
+                <tr
+                  key={item.id}
+                  className="transition-colors duration-200 hover:bg-blue-50/40"
+                >
                   <td className="px-5 py-4">
-                    <p className="font-semibold text-[#123C78]">
+                    <p className="text-sm font-bold text-[#123C78]">
                       {item.id}
                     </p>
                     <p className="mt-1 text-xs text-slate-400">
@@ -588,42 +756,42 @@ export default function GateTransactions() {
                   </td>
 
                   <td className="px-5 py-4">
-                    <p className="text-sm font-semibold text-slate-700">
-                      {item.studentName}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {item.rollNumber}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {item.hostel} · {item.room}
-                    </p>
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-[#123C78]">
+                        {item.studentName
+                          .split(" ")
+                          .map((word) => word[0])
+                          .slice(0, 2)
+                          .join("")
+                          .toUpperCase()}
+                      </div>
+
+                      <div>
+                        <p className="text-sm font-semibold text-slate-700">
+                          {item.studentName}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-400">
+                          {item.rollNumber}
+                        </p>
+                        <p className="mt-1 text-[11px] text-slate-400">
+                          {item.hostel} · {item.room}
+                        </p>
+                      </div>
+                    </div>
                   </td>
 
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2 text-sm text-slate-700">
-                      <MapPin size={15} className="text-slate-400" />
+                      <MapPin size={15} className="shrink-0 text-slate-400" />
                       {item.gate}
                     </div>
                   </td>
 
                   <td className="px-5 py-4">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
-                        item.type === "Check-Out"
-                          ? "bg-amber-50 text-amber-700"
-                          : "bg-green-50 text-green-700"
-                      }`}
-                    >
-                      {item.type === "Check-Out" ? (
-                        <LogOut size={13} />
-                      ) : (
-                        <LogIn size={13} />
-                      )}
-                      {item.type}
-                    </span>
+                    <MovementBadge type={item.type} />
                   </td>
 
-                  <td className="px-5 py-4">
+                  <td className="whitespace-nowrap px-5 py-4">
                     <p className="text-sm font-medium text-slate-700">
                       {formatDateTime(item.dateTime)}
                     </p>
@@ -636,20 +804,16 @@ export default function GateTransactions() {
                   </td>
 
                   <td className="px-5 py-4">
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-medium ${
-                        statusStyles[item.status]
-                      }`}
-                    >
-                      {item.status}
-                    </span>
+                    <StatusBadge status={item.status} />
                   </td>
 
-                  <td className="px-5 py-4 text-center">
+                  <td className="px-5 py-4">
                     <button
+                      type="button"
                       onClick={() => openDetails(item)}
                       title="View Transaction"
-                      className="rounded-lg p-2 text-slate-500 hover:bg-blue-50 hover:text-blue-700"
+                      aria-label={`View transaction ${item.id}`}
+                      className="rounded-lg p-2 text-slate-400 transition-all duration-200 hover:scale-110 hover:bg-blue-50 hover:text-blue-700"
                     >
                       <Eye size={17} />
                     </button>
@@ -659,17 +823,8 @@ export default function GateTransactions() {
 
               {paginatedTransactions.length === 0 && (
                 <tr>
-                  <td colSpan="8" className="px-5 py-12 text-center">
-                    <ShieldCheck
-                      size={32}
-                      className="mx-auto mb-3 text-slate-300"
-                    />
-                    <p className="font-medium text-slate-600">
-                      No transactions found
-                    </p>
-                    <p className="mt-1 text-sm text-slate-400">
-                      Try changing your search or filters.
-                    </p>
+                  <td colSpan="8">
+                    <EmptyState />
                   </td>
                 </tr>
               )}
@@ -677,17 +832,121 @@ export default function GateTransactions() {
           </table>
         </div>
 
-        {/* Pagination */}
-        <div className="flex flex-col justify-between gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        {/* MOBILE AND TABLET CARDS */}
+        <div className="grid grid-cols-1 gap-3 bg-slate-50/50 p-3 min-[560px]:grid-cols-2 lg:hidden sm:p-4">
+          {paginatedTransactions.map((item) => (
+            <article
+              key={item.id}
+              className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#123C78]">
+                    <ShieldCheck size={19} />
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-[#123C78]">
+                      {item.id}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      {item.outpassId}
+                    </p>
+                  </div>
+                </div>
+
+                <StatusBadge status={item.status} />
+              </div>
+
+              <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
+                    {item.studentName
+                      .split(" ")
+                      .map((word) => word[0])
+                      .slice(0, 2)
+                      .join("")
+                      .toUpperCase()}
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-700">
+                      {item.studentName}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-400">
+                      {item.rollNumber}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-slate-400">Gate</p>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                      <MapPin size={13} className="shrink-0 text-slate-400" />
+                      {item.gate}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] text-slate-400">Movement</p>
+                    <div className="mt-1">
+                      <MovementBadge type={item.type} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] text-slate-400">Date & Time</p>
+                    <p className="mt-1 text-xs font-semibold text-slate-700">
+                      {formatDateTime(item.dateTime)}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] text-slate-400">Security Staff</p>
+                    <p className="mt-1 truncate text-xs font-semibold text-slate-700">
+                      {item.securityStaff}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                  <span className="truncate text-[11px] text-slate-400">
+                    {item.hostel} · {item.room}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => openDetails(item)}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-100"
+                  >
+                    <Eye size={14} />
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+
+          {paginatedTransactions.length === 0 && (
+            <div className="col-span-full">
+              <EmptyState />
+            </div>
+          )}
+        </div>
+
+        {/* PAGINATION */}
+        <div className="flex flex-col justify-between gap-3 border-t border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500 sm:justify-start">
             <span>Rows per page:</span>
+
             <select
               value={pageSize}
               onChange={(e) => {
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="rounded-md border border-slate-200 px-2 py-1 outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 outline-none transition-all focus:border-blue-400"
             >
               <option value={5}>5</option>
               <option value={10}>10</option>
@@ -708,157 +967,183 @@ export default function GateTransactions() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center gap-2">
             <button
+              type="button"
               disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+              onClick={() =>
+                setCurrentPage((p) => Math.max(1, p - 1))
+              }
+              aria-label="Previous page"
+              className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft size={17} />
             </button>
 
-            <span className="px-2 text-sm text-slate-600">
+            <span className="min-w-24 rounded-lg bg-[#123C78] px-3 py-2 text-center text-xs font-semibold text-white">
               Page {currentPage} of {totalPages}
             </span>
 
             <button
+              type="button"
               disabled={currentPage >= totalPages}
               onClick={() =>
                 setCurrentPage((p) => Math.min(totalPages, p + 1))
               }
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+              aria-label="Next page"
+              className="rounded-lg border border-slate-200 p-2 text-slate-500 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRight size={17} />
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Transaction Details Modal */}
-      {modal === "view" && selectedTransaction && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4">
-          <div className="my-auto w-full max-w-xl rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+      {/* TRANSACTION DETAILS MODAL */}
+      {selectedTransaction && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-5"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
+        >
+          <div className="my-auto w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl animate-[modalIn_0.2s_ease-out]">
+            {/* MODAL HEADER */}
+            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-6">
               <div>
-                <h2 className="text-lg font-bold text-slate-800">
+                <h2 className="text-base font-bold text-[#123C78] sm:text-lg">
                   Transaction Details
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-400">
                   {selectedTransaction.id}
                 </p>
               </div>
 
               <button
+                type="button"
                 onClick={closeModal}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                aria-label="Close transaction details"
+                className="rounded-xl p-2 text-slate-400 transition-all hover:rotate-90 hover:bg-slate-100 hover:text-slate-700"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="max-h-[70vh] space-y-5 overflow-y-auto p-6">
-              <div className="flex items-center gap-3 rounded-xl bg-blue-50 p-4">
-                <div className="rounded-lg bg-white p-3 text-[#123C78]">
+            {/* MODAL CONTENT */}
+            <div className="max-h-[calc(100dvh-160px)] space-y-5 overflow-y-auto p-4 sm:p-6">
+              {/* MOVEMENT SUMMARY */}
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-blue-50 p-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#123C78] shadow-sm">
                   {selectedTransaction.type === "Check-Out" ? (
-                    <LogOut size={24} />
+                    <LogOut size={23} />
                   ) : (
-                    <LogIn size={24} />
+                    <LogIn size={23} />
                   )}
                 </div>
-                <div>
-                  <p className="font-semibold text-slate-800">
+
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold text-slate-800">
                     {selectedTransaction.type}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
                     {selectedTransaction.outpassId}
                   </p>
                 </div>
-                <span
-                  className={`ml-auto rounded-full px-3 py-1 text-xs font-medium ${
-                    statusStyles[selectedTransaction.status]
-                  }`}
-                >
-                  {selectedTransaction.status}
-                </span>
+
+                <StatusBadge status={selectedTransaction.status} />
               </div>
 
+              {/* STUDENT INFORMATION */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
-                  <User size={17} className="text-[#123C78]" />
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
+                  <User size={17} className="text-[#416FB5]" />
                   Student Information
                 </h3>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {[
-                    ["Student Name", selectedTransaction.studentName],
-                    ["Roll Number", selectedTransaction.rollNumber],
-                    ["Hostel", selectedTransaction.hostel],
-                    ["Room", selectedTransaction.room],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="rounded-lg border border-slate-100 p-3"
-                    >
-                      <p className="text-xs text-slate-400">{label}</p>
-                      <p className="mt-1 text-sm font-semibold text-slate-700">
-                        {value}
-                      </p>
-                    </div>
-                  ))}
+                  <InfoItem
+                    label="Student Name"
+                    value={selectedTransaction.studentName}
+                  />
+                  <InfoItem
+                    label="Roll Number"
+                    value={selectedTransaction.rollNumber}
+                  />
+                  <InfoItem
+                    label="Hostel"
+                    value={selectedTransaction.hostel}
+                  />
+                  <InfoItem
+                    label="Room"
+                    value={selectedTransaction.room}
+                  />
                 </div>
               </section>
 
+              {/* GATE MOVEMENT */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
-                  <CalendarDays size={17} className="text-[#123C78]" />
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
+                  <CalendarDays size={17} className="text-[#416FB5]" />
                   Gate Movement
                 </h3>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {[
-                    ["Gate", selectedTransaction.gate],
-                    ["Movement Type", selectedTransaction.type],
-                    ["Transaction Time", formatDateTime(selectedTransaction.dateTime)],
-                    ["Expected Return", formatDateTime(selectedTransaction.expectedReturn)],
-                    ["Actual Return", formatDateTime(selectedTransaction.actualReturn)],
-                    ["Security Staff", selectedTransaction.securityStaff],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="rounded-lg border border-slate-100 p-3"
-                    >
-                      <p className="text-xs text-slate-400">{label}</p>
-                      <p className="mt-1 text-sm font-semibold text-slate-700">
-                        {value}
-                      </p>
-                    </div>
-                  ))}
+                  <InfoItem
+                    label="Gate"
+                    value={selectedTransaction.gate}
+                  />
+                  <InfoItem
+                    label="Movement Type"
+                    value={selectedTransaction.type}
+                  />
+                  <InfoItem
+                    label="Transaction Time"
+                    value={formatDateTime(selectedTransaction.dateTime)}
+                  />
+                  <InfoItem
+                    label="Expected Return"
+                    value={formatDateTime(selectedTransaction.expectedReturn)}
+                  />
+                  <InfoItem
+                    label="Actual Return"
+                    value={formatDateTime(selectedTransaction.actualReturn)}
+                  />
+                  <InfoItem
+                    label="Security Staff"
+                    value={selectedTransaction.securityStaff}
+                  />
                 </div>
               </section>
 
+              {/* QR VERIFICATION */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
-                  <QrCode size={17} className="text-[#123C78]" />
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-800">
+                  <QrCode size={17} className="text-[#416FB5]" />
                   QR Verification
                 </h3>
 
-                <div className="rounded-lg border border-slate-100 p-4">
-                  <p className="text-xs text-slate-400">QR Reference</p>
-                  <p className="mt-1 font-semibold text-slate-700">
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                  <p className="text-[11px] text-slate-400">QR Reference</p>
+                  <p className="mt-1 break-all text-sm font-bold text-slate-700">
                     {selectedTransaction.qrReference}
                   </p>
-                  <p className="mt-3 text-xs text-slate-400">Remarks</p>
-                  <p className="mt-1 text-sm text-slate-700">
-                    {selectedTransaction.remarks}
+
+                  <div className="my-3 border-t border-slate-200" />
+
+                  <p className="text-[11px] text-slate-400">Remarks</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-700">
+                    {selectedTransaction.remarks || "No remarks available"}
                   </p>
                 </div>
               </section>
             </div>
 
-            <div className="border-t border-slate-100 px-6 py-4">
+            {/* MODAL FOOTER */}
+            <div className="border-t border-slate-100 p-4 sm:px-6">
               <button
+                type="button"
                 onClick={closeModal}
-                className="w-full rounded-lg bg-[#123C78] py-2.5 text-sm font-semibold text-white hover:bg-[#0d2f61]"
+                className="w-full rounded-xl bg-[#123C78] py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#0D2E60] hover:shadow-md active:translate-y-0"
               >
                 Close Details
               </button>
@@ -866,7 +1151,39 @@ export default function GateTransactions() {
           </div>
         </div>
       )}
+
+      <p className="pt-1 text-center text-[10px] text-slate-400 sm:text-xs">
+        Hostel Outpass Management System · Gate Monitoring · Demo Data
+      </p>
+
+      <style>{`
+        @keyframes modalIn {
+          from {
+            opacity: 0;
+            transform: translateY(10px) scale(0.98);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        @media (max-width: 380px) {
+          input,
+          select {
+            font-size: 13px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
-
