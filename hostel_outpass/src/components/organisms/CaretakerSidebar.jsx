@@ -13,7 +13,6 @@ import {
   ArrowLeftRight,
   ClockAlert,
   Bell,
-  UserRound,
   Settings,
   LogOut,
   ChevronRight,
@@ -103,12 +102,7 @@ function CaretakerSidebar() {
       title: "ACCOUNT",
       items: [
         {
-          name: "My Profile",
-          path: "profile",
-          icon: UserRound,
-        },
-        {
-          name: "Account Settings",
+          name: "Settings",
           path: "settings",
           icon: Settings,
         },
@@ -120,7 +114,6 @@ function CaretakerSidebar() {
 
   return (
     <div className="relative flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
-
       {/* MOBILE OVERLAY */}
       {mobileOpen && (
         <button
@@ -148,7 +141,6 @@ function CaretakerSidebar() {
           ${collapsed ? "md:w-[76px]" : "md:w-[260px]"}
         `}
       >
-
         {/* BRAND HEADER */}
         <div
           className={`
@@ -186,10 +178,8 @@ function CaretakerSidebar() {
 
         {/* NAVIGATION */}
         <nav className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
-
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
-
               {(!collapsed || mobileOpen) && (
                 <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
                   {group.title}
@@ -316,9 +306,7 @@ function CaretakerSidebar() {
             {(!collapsed || mobileOpen) && (
               <>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="text-[12px] font-semibold">
-                    Logout
-                  </p>
+                  <p className="text-[12px] font-semibold">Logout</p>
                   <p className="mt-0.5 text-[9px] text-[#E58B8B]">
                     Sign out of your account
                   </p>
