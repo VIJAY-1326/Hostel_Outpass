@@ -12,6 +12,7 @@ import {
   QrCode,
   ArrowLeftRight,
   ClockAlert,
+  Bell,
   UserRound,
   Settings,
   LogOut,
@@ -31,32 +32,86 @@ function CaretakerSidebar() {
     {
       title: "OVERVIEW",
       items: [
-        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
+        {
+          name: "Dashboard",
+          path: "dashboard",
+          icon: LayoutDashboard,
+        },
       ],
     },
     {
       title: "OUTPASS MANAGEMENT",
       items: [
-        { name: "Out-pass Requests", path: "outpass-requests", icon: ClipboardList },
-        { name: "OTP Verification", path: "otp-verification", icon: KeyRound },
-        { name: "Rejected History", path: "rejected-history", icon: ClipboardX },
-        { name: "Approval History", path: "approval-history", icon: ClipboardCheck },
+        {
+          name: "Out-pass Requests",
+          path: "outpass-requests",
+          icon: ClipboardList,
+        },
+        {
+          name: "OTP Verification",
+          path: "otp-verification",
+          icon: KeyRound,
+        },
+        {
+          name: "Rejected History",
+          path: "rejected-history",
+          icon: ClipboardX,
+        },
+        {
+          name: "Approval History",
+          path: "approval-history",
+          icon: ClipboardCheck,
+        },
       ],
     },
     {
       title: "STUDENTS & GATE",
       items: [
-        { name: "Student Details", path: "student-details", icon: GraduationCap },
-        { name: "QR Code Status", path: "qr-code-status", icon: QrCode },
-        { name: "Gate Transactions", path: "gate-transactions", icon: ArrowLeftRight },
-        { name: "Late Return Monitoring", path: "late-return-monitoring", icon: ClockAlert },
+        {
+          name: "Student Details",
+          path: "student-details",
+          icon: GraduationCap,
+        },
+        {
+          name: "QR Code Status",
+          path: "qr-code-status",
+          icon: QrCode,
+        },
+        {
+          name: "Gate Transactions",
+          path: "gate-transactions",
+          icon: ArrowLeftRight,
+        },
+        {
+          name: "Late Return Monitoring",
+          path: "late-return-monitoring",
+          icon: ClockAlert,
+        },
+      ],
+    },
+    {
+      title: "NOTIFICATIONS",
+      items: [
+        {
+          name: "Notifications",
+          path: "notifications",
+          icon: Bell,
+        },
       ],
     },
     {
       title: "ACCOUNT",
       items: [
-        { name: "My Profile", path: "profile", icon: UserRound },
-        { name: "Account Settings", path: "settings", icon: Settings },
+        {
+          name: "My Profile",
+          path: "profile",
+          icon: UserRound,
+        },
+        {
+          name: "Account Settings",
+          path: "settings",
+          icon: Settings,
+        },
       ],
     },
   ];
@@ -90,11 +145,7 @@ function CaretakerSidebar() {
               ? "w-[270px] translate-x-0"
               : "-translate-x-full md:translate-x-0"
           }
-          ${
-            collapsed
-              ? "md:w-[76px]"
-              : "md:w-[260px]"
-          }
+          ${collapsed ? "md:w-[76px]" : "md:w-[260px]"}
         `}
       >
 
@@ -159,7 +210,11 @@ function CaretakerSidebar() {
                       to={`/caretaker/${item.path}`}
                       end
                       onClick={closeMobileMenu}
-                      title={collapsed && !mobileOpen ? item.name : undefined}
+                      title={
+                        collapsed && !mobileOpen
+                          ? item.name
+                          : undefined
+                      }
                       className={({ isActive }) => `
                         group relative flex min-h-[42px] w-full items-center
                         rounded-lg border transition-all duration-200
@@ -242,6 +297,17 @@ function CaretakerSidebar() {
                   : "gap-3 px-3 py-2.5"
               }
             `}
+            onClick={() => {
+              const confirmed = window.confirm(
+                "Are you sure you want to logout?"
+              );
+
+              if (confirmed) {
+                // Demo logout action.
+                // Connect authentication logout here later.
+                window.location.href = "/login";
+              }
+            }}
           >
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FDE8E8] transition-transform duration-200 group-hover:scale-105">
               <LogOut size={17} />

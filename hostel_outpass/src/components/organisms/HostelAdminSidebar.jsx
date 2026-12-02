@@ -25,59 +25,131 @@ import {
   PanelLeftOpen,
   Menu,
   X,
+  Bell,
 } from "lucide-react";
 
 function HostelAdminSidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Demo unread notification count
+  const unreadNotifications = 3;
+
   const menuGroups = [
     {
       title: "OVERVIEW",
       items: [
-        { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
+        {
+          name: "Dashboard",
+          path: "dashboard",
+          icon: LayoutDashboard,
+        },
       ],
     },
     {
       title: "OUTPASS MANAGEMENT",
       items: [
-        { name: "Outpass Requests", path: "requests", icon: ClipboardList },
-        { name: "OTP Verification", path: "otp-verification", icon: ShieldCheck },
-        { name: "Pending Approvals", path: "pending-approvals", icon: Clock },
-        { name: "Approved Outpasses", path: "approved-outpasses", icon: ClipboardCheck },
-        { name: "Rejected Outpasses", path: "rejected-outpasses", icon: ClipboardX },
-        { name: "Outpass History", path: "history", icon: History },
+        {
+          name: "Outpass Requests",
+          path: "requests",
+          icon: ClipboardList,
+        },
+        {
+          name: "OTP Verification",
+          path: "otp-verification",
+          icon: ShieldCheck,
+        },
+        {
+          name: "Pending Approvals",
+          path: "pending-approvals",
+          icon: Clock,
+        },
+        {
+          name: "Approved Outpasses",
+          path: "approved-outpasses",
+          icon: ClipboardCheck,
+        },
+        {
+          name: "Rejected Outpasses",
+          path: "rejected-outpasses",
+          icon: ClipboardX,
+        },
+        {
+          name: "Outpass History",
+          path: "history",
+          icon: History,
+        },
       ],
     },
     {
       title: "STUDENTS & STAFF",
       items: [
-        { name: "Hostel Students", path: "students", icon: GraduationCap },
-        { name: "Rooms & Occupancy", path: "rooms-occupancy", icon: BedDouble },
-        { name: "Caretaker Management", path: "caretaker-management", icon: Users },
+        {
+          name: "Hostel Students",
+          path: "students",
+          icon: GraduationCap,
+        },
+        {
+          name: "Rooms & Occupancy",
+          path: "rooms-occupancy",
+          icon: BedDouble,
+        },
+        {
+          name: "Caretaker Management",
+          path: "caretaker-management",
+          icon: Users,
+        },
       ],
     },
     {
       title: "GATE & REPORTS",
       items: [
-        { name: "Gate & Reports", path: "gate-reports", icon: ClockAlert },
-        { name: "QR Code Records", path: "qr-records", icon: QrCode },
-        { name: "Gate Transactions", path: "gate-transactions", icon: ArrowLeftRight },
+        {
+          name: "Gate & Reports",
+          path: "gate-reports",
+          icon: ClockAlert,
+        },
+        {
+          name: "QR Code Records",
+          path: "qr-records",
+          icon: QrCode,
+        },
+        {
+          name: "Gate Transactions",
+          path: "gate-transactions",
+          icon: ArrowLeftRight,
+        },
       ],
     },
     {
       title: "ACCOUNT",
       items: [
-        { name: "My Profile", path: "profile", icon: UserRound },
-        { name: "Settings", path: "settings", icon: Settings },
+        {
+          name: "Notifications",
+          path: "notifications",
+          icon: Bell,
+          badge: unreadNotifications,
+        },
+        {
+          name: "My Profile",
+          path: "profile",
+          icon: UserRound,
+        },
+        {
+          name: "Settings",
+          path: "settings",
+          icon: Settings,
+        },
       ],
     },
   ];
 
-  const closeMobileMenu = () => setMobileOpen(false);
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+  };
 
   return (
-    <div className="relative flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="relative flex h-[calc(100dvh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
 
       {/* MOBILE OVERLAY */}
       {mobileOpen && (
@@ -147,6 +219,7 @@ function HostelAdminSidebar() {
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
+              {/* GROUP TITLE */}
               {(!collapsed || mobileOpen) && (
                 <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
                   {group.title}
@@ -157,6 +230,7 @@ function HostelAdminSidebar() {
                 <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
               )}
 
+              {/* MENU ITEMS */}
               <div className="space-y-1">
                 {group.items.map((item) => {
                   const Icon = item.icon;
@@ -167,7 +241,11 @@ function HostelAdminSidebar() {
                       to={`/hostel-admin/${item.path}`}
                       end
                       onClick={closeMobileMenu}
-                      title={collapsed && !mobileOpen ? item.name : undefined}
+                      title={
+                        collapsed && !mobileOpen
+                          ? item.name
+                          : undefined
+                      }
                       className={({ isActive }) => `
                         group relative flex min-h-[42px] w-full items-center
                         rounded-lg border transition-all duration-200
@@ -185,24 +263,36 @@ function HostelAdminSidebar() {
                     >
                       {({ isActive }) => (
                         <>
+                          {/* ACTIVE INDICATOR */}
                           {isActive && (
                             <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#416FB5]" />
                           )}
 
-                          <Icon
-                            size={18}
-                            strokeWidth={isActive ? 2.2 : 1.8}
-                            className={`
-                              shrink-0 transition-all duration-200
-                              group-hover:scale-110
-                              ${
-                                isActive
-                                  ? "text-[#123C78]"
-                                  : "text-[#7B8798] group-hover:text-[#123C78]"
-                              }
-                            `}
-                          />
+                          {/* ICON */}
+                          <span className="relative shrink-0">
+                            <Icon
+                              size={18}
+                              strokeWidth={isActive ? 2.2 : 1.8}
+                              className={`
+                                transition-all duration-200
+                                group-hover:scale-110
+                                ${
+                                  isActive
+                                    ? "text-[#123C78]"
+                                    : "text-[#7B8798] group-hover:text-[#123C78]"
+                                }
+                              `}
+                            />
 
+                            {/* COLLAPSED NOTIFICATION BADGE */}
+                            {item.badge > 0 && collapsed && !mobileOpen && (
+                              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-white bg-red-500 px-1 text-[8px] font-bold text-white">
+                                {item.badge}
+                              </span>
+                            )}
+                          </span>
+
+                          {/* LABEL */}
                           {(!collapsed || mobileOpen) && (
                             <span
                               className={`
@@ -218,6 +308,14 @@ function HostelAdminSidebar() {
                             </span>
                           )}
 
+                          {/* NOTIFICATION COUNT */}
+                          {item.badge > 0 && (!collapsed || mobileOpen) && (
+                            <span className="flex h-[19px] min-w-[19px] items-center justify-center rounded-full bg-red-500 px-1.5 text-[9px] font-bold text-white shadow-sm">
+                              {item.badge}
+                            </span>
+                          )}
+
+                          {/* ACTIVE ARROW */}
                           {(!collapsed || mobileOpen) && isActive && (
                             <ChevronRight
                               size={15}
@@ -310,8 +408,10 @@ function HostelAdminSidebar() {
           bg-[#F5F7FB]
         "
       >
+
         {/* MOBILE TOP BAR */}
         <div className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur-md md:hidden">
+
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -321,7 +421,7 @@ function HostelAdminSidebar() {
             <Menu size={20} />
           </button>
 
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-bold text-[#123C78]">
               Hostel Admin
             </p>
@@ -329,6 +429,20 @@ function HostelAdminSidebar() {
               Management Portal
             </p>
           </div>
+
+          {/* MOBILE NOTIFICATION ICON */}
+          <NavLink
+            to="/hostel-admin/notifications"
+            aria-label={`${unreadNotifications} unread notifications`}
+            className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-[#123C78] transition-colors hover:bg-[#EEF4FF]"
+          >
+            <Bell size={19} />
+            {unreadNotifications > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-white bg-red-500 px-1 text-[8px] font-bold text-white">
+                {unreadNotifications}
+              </span>
+            )}
+          </NavLink>
         </div>
 
         {/* PAGE CONTENT */}
