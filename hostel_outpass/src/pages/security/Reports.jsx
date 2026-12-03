@@ -667,15 +667,7 @@ export default function Reports() {
         </section>
 
         {/* Note */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-          <p className="text-xs leading-5 text-blue-800">
-            These reports currently use sample frontend data. Live analytics,
-            accurate date-based reports and downloadable official reports
-            will be connected to the backend database in the next development
-            phase.
-          </p>
-        </div>
+        
       </div>
     </div>
   );

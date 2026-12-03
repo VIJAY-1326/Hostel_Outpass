@@ -1013,18 +1013,7 @@ export default function CaretakerAccountSettings() {
         </div>
 
         {/* FOOTER */}
-        <footer className="flex flex-col items-center justify-center gap-2 border-t border-slate-200 pt-5 text-center">
-          <div className="flex items-center gap-2 text-[10px] text-slate-400">
-            <CheckCircle size={13} className="text-emerald-500" />
-            Hostel Outpass Management System
-            <span className="text-slate-300">•</span>
-            Caretaker Portal
-          </div>
-          <p className="max-w-2xl text-[10px] leading-5 text-slate-400">
-            Demo interface. Profile and settings are held in React state.
-            Backend integration is required for permanent updates.
-          </p>
-        </footer>
+       
       </div>
 
       {renderEditProfile()}

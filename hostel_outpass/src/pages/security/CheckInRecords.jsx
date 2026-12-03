@@ -298,25 +298,7 @@ export default function CheckInRecords() {
         </div>
 
         {/* Outside Students Alert */}
-        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-white p-3 text-amber-600">
-              <AlertCircle size={22} />
-            </div>
-            <div>
-              <h3 className="font-bold text-amber-900">
-                Students Awaiting Check-In
-              </h3>
-              <p className="mt-1 text-xs text-amber-800">
-                Students who have exited but do not have a return entry.
-              </p>
-            </div>
-          </div>
-
-          <span className="text-2xl font-bold text-amber-800">
-            {outsideCount}
-          </span>
-        </div>
+       
 
         {/* Filters */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -683,15 +665,7 @@ export default function CheckInRecords() {
         )}
 
         {/* Note */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-          <p className="text-xs leading-5 text-blue-800">
-            Check-In should be recorded only after verifying the returning
-            student's approved outpass and identity. This page currently
-            updates local demo state; permanent transaction storage and
-            validation will be implemented with the backend.
-          </p>
-        </div>
+        
       </div>
     </div>
   );

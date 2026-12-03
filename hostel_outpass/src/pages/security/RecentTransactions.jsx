@@ -739,16 +739,7 @@ export default function RecentTransactions() {
         )}
 
         {/* Information */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-
-          <p className="text-xs leading-5 text-blue-800">
-            Every successful gate entry or exit should create a separate
-            transaction record linked to the student's outpass. This page
-            currently displays sample transactions. Live records and
-            authorization checks will be connected through the backend.
-          </p>
-        </div>
+       
       </div>
     </div>
   );

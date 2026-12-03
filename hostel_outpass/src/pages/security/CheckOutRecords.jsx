@@ -603,14 +603,7 @@ export default function CheckOutRecords() {
         )}
 
         {/* Note */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-          <p className="text-xs leading-5 text-blue-800">
-            Check-out records are generated when security verifies an approved
-            outpass and records the student's exit. This page currently uses
-            sample data; live gate records will be loaded from the backend later.
-          </p>
-        </div>
+       
       </div>
     </div>
   );

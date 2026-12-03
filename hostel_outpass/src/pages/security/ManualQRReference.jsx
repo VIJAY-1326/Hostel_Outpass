@@ -152,14 +152,7 @@ export default function ManualQRReference() {
             </div>
           </form>
 
-          <div className="mt-4 rounded-xl bg-blue-50 p-3">
-            <p className="text-xs font-semibold text-blue-800">
-              Demo search records
-            </p>
-            <p className="mt-1 text-xs leading-5 text-blue-700">
-              OP-2026-1042 · OP-2026-1041 · OP-2026-1043
-            </p>
-          </div>
+          
         </div>
 
         {/* Search Result */}
@@ -346,17 +339,7 @@ export default function ManualQRReference() {
         )}
 
         {/* Information */}
-        <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <div className="flex items-start gap-3">
-            <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-            <p className="text-xs leading-5 text-blue-800">
-              Manual reference search is intended as a fallback when QR
-              scanning is unavailable. This page currently searches local
-              demonstration records. Live authorization and gate transactions
-              require backend verification.
-            </p>
-          </div>
-        </div>
+       
       </div>
     </div>
   );

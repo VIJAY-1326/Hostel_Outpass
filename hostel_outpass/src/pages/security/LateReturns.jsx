@@ -271,26 +271,7 @@ export default function LateReturns() {
         )}
 
         {/* Alert Banner */}
-        <div className="flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-white p-3 text-red-600">
-              <AlertTriangle size={24} />
-            </div>
-            <div>
-              <h2 className="font-bold text-red-900">
-                Late Return Monitoring Alert
-              </h2>
-              <p className="mt-1 text-xs leading-5 text-red-700">
-                These sample records show students whose expected return time
-                has passed. Verify their current status before taking action.
-              </p>
-            </div>
-          </div>
-
-          <span className="w-fit rounded-full bg-red-100 px-4 py-2 text-sm font-bold text-red-700">
-            {activeRecords.length} Active Alerts
-          </span>
-        </div>
+       
 
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -721,15 +702,7 @@ export default function LateReturns() {
         )}
 
         {/* Footer Note */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-          <p className="text-xs leading-5 text-blue-800">
-            Late-return alerts should be generated from the approved outpass
-            expected return time and actual gate check-in time. The priority
-            and delay values in this page are sample data. Confirm the student's
-            physical return before updating the return status.
-          </p>
-        </div>
+       
       </div>
     </div>
   );

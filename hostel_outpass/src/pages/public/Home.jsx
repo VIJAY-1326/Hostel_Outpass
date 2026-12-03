@@ -4,99 +4,113 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  ShieldCheck,
+  GraduationCap,
   ClipboardList,
-  Smartphone,
+  ShieldCheck,
   QrCode,
   ScanLine,
-  GraduationCap,
-  Users,
-  Building2,
-  History,
   CheckCircle2,
-  BookOpen,
-  Clock3,
+  Bell,
+  History,
+  Menu,
+  CalendarDays,
+  Users,
 } from "lucide-react";
 
-const images = {
-  gate: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIHkYpG7AJeDAUhlVCWUoYWFWaKFQyy0ruKZ4rgTbj4w&s=10",
-  library: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6SQIj6uBqCloKX17IGfS_82lc7038__-V5tXnGbaFA3rHbqtLGOluCzE&s=10",
-  block: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCw1YdCblxUK96mrc8oKBsr753essNqL4gxNSFSI19ciFmFSgJrSWQeDE&s=10",
-  hostel: "https://assets.kollegeapply.com/images/1751549865994-1715318231phpWPIpxP.jpeg",
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const revealTransition = {
-  duration: 0.65,
-  ease: [0.22, 1, 0.36, 1],
-};
+/* =========================================
+   DATA
+========================================= */
 
 const features = [
   {
     icon: ClipboardList,
-    number: "01",
-    title: "Digital Outpass",
-    description: "Apply for hourly outpasses and house visits through a structured digital process.",
-  },
-  {
-    icon: Smartphone,
-    number: "02",
-    title: "Parent Verification",
-    description: "Include parent consent verification through an OTP-based workflow.",
+    title: "Easy Applications",
+    description:
+      "Apply for hourly outpasses and house visits through a simple digital process.",
   },
   {
     icon: ShieldCheck,
-    number: "03",
-    title: "Authorized Approval",
-    description: "Requests are reviewed by designated caretakers and hostel administrators.",
+    title: "Secure Verification",
+    description:
+      "Parent OTP verification and authorized staff approval.",
   },
   {
     icon: QrCode,
-    number: "04",
-    title: "QR Code Generation",
-    description: "Approved outpass requests receive a QR code for gate verification.",
-  },
-  {
-    icon: ScanLine,
-    number: "05",
-    title: "Gate Transactions",
-    description: "Security staff record student check-out and check-in activities.",
-  },
-  {
-    icon: History,
-    number: "06",
-    title: "Digital Records",
-    description: "Maintain request history and gate transaction records.",
+    title: "QR-Based Access",
+    description:
+      "Get a QR code after approval for secure gate verification.",
   },
 ];
 
 const steps = [
-  { number: "01", title: "Application", text: "Student submits an outpass request.", icon: ClipboardList },
-  { number: "02", title: "Verification", text: "Parent OTP verification is completed.", icon: Smartphone },
-  { number: "03", title: "Approval", text: "Authorized staff reviews the request.", icon: ShieldCheck },
-  { number: "04", title: "QR Generation", text: "QR code is generated after approval.", icon: QrCode },
-  { number: "05", title: "Gate Entry", text: "Security records departure and return.", icon: ScanLine },
+  {
+    number: "01",
+    icon: ClipboardList,
+    title: "Apply",
+    description: "Submit your outpass request online.",
+  },
+  {
+    number: "02",
+    icon: ShieldCheck,
+    title: "Verify",
+    description: "Complete parent OTP verification.",
+  },
+  {
+    number: "03",
+    icon: CheckCircle2,
+    title: "Approve",
+    description: "Authorized staff reviews your request.",
+  },
+  {
+    number: "04",
+    icon: QrCode,
+    title: "Access",
+    description: "Use your approved QR code at the gate.",
+  },
 ];
 
 const roles = [
-  { icon: GraduationCap, title: "Student", text: "Apply for outpasses and track request status." },
-  { icon: Users, title: "Caretaker", text: "Review and process assigned requests." },
-  { icon: Building2, title: "Hostel Admin", text: "Manage hostel-level requests and operations." },
-  { icon: ScanLine, title: "Gate Security", text: "Verify QR codes and record gate transactions." },
+  {
+    icon: GraduationCap,
+    title: "Students",
+    description:
+      "Submit requests, track approvals and access QR codes.",
+  },
+  {
+    icon: Users,
+    title: "Caretakers",
+    description:
+      "Review assigned requests and manage verification.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Hostel Admins",
+    description:
+      "Manage hostel-level requests and approvals.",
+  },
+  {
+    icon: ScanLine,
+    title: "Gate Security",
+    description:
+      "Verify QR codes and record student movements.",
+  },
 ];
+
+/* =========================================
+   REVEAL ANIMATION
+========================================= */
 
 function Reveal({ children, delay = 0, className = "" }) {
   return (
     <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ ...revealTransition, delay }}
+      transition={{
+        duration: 0.6,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={className}
     >
       {children}
@@ -104,17 +118,188 @@ function Reveal({ children, delay = 0, className = "" }) {
   );
 }
 
-function SectionHeading({ eyebrow, title, description, centered = false, light = false }) {
+/* =========================================
+   DASHBOARD PREVIEW
+========================================= */
+
+function DashboardPreview() {
   return (
-    <div className={`mb-12 max-w-3xl ${centered ? "mx-auto text-center" : ""}`}>
-      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#B38B4D]">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="relative mx-auto w-full max-w-[455px]"
+    >
+      <div className="overflow-hidden rounded-xl border border-white/60 bg-white shadow-[0_24px_65px_rgba(8,10,40,0.25)]">
+
+        {/* Browser bar */}
+        <div className="flex h-10 items-center justify-between border-b border-slate-100 bg-[#FAFAFC] px-4">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ED929C]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#E9C56D]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#83C6A2]" />
+          </div>
+
+          <div className="h-4 w-24 rounded-full bg-slate-200/70" />
+
+          <Menu size={16} className="text-slate-400" />
+        </div>
+
+        {/* Dashboard body */}
+        <div className="p-5 sm:p-6">
+
+          {/* Heading */}
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#7772D8]">
+                Student Dashboard
+              </p>
+
+              <h3 className="mt-2 text-xl font-bold text-[#202449]">
+                Welcome, Student
+              </h3>
+
+              <p className="mt-1 text-[10px] text-slate-400">
+                Manage your hostel outpass requests
+              </p>
+            </div>
+
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#716BD2]">
+              <GraduationCap size={20} />
+            </div>
+          </div>
+
+          {/* Summary cards */}
+          <div className="mt-5 grid grid-cols-2 gap-3">
+
+            <div className="rounded-lg border border-[#EAE9F8] bg-[#F7F6FF] p-3.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#716BD2]">
+                <ClipboardList size={17} />
+              </div>
+
+              <p className="mt-3 text-[10px] text-slate-500">
+                Outpass Requests
+              </p>
+
+              <p className="mt-1 text-base font-bold text-[#202449]">
+                My Requests
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-[#E4ECF7] bg-[#F4F8FE] p-3.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#5889C7]">
+                <QrCode size={17} />
+              </div>
+
+              <p className="mt-3 text-[10px] text-slate-500">
+                Approved Access
+              </p>
+
+              <p className="mt-1 text-base font-bold text-[#202449]">
+                My QR
+              </p>
+            </div>
+          </div>
+
+          {/* Recent request */}
+          <div className="mt-4 rounded-lg border border-slate-100 p-3.5">
+            <div className="flex items-center justify-between">
+              <h4 className="text-xs font-bold text-[#202449]">
+                Recent Request
+              </h4>
+
+              <span className="rounded-full bg-[#EAF7EF] px-2.5 py-1 text-[9px] font-semibold text-[#27875A]">
+                Approved
+              </span>
+            </div>
+
+            <div className="mt-4 flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#716BD2]">
+                <CalendarDays size={17} />
+              </div>
+
+              <div className="flex-1">
+                <p className="text-[11px] font-semibold text-[#202449]">
+                  Outpass Application
+                </p>
+
+                <p className="mt-1 text-[9px] text-slate-400">
+                  Request status updated
+                </p>
+              </div>
+
+              <CheckCircle2 size={18} className="text-[#38A477]" />
+            </div>
+
+            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="h-full w-full rounded-full bg-[#7772D8]" />
+            </div>
+          </div>
+
+          {/* Dashboard footer */}
+          <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+            <span className="text-[9px] text-slate-400">
+              Hostel Outpass Portal
+            </span>
+
+            <span className="flex items-center gap-1.5 text-[9px] font-semibold text-[#27875A]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#38A477]" />
+              System Active
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Floating QR card */}
+      <motion.div
+        animate={{ y: [0, -4, 0] }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute -bottom-4 -right-3 flex items-center gap-2 rounded-lg border border-slate-100 bg-white px-3 py-2.5 shadow-lg"
+      >
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#716BD2]">
+          <QrCode size={18} />
+        </div>
+
+        <div>
+          <p className="text-[10px] font-bold text-[#202449]">
+            QR Generated
+          </p>
+
+          <p className="mt-1 text-[9px] text-slate-400">
+            Ready for verification
+          </p>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  centered = false,
+}) {
+  return (
+    <div className={`max-w-2xl ${centered ? "mx-auto text-center" : ""}`}>
+      <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#7772D8]">
         {eyebrow}
       </p>
-      <h2 className={`text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[42px] ${light ? "text-white" : "text-[#142A46]"}`}>
+
+      <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#252653] sm:text-4xl">
         {title}
       </h2>
+
       {description && (
-        <p className={`mt-5 text-sm leading-8 sm:text-base ${light ? "text-blue-100/70" : "text-slate-500"}`}>
+        <p className="mt-5 text-sm leading-8 text-slate-500 sm:text-base">
           {description}
         </p>
       )}
@@ -122,232 +307,261 @@ function SectionHeading({ eyebrow, title, description, centered = false, light =
   );
 }
 
+/* =========================================
+   HOME PAGE
+========================================= */
+
 export default function Home() {
   return (
-    <main className="overflow-hidden bg-white text-slate-800">
+    <main className="overflow-hidden bg-white">
 
-      {/* PREMIUM HERO */}
-      <section className="relative bg-[#0B1D33]">
-        <div className="absolute inset-0">
-          <img
-            src={images.gate}
-            alt="AITAM main gate"
-            className="h-full w-full object-cover opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#091A30] via-[#0B1D33]/90 to-[#0B1D33]/45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#091A30]/70 to-transparent" />
-        </div>
+      {/* =====================================
+          HERO SECTION - EXACT 80VH
+      ====================================== */}
 
-        <div className="relative mx-auto grid min-h-[620px] max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:py-24">
+      <section className="relative isolate h-[80vh] w-full overflow-hidden bg-[#252653] text-white">
+
+        {/* Background lighting */}
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_30%,rgba(115,109,210,0.20),transparent_45%),radial-gradient(ellipse_at_85%_70%,rgba(120,112,210,0.14),transparent_45%)]" />
+
+        {/* Background grid */}
+        <div
+          className="absolute inset-0 -z-10 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+
+        {/* MAIN CONTENT */}
+        <div className="relative z-20 mx-auto grid h-full max-w-7xl grid-cols-1 items-center gap-8 px-5 pb-[150px] pt-20 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:px-10">
+
+          {/* LEFT CONTENT */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={revealTransition}
+            initial={{ opacity: 0, x: -25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="relative z-20 flex w-full max-w-[570px] flex-col justify-center"
           >
-            <div className="mb-7 flex items-center gap-3">
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E3C98F]">
-                Aditya Institute of Technology and Management
-              </span>
+
+            {/* Eyebrow */}
+            <div className="mb-5 flex items-center gap-3">
+
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C4C0FF]">
+                AITAM · Hostel Outpass Management
+              </p>
             </div>
 
-            <h1 className="max-w-2xl text-4xl font-bold leading-[1.13] tracking-tight text-white sm:text-5xl lg:text-[64px]">
-              A Better Way to
-              <span className="block text-[#E3C98F]">Manage Hostel</span>
-              <span className="block">Outpasses.</span>
+            {/* Main title */}
+            <h1 className="max-w-[570px] text-[36px] font-extrabold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[52px] xl:text-[58px]">
+              A Smarter Way
+              
+              to Manage the <br></br>
+              
+              <span className="text-[#AAA5FF]">
+              Student Outpasses.
+              </span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-sm leading-8 text-blue-100/75 sm:text-base">
-              A centralized digital platform for student outpass
-              applications, parent verification, authorized approvals
-              and secure hostel gate transactions.
+            {/* Description */}
+            <p className="mt-6 max-w-[510px] text-sm leading-7 text-indigo-100/75 sm:text-[15px] sm:leading-8">
+              A connected digital platform bringing students,
+              parents, hostel administrators and gate security
+              together for a more organized outpass process.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-3">
+            {/* Buttons */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/login"
-                className="group inline-flex items-center gap-3 rounded-md bg-[#D6B878] px-7 py-4 text-sm font-bold text-[#142A46] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E8D19E] hover:shadow-xl"
+                className="group inline-flex items-center gap-2.5 rounded-md border border-white/25 bg-white/[0.04] px-6 py-3.5 text-[11px] font-bold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#AAA5FF] hover:bg-[#7772D8] sm:text-xs"
               >
-                Access Portal
-                <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
+                <GraduationCap size={17} />
+                Login Portal
+
+                <ArrowRight
+                  size={15}
+                  className="transition-transform group-hover:translate-x-1"
+                />
               </Link>
 
               <Link
-                to="/about"
-                className="inline-flex items-center gap-3 rounded-md border border-white/35 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/10"
+                to="/how-it-works"
+                className="group inline-flex items-center gap-2.5 rounded-md border border-white/20 bg-white/10 px-6 py-3.5 text-[11px] font-bold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 sm:text-xs"
               >
-                Discover More
-                <ArrowUpRight size={16} />
+                Explore Workflow
+
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
               </Link>
             </div>
 
-            <div className="mt-12 flex flex-wrap gap-x-7 gap-y-4 border-t border-white/15 pt-7">
-              {[
-                [ShieldCheck, "Controlled access"],
-                [QrCode, "QR verification"],
-                [History, "Digital records"],
-              ].map(([Icon, label]) => (
-                <div key={label} className="flex items-center gap-2 text-xs text-blue-100/75">
-                  <Icon size={17} className="text-[#E3C98F]" />
-                  {label}
-                </div>
-              ))}
-            </div>
+            {/* Highlights */}
+           
           </motion.div>
 
+          {/* RIGHT DASHBOARD */}
           <motion.div
-            initial={{ opacity: 0, x: 35 }}
+            initial={{ opacity: 0, x: 25 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ ...revealTransition, delay: 0.18 }}
-            className="hidden lg:block"
+            transition={{
+              duration: 0.8,
+              delay: 0.15,
+              ease: "easeOut",
+            }}
+            className="relative z-20 hidden w-full items-center justify-center sm:flex"
           >
-            <div className="ml-auto max-w-[470px] rounded-xl border border-white/20 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
-              <img
-                src={images.block}
-                alt="AITAM campus main block"
-                className="h-[290px] w-full rounded-lg object-cover"
-              />
-              <div className="flex items-center justify-between gap-4 px-3 py-5">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#E3C98F]">
-                    Campus
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold text-white">
-                    AITAM, Tekkali
-                  </h3>
-                </div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-[#E3C98F]">
-                  <GraduationCap size={24} />
-                </div>
-              </div>
+            <div className="w-full max-w-[455px]">
+              <DashboardPreview />
             </div>
           </motion.div>
+        </div>
+
+        {/* MOBILE DASHBOARD PREVIEW */}
+        <div className="absolute bottom-[100px] right-5 z-20 w-[125px] sm:hidden">
+          <div className="rounded-lg border border-white/30 bg-white p-3 text-[#252653] shadow-xl">
+            <div className="flex items-center justify-between">
+              <QrCode size={20} className="text-[#716BD2]" />
+              <CheckCircle2 size={15} className="text-emerald-600" />
+            </div>
+
+            <p className="mt-3 text-[10px] font-bold">
+              Student Portal
+            </p>
+
+            <p className="mt-1 text-[9px] text-slate-400">
+              QR verification
+            </p>
+          </div>
+        </div>
+
+        {/* DEEP DOUBLE CURVE */}
+        <div className="pointer-events-none absolute bottom-0 left-0 z-0 w-full leading-[0]">
+          <svg
+            viewBox="0 0 1440 190"
+            preserveAspectRatio="none"
+            className="block h-[105px] w-full sm:h-[125px] lg:h-[140px]"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Lavender outer wave */}
+            <path
+              d="M0 115 C200 165 420 185 720 180 C1020 175 1240 145 1440 105 L1440 190 L0 190 Z"
+              fill="#AAA5FF"
+            />
+
+            {/* White inner wave */}
+            <path
+              d="M0 137 C200 178 420 190 720 188 C1020 186 1240 160 1440 127 L1440 190 L0 190 Z"
+              fill="#FFFFFF"
+            />
+          </svg>
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
-          <Reveal>
-            <div className="group relative overflow-hidden rounded-lg">
-              <img
-                src={images.block}
-                alt="AITAM main academic block"
-                className="h-[330px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] sm:h-[440px]"
-              />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0B1D33]/80 to-transparent p-7 pt-20">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E3C98F]">
-                  AITAM Campus
-                </p>
-                <p className="mt-2 text-xl font-bold text-white">
-                  Learning. Growth. Opportunity.
-                </p>
-              </div>
-            </div>
-          </Reveal>
+      {/* =====================================
+          ABOUT SECTION
+      ====================================== */}
 
-          <Reveal delay={0.12}>
+      <section className="bg-white px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20 lg:px-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+
+          <Reveal>
             <SectionHeading
               eyebrow="About the Platform"
-              title="Bringing hostel operations into a connected digital experience"
-              description="The Hostel Outpass Management System organizes student movement outside the hostel through a structured process connecting students, parents, caretakers, administrators and gate security."
+              title="One platform for a more organized hostel experience."
+              description="The Hostel Outpass Management System simplifies the complete outpass journey with digital applications, parent verification, authorized approvals and QR-based gate transactions."
             />
-
-            <div className="space-y-4">
-              {[
-                "Centralized student outpass applications",
-                "Parent OTP verification and authorized approvals",
-                "QR-based gate verification and transaction records",
-              ].map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-[#315B91]" />
-                  <p className="text-sm leading-6 text-slate-600">{item}</p>
-                </div>
-              ))}
-            </div>
 
             <Link
               to="/about"
-              className="group mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#123C78]"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#625DC4] transition hover:text-[#252653]"
             >
-              Learn about the system
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              Learn More
+              <ArrowRight size={17} />
             </Link>
           </Reveal>
-        </div>
-      </section>
 
-      {/* CAMPUS GALLERY */}
-      <section className="border-y border-slate-200 bg-[#F6F7F9] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeading
-            eyebrow="Campus Gallery"
-            title="A glimpse of the AITAM campus"
-            description="Explore the campus environment and facilities through these photographs."
-          />
+          <div className="grid gap-4 sm:grid-cols-3">
+            {features.map((item, index) => {
+              const Icon = item.icon;
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              { image: images.gate, title: "Main Gate", caption: "Campus entrance" },
-              { image: images.library, title: "Library", caption: "Learning environment" },
-              { image: images.hostel, title: "Hostel", caption: "Residential facilities" },
-            ].map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.08}>
-                <motion.article
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.3 }}
-                  className="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl"
-                >
-                  <div className="overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-[245px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between p-5">
-                    <div>
-                      <h3 className="text-lg font-bold text-[#142A46]">{item.title}</h3>
-                      <p className="mt-1 text-xs text-slate-500">{item.caption}</p>
+              return (
+                <Reveal key={item.title} delay={index * 0.08}>
+                  <motion.article
+                    whileHover={{ y: -5 }}
+                    className="h-full rounded-lg border border-slate-200 bg-white p-5 transition-all duration-300 hover:border-[#A9A3F4] hover:shadow-lg"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#716BD2]">
+                      <Icon size={20} />
                     </div>
-                    <ArrowUpRight size={19} className="text-[#315B91] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-                  </div>
-                </motion.article>
-              </Reveal>
-            ))}
+
+                    <h3 className="mt-5 text-sm font-bold text-[#252653]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-xs leading-6 text-slate-500">
+                      {item.description}
+                    </p>
+                  </motion.article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* FEATURES */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeading
-            eyebrow="System Capabilities"
-            title="A complete outpass management workflow"
-            description="Purposeful features for request submission, verification, approvals and hostel gate operations."
-          />
+      {/* =====================================
+          WORKFLOW SECTION
+      ====================================== */}
 
-          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((item, index) => {
+      <section className="bg-[#F7F7FC] px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+
+          <Reveal>
+            <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeading
+                eyebrow="How It Works"
+                title="A clear process at every step."
+                description="From submitting an application to returning to the hostel, every stage is organized."
+              />
+
+              <Link
+                to="/how-it-works"
+                className="mb-12 inline-flex shrink-0 items-center gap-2 text-sm font-bold text-[#625DC4] transition hover:text-[#252653]"
+              >
+                Full Workflow
+                <ArrowUpRight size={17} />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((item, index) => {
               const Icon = item.icon;
+
               return (
-                <Reveal key={item.number} delay={index * 0.05}>
+                <Reveal key={item.number} delay={index * 0.07}>
                   <motion.article
-                    whileHover={{ y: -6 }}
-                    transition={{ duration: 0.28 }}
-                    className="group h-full border-b border-slate-200 pb-7 transition-colors duration-300 hover:border-[#B38B4D]"
+                    whileHover={{ y: -5 }}
+                    className="h-full rounded-lg border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-[#A9A3F4] hover:shadow-lg"
                   >
                     <div className="flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#EDF2F8] text-[#123C78] transition-all duration-300 group-hover:bg-[#123C78] group-hover:text-white">
-                        <Icon size={23} />
+                      <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#EFEEFF] text-[#716BD2]">
+                        <Icon size={21} />
                       </div>
-                      <span className="text-xs font-bold tracking-widest text-slate-300">
+
+                      <span className="text-xs font-bold tracking-widest text-[#A5A1E8]">
                         {item.number}
                       </span>
                     </div>
-                    <h3 className="mt-6 text-lg font-bold text-[#142A46]">
+
+                    <h3 className="mt-6 text-lg font-bold text-[#252653]">
                       {item.title}
                     </h3>
+
                     <p className="mt-3 text-sm leading-7 text-slate-500">
                       {item.description}
                     </p>
@@ -356,82 +570,47 @@ export default function Home() {
               );
             })}
           </div>
-
-          <Link
-            to="/features"
-            className="group mt-10 inline-flex items-center gap-2 text-sm font-bold text-[#123C78]"
-          >
-            Explore all features
-            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </Link>
         </div>
       </section>
 
-      {/* WORKFLOW */}
-      <section className="bg-[#102743] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeading
-            eyebrow="How It Works"
-            title="A clear process at every stage"
-            description="From application to verified return, each stage has a defined purpose."
-            light
-          />
+      {/* =====================================
+          USER ROLES
+      ====================================== */}
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-            {steps.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <Reveal key={step.number} delay={index * 0.07}>
-                  <motion.div
-                    whileHover={{ y: -5 }}
-                    className="h-full border-t border-white/20 pt-6 transition-colors duration-300 hover:border-[#D6B878]"
-                  >
-                    <div className="flex items-center justify-between">
-                      <Icon size={23} className="text-[#D6B878]" />
-                      <span className="text-sm font-bold tracking-widest text-white/35">
-                        {step.number}
-                      </span>
-                    </div>
-                    <h3 className="mt-6 font-bold text-white">{step.title}</h3>
-                    <p className="mt-3 text-xs leading-7 text-blue-100/65">{step.text}</p>
-                  </motion.div>
-                </Reveal>
-              );
-            })}
-          </div>
+      <section className="bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <div className="mx-auto max-w-7xl">
 
-          <Link
-            to="/how-it-works"
-            className="mt-10 inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-bold text-[#123C78] transition hover:-translate-y-1 hover:bg-[#F1F4F8]"
-          >
-            View complete workflow
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
+          <Reveal>
+            <SectionHeading
+              eyebrow="User Portals"
+              title="Designed for every role."
+              description="A role-based system that provides the right access to the right users."
+              centered
+            />
+          </Reveal>
 
-      {/* USER ROLES */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeading
-            eyebrow="User Responsibilities"
-            title="One platform, clearly defined roles"
-            description="Separate user areas support the responsibilities of students and institutional staff."
-          />
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {roles.map((role, index) => {
               const Icon = role.icon;
+
               return (
-                <Reveal key={role.title} delay={index * 0.06}>
-                  <motion.div
-                    whileHover={{ y: -6 }}
-                    className="h-full rounded-lg border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-[#B38B4D] hover:shadow-lg"
+                <Reveal key={role.title} delay={index * 0.07}>
+                  <motion.article
+                    whileHover={{ y: -5 }}
+                    className="h-full border-t-2 border-[#AAA5FF] bg-[#FAFAFC] p-6 transition-all duration-300 hover:shadow-lg"
                   >
-                    <Icon size={24} className="text-[#315B91]" />
-                    <h3 className="mt-5 font-bold text-[#142A46]">{role.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-500">{role.text}</p>
-                  </motion.div>
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#EFEEFF] text-[#716BD2]">
+                      <Icon size={22} />
+                    </div>
+
+                    <h3 className="mt-5 font-bold text-[#252653]">
+                      {role.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-7 text-slate-500">
+                      {role.description}
+                    </p>
+                  </motion.article>
                 </Reveal>
               );
             })}
@@ -439,26 +618,158 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="border-t border-slate-200 bg-[#F6F7F9] py-16 sm:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center lg:px-10">
+      {/* =====================================
+          PLATFORM BENEFITS
+      ====================================== */}
+
+      <section className="bg-[#F7F7FC] px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+
+          <Reveal>
+            <SectionHeading
+              eyebrow="Platform Benefits"
+              title="More visibility. Better coordination."
+              description="Keep request information, verification status and gate transactions organized in one place."
+            />
+
+            <div className="mt-8 space-y-5">
+              {[
+                [
+                  "Request History",
+                  "Access previous applications and their recorded status.",
+                ],
+                [
+                  "Notifications",
+                  "Stay informed about important request updates.",
+                ],
+                [
+                  "Gate Records",
+                  "Maintain check-in and check-out transaction history.",
+                ],
+              ].map(([title, description]) => (
+                <div key={title} className="flex gap-4">
+                  <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EFEEFF] text-[#716BD2]">
+                    <CheckCircle2 size={17} />
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-[#252653]">
+                      {title}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                      {description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+
+              <div className="flex items-center justify-between border-b border-slate-100 pb-5">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#7772D8]">
+                    System Overview
+                  </p>
+
+                  <h3 className="mt-2 text-xl font-bold text-[#252653]">
+                    Activity Management
+                  </h3>
+                </div>
+
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#EFEEFF] text-[#716BD2]">
+                  <History size={21} />
+                </div>
+              </div>
+
+              {[
+                {
+                  icon: ClipboardList,
+                  title: "Outpass Requests",
+                  sub: "Application and status tracking",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Approval Records",
+                  sub: "Verification and decisions",
+                },
+                {
+                  icon: ScanLine,
+                  title: "Gate Transactions",
+                  sub: "Student check-in and check-out",
+                },
+                {
+                  icon: Bell,
+                  title: "Notifications",
+                  sub: "Request and activity updates",
+                },
+              ].map((item, index) => {
+                const Icon = item.icon;
+
+                return (
+                  <div
+                    key={item.title}
+                    className={`flex items-center gap-4 py-5 ${
+                      index !== 3 ? "border-b border-slate-100" : ""
+                    }`}
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F2F1FF] text-[#716BD2]">
+                      <Icon size={19} />
+                    </div>
+
+                    <div>
+                      <h4 className="text-sm font-bold text-[#252653]">
+                        {item.title}
+                      </h4>
+
+                      <p className="mt-1 text-xs text-slate-400">
+                        {item.sub}
+                      </p>
+                    </div>
+
+                    <ArrowUpRight size={16} className="ml-auto text-slate-300" />
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* =====================================
+          CALL TO ACTION
+      ====================================== */}
+
+      <section className="bg-[#252653] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
+
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A7833F]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#AAA5FF]">
               Get Started
             </p>
-            <h2 className="mt-3 text-2xl font-bold text-[#142A46] sm:text-3xl">
-              Access the Hostel Outpass Portal
+
+            <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
+              Experience a simpler outpass process.
             </h2>
-            <p className="mt-3 text-sm text-slate-500">
-              Sign in using your assigned institutional account.
+
+            <p className="mt-3 text-sm text-indigo-100/70">
+              Sign in with your assigned institutional account.
             </p>
           </div>
+
           <Link
             to="/login"
-            className="group inline-flex items-center gap-3 rounded-md bg-[#123C78] px-7 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#0D2D5B] hover:shadow-lg"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-md bg-white px-7 py-4 text-sm font-bold text-[#252653] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E5E3FF] hover:shadow-xl"
           >
-            Go to Login
-            <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+            Access Portal
+
+            <ArrowRight
+              size={17}
+              className="transition-transform group-hover:translate-x-1"
+            />
           </Link>
         </div>
       </section>

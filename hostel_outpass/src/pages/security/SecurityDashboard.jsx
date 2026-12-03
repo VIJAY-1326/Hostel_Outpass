@@ -319,14 +319,7 @@ export default function SecurityDashboard() {
         </div>
 
         {/* Footer Note */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <Eye size={19} className="mt-0.5 shrink-0 text-blue-700" />
-          <p className="text-xs leading-5 text-blue-800">
-            Security staff can verify approved outpasses and record student
-            check-out/check-in transactions. Final outpass approval is handled
-            by the Hostel Admin.
-          </p>
-        </div>
+        
       </div>
     </div>
   );

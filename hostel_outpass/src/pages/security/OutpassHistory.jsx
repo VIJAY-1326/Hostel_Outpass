@@ -332,19 +332,7 @@ export default function OutpassHistory() {
         </div>
 
         {/* Information Banner */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-          <History size={20} className="mt-0.5 shrink-0 text-blue-700" />
-          <div>
-            <h3 className="text-sm font-bold text-blue-900">
-              Historical Outpass Monitoring
-            </h3>
-            <p className="mt-1 text-xs leading-5 text-blue-800">
-              Review approved outpasses, completed student returns and rejected
-              requests. Security Staff can view these records but cannot change
-              Hostel Admin approval decisions.
-            </p>
-          </div>
-        </div>
+        
 
         {/* Filters */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -751,15 +739,7 @@ export default function OutpassHistory() {
         )}
 
         {/* Footer */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-          <p className="text-xs leading-5 text-blue-800">
-            Outpass history is a read-only monitoring feature. Historical
-            approval information and gate transactions should be preserved
-            without unauthorized modifications. This page currently uses
-            frontend sample data.
-          </p>
-        </div>
+       
       </div>
     </div>
   );

@@ -348,14 +348,7 @@ export default function ScanQRCode() {
           </div>
         </div>
 
-        <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-700" />
-          <p className="text-xs leading-5 text-amber-800">
-            This is a frontend demonstration. A successful demo lookup is not
-            a real authorization to allow exit. Verify against the live
-            approved outpass record after backend integration.
-          </p>
-        </div>
+       
       </div>
     </div>
   );

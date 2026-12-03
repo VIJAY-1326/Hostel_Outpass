@@ -837,11 +837,7 @@ export default function SuperAdminSettings() {
             Super Admin Portal
           </div>
 
-          <p className="max-w-2xl text-[10px] leading-5 text-slate-400">
-            Demo interface only. Settings are held in temporary React state
-            and reset when the page reloads. Connect a backend to persist
-            settings and enforce security policies.
-          </p>
+         
         </footer>
       </div>
 

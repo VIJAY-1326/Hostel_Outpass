@@ -669,15 +669,7 @@ export default function TransactionSearch() {
         )}
 
         {/* Footer Note */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0 text-blue-700" />
-          <p className="text-xs leading-5 text-blue-800">
-            Transaction search is a read-only monitoring feature for Security
-            Staff. It does not allow modification of historical entry or exit
-            records. The current page uses sample data; live search will be
-            connected to the backend later.
-          </p>
-        </div>
+        
       </div>
     </div>
   );
