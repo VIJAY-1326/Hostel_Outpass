@@ -808,18 +808,7 @@ export default function HostelAdminDashboard() {
 
         {/* DEMO NOTICE */}
 
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3">
-          <Activity size={18} className="mt-0.5 shrink-0 text-blue-600" />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Dashboard preview
-            </p>
-            <p className="mt-0.5 text-xs leading-5 text-blue-700">
-              The displayed statistics and activity records are sample data.
-              Connect your backend to show live hostel information.
-            </p>
-          </div>
-        </div>
+       
 
         {/* STATISTICS */}
 

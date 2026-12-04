@@ -1,755 +1,653 @@
 
-import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-
 import {
   Users,
-  ClipboardList,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowUpRight,
-  ArrowRight,
-  Search,
-  CalendarDays,
-  DoorOpen,
-  DoorClosed,
-  KeyRound,
-  QrCode,
   GraduationCap,
-  Bell,
+  ClipboardList,
+  Clock3,
+  CheckCircle2,
+  XCircle,
+  ArrowUpRight,
+  ArrowDownRight,
+  MoreHorizontal,
+  Building2,
+  DoorOpen,
+  QrCode,
   Activity,
-  ShieldCheck,
-  RefreshCw,
+  CalendarDays,
+  Download,
   ChevronRight,
+  Bell,
+  KeyRound,
+  ShieldCheck,
+  FileCheck,
+  UserRound,
 } from "lucide-react";
-
-const initialRequests = [
-  {
-    id: "OP-2026-101",
-    student: "Rahul Kumar",
-    rollNo: "22CSD101",
-    room: "A-204",
-    reason: "Personal Work",
-    destination: "Srikakulam",
-    time: "10:30 AM",
-    status: "Pending",
-    priority: "Normal",
-  },
-  {
-    id: "OP-2026-102",
-    student: "Priya Sharma",
-    rollNo: "22CSD115",
-    room: "A-108",
-    reason: "Medical",
-    destination: "City Hospital",
-    time: "11:00 AM",
-    status: "OTP Verified",
-    priority: "High",
-  },
-  {
-    id: "OP-2026-103",
-    student: "Arjun Reddy",
-    rollNo: "23CSD022",
-    room: "B-305",
-    reason: "Family Function",
-    destination: "Vizianagaram",
-    time: "12:00 PM",
-    status: "Pending",
-    priority: "Normal",
-  },
-  {
-    id: "OP-2026-104",
-    student: "Sneha Rao",
-    rollNo: "22CSD087",
-    room: "A-112",
-    reason: "Personal Work",
-    destination: "Srikakulam",
-    time: "01:30 PM",
-    status: "Approved",
-    priority: "Normal",
-  },
-];
-
-const initialActivities = [
-  {
-    id: 1,
-    title: "Parent OTP verified",
-    description: "Priya Sharma - OP-2026-102",
-    time: "10 minutes ago",
-    type: "success",
-  },
-  {
-    id: 2,
-    title: "New outpass request",
-    description: "Rahul Kumar submitted a request",
-    time: "25 minutes ago",
-    type: "info",
-  },
-  {
-    id: 3,
-    title: "Student returned",
-    description: "Arjun Reddy - Room B-305",
-    time: "45 minutes ago",
-    type: "success",
-  },
-  {
-    id: 4,
-    title: "Late return alert",
-    description: "One student has exceeded return time",
-    time: "1 hour ago",
-    type: "warning",
-  },
-];
 
 const stats = [
   {
-    title: "Total Students",
+    title: "Assigned Students",
     value: "248",
-    subtitle: "Assigned hostel students",
-    icon: Users,
-    color: "blue",
-    link: "/caretaker/student-details",
+    change: "+5.2%",
+    positive: true,
+    description: "Students in assigned hostel",
+    icon: GraduationCap,
+    iconBg: "bg-blue-50",
+    iconColor: "text-blue-600",
   },
   {
     title: "Outpass Requests",
-    value: "18",
-    subtitle: "Requests to monitor",
+    value: "186",
+    change: "+8.4%",
+    positive: true,
+    description: "Requests this month",
     icon: ClipboardList,
-    color: "violet",
-    link: "/caretaker/outpass-requests",
+    iconBg: "bg-violet-50",
+    iconColor: "text-violet-600",
   },
   {
     title: "Pending OTP",
-    value: "06",
-    subtitle: "Awaiting verification",
+    value: "12",
+    change: "-2.5%",
+    positive: false,
+    description: "Awaiting parent verification",
     icon: KeyRound,
-    color: "amber",
-    link: "/caretaker/otp-verification",
+    iconBg: "bg-amber-50",
+    iconColor: "text-amber-600",
   },
   {
     title: "Late Returns",
     value: "03",
-    subtitle: "Require attention",
-    icon: AlertTriangle,
-    color: "red",
-    link: "/caretaker/late-return-monitoring",
+    change: "-1.2%",
+    positive: false,
+    description: "Students requiring attention",
+    icon: Clock3,
+    iconBg: "bg-red-50",
+    iconColor: "text-red-600",
   },
 ];
 
-const colorStyles = {
-  blue: {
-    icon: "bg-blue-50 text-blue-600",
-    number: "text-blue-700",
-    bar: "bg-blue-500",
+const requests = [
+  {
+    name: "Rahul Kumar",
+    id: "22A91A0501",
+    type: "Hourly Outpass",
+    hostel: "Boys Hostel - A",
+    date: "04 Dec 2026",
+    status: "Pending",
+    initials: "RK",
+    color: "bg-blue-100 text-blue-700",
   },
-  violet: {
-    icon: "bg-violet-50 text-violet-600",
-    number: "text-violet-700",
-    bar: "bg-violet-500",
+  {
+    name: "Sneha Reddy",
+    id: "22A91A0502",
+    type: "House Visit",
+    hostel: "Boys Hostel - A",
+    date: "04 Dec 2026",
+    status: "Approved",
+    initials: "SR",
+    color: "bg-pink-100 text-pink-700",
   },
-  amber: {
-    icon: "bg-amber-50 text-amber-600",
-    number: "text-amber-700",
-    bar: "bg-amber-500",
+  {
+    name: "Arjun Kumar",
+    id: "22A91A0503",
+    type: "Hourly Outpass",
+    hostel: "Boys Hostel - A",
+    date: "03 Dec 2026",
+    status: "Rejected",
+    initials: "AK",
+    color: "bg-amber-100 text-amber-700",
   },
-  red: {
-    icon: "bg-red-50 text-red-600",
-    number: "text-red-700",
-    bar: "bg-red-500",
+  {
+    name: "Priya Sharma",
+    id: "22A91A0504",
+    type: "House Visit",
+    hostel: "Boys Hostel - A",
+    date: "03 Dec 2026",
+    status: "Approved",
+    initials: "PS",
+    color: "bg-violet-100 text-violet-700",
   },
-};
+  {
+    name: "Vikram Sai",
+    id: "22A91A0505",
+    type: "Hourly Outpass",
+    hostel: "Boys Hostel - A",
+    date: "03 Dec 2026",
+    status: "Pending",
+    initials: "VS",
+    color: "bg-emerald-100 text-emerald-700",
+  },
+];
 
-function SectionTitle({ title, subtitle, action, onAction }) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 className="text-base font-bold text-slate-800">
-          {title}
-        </h2>
-        {subtitle && (
-          <p className="mt-1 text-xs text-slate-500">
-            {subtitle}
-          </p>
-        )}
-      </div>
+const activity = [
+  {
+    title: "New outpass application",
+    description: "Rahul Kumar submitted an hourly outpass request.",
+    time: "10 minutes ago",
+    icon: ClipboardList,
+    color: "bg-blue-50 text-blue-600",
+  },
+  {
+    title: "Parent OTP verified",
+    description: "Sneha Reddy's parent OTP was verified.",
+    time: "35 minutes ago",
+    icon: KeyRound,
+    color: "bg-emerald-50 text-emerald-600",
+  },
+  {
+    title: "Student checked in",
+    description: "A student completed the hostel return transaction.",
+    time: "1 hour ago",
+    icon: DoorOpen,
+    color: "bg-violet-50 text-violet-600",
+  },
+  {
+    title: "Late return alert",
+    description: "A student exceeded the approved return time.",
+    time: "2 hours ago",
+    icon: Clock3,
+    color: "bg-orange-50 text-orange-600",
+  },
+];
 
-      {action && (
-        <button
-          type="button"
-          onClick={onAction}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#123C78] transition hover:gap-2"
-        >
-          {action}
-          <ArrowRight size={14} />
-        </button>
-      )}
-    </div>
-  );
-}
+const weeklyData = [
+  { day: "Mon", value: 48 },
+  { day: "Tue", value: 72 },
+  { day: "Wed", value: 55 },
+  { day: "Thu", value: 88 },
+  { day: "Fri", value: 64 },
+  { day: "Sat", value: 42 },
+  { day: "Sun", value: 30 },
+];
 
-function StatCard({ item, navigate }) {
+function StatCard({ item }) {
   const Icon = item.icon;
-  const styles = colorStyles[item.color];
 
   return (
-    <button
-      type="button"
-      onClick={() => navigate(item.link)}
-      className="group rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-5"
-    >
-      <div className="flex items-start justify-between gap-3">
+    <div className="rounded-xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs font-medium text-slate-500 sm:text-sm">
+          <p className="text-sm font-medium text-slate-500">
             {item.title}
           </p>
-          <h3 className={`mt-3 text-2xl font-bold ${styles.number} sm:text-3xl`}>
+          <h3 className="mt-3 text-2xl font-bold tracking-tight text-slate-800">
             {item.value}
           </h3>
         </div>
 
-        <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${styles.icon} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
-          <Icon size={21} />
+        <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.iconBg}`}>
+          <Icon size={21} className={item.iconColor} />
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between">
-        <p className="text-[11px] text-slate-400">
-          {item.subtitle}
-        </p>
-        <ArrowUpRight
-          size={16}
-          className="text-slate-300 transition group-hover:text-[#123C78]"
-        />
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <span className={`flex items-center gap-1 text-xs font-semibold ${item.positive ? "text-emerald-600" : "text-red-500"}`}>
+          {item.positive ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
+          {item.change}
+        </span>
+        <span className="text-xs text-slate-400">
+          {item.description}
+        </span>
       </div>
-    </button>
+    </div>
   );
 }
 
-function CaretakerDashboard() {
-  const navigate = useNavigate();
+function StatusBadge({ status }) {
+  const styles = {
+    Pending: "bg-amber-50 text-amber-700",
+    Approved: "bg-emerald-50 text-emerald-700",
+    Rejected: "bg-red-50 text-red-600",
+  };
 
-  const [requests] = useState(initialRequests);
-  const [activities] = useState(initialActivities);
-  const [search, setSearch] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState("All");
+  return (
+    <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
+      {status}
+    </span>
+  );
+}
 
-  const today = new Date();
+function SectionHeader({ title, subtitle, action }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 className="text-base font-bold text-slate-800">{title}</h2>
+        {subtitle && (
+          <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
+        )}
+      </div>
+      {action}
+    </div>
+  );
+}
 
-  const formattedDate = today.toLocaleDateString("en-IN", {
-    weekday: "long",
+export default function CaretakerDashboard() {
+  const today = new Date().toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "long",
     year: "numeric",
   });
 
-  const filteredRequests = useMemo(() => {
-    return requests.filter((request) => {
-      const matchesSearch =
-        request.student.toLowerCase().includes(search.toLowerCase()) ||
-        request.rollNo.toLowerCase().includes(search.toLowerCase()) ||
-        request.id.toLowerCase().includes(search.toLowerCase());
-
-      const matchesFilter =
-        selectedFilter === "All" ||
-        request.status === selectedFilter;
-
-      return matchesSearch && matchesFilter;
-    });
-  }, [requests, search, selectedFilter]);
-
-  const activityColors = {
-    success: "bg-emerald-50 text-emerald-600",
-    info: "bg-blue-50 text-blue-600",
-    warning: "bg-amber-50 text-amber-600",
-  };
-
   return (
-    <div className="min-h-screen space-y-6">
+    <div className="min-h-screen bg-[#F5F7FB] p-4 sm:p-6 lg:p-7">
 
-      {/* WELCOME HEADER */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#123C78] via-[#194C91] to-[#326CB2] p-5 text-white shadow-lg sm:p-7">
-        <div className="pointer-events-none absolute -right-10 -top-20 h-64 w-64 rounded-full border-[35px] border-white/5" />
-        <div className="pointer-events-none absolute -bottom-28 right-32 h-64 w-64 rounded-full border-[30px] border-white/5" />
-
-        <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold tracking-wide text-blue-100">
-              <ShieldCheck size={13} />
-              CARETAKER MANAGEMENT PORTAL
-            </div>
-
-            <h1 className="text-2xl font-bold sm:text-3xl">
-              Welcome Back, Caretaker!
-            </h1>
-
-            <p className="mt-2 max-w-xl text-xs leading-6 text-blue-100 sm:text-sm">
-              Monitor hostel activities, manage student outpass
-              requests and keep track of student movements.
-            </p>
-
-            <div className="mt-4 flex items-center gap-2 text-xs text-blue-100">
-              <CalendarDays size={15} />
-              {formattedDate}
-            </div>
+      {/* PAGE HEADER */}
+      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <div className="flex items-center gap-2 text-xs text-slate-400">
+            <span>Caretaker</span>
+            <ChevronRight size={13} />
+            <span className="font-medium text-[#123C78]">Dashboard</span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
-              <Building2Icon />
-            </div>
-            <div>
-              <p className="text-xs text-blue-100">Assigned Hostel</p>
-              <p className="mt-1 font-bold">Boys Hostel - Block A</p>
-              <p className="mt-1 text-[10px] text-blue-200">
-                Caretaker ID: CT-2026-001
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-800">
+            Dashboard Overview
+          </h1>
 
-      {/* STATISTICS */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map((item) => (
-          <StatCard
-            key={item.title}
-            item={item}
-            navigate={navigate}
-          />
-        ))}
-      </div>
-
-      {/* MOVEMENT OVERVIEW */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-bold text-slate-800">
-                Student Movement
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Today's hostel movement
-              </p>
-            </div>
-            <Activity size={19} className="text-[#416FB5]" />
-          </div>
-
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-emerald-50 p-4">
-              <DoorOpen size={20} className="text-emerald-600" />
-              <p className="mt-3 text-2xl font-bold text-emerald-700">
-                24
-              </p>
-              <p className="mt-1 text-xs text-emerald-700">
-                Students Outside
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-blue-50 p-4">
-              <DoorClosed size={20} className="text-blue-600" />
-              <p className="mt-3 text-2xl font-bold text-blue-700">
-                224
-              </p>
-              <p className="mt-1 text-xs text-blue-700">
-                Students Inside
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-4 flex items-center justify-between text-xs">
-            <span className="text-slate-500">Total assigned students</span>
-            <span className="font-bold text-slate-800">248</span>
-          </div>
-
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full w-[90%] rounded-full bg-[#416FB5]" />
-          </div>
+          <p className="mt-1 text-sm text-slate-500">
+            Monitor students, verify outpass requests and manage hostel activities.
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-bold text-slate-800">
-                Request Status
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Outpass request overview
-              </p>
-            </div>
-            <ClipboardList size={19} className="text-violet-600" />
-          </div>
-
-          <div className="mt-5 space-y-5">
-            <StatusBar label="Pending" value={8} total={18} color="bg-amber-500" />
-            <StatusBar label="OTP Verified" value={6} total={18} color="bg-blue-500" />
-            <StatusBar label="Approved" value={4} total={18} color="bg-emerald-500" />
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-600">
+            <CalendarDays size={16} className="text-slate-400" />
+            {today}
           </div>
 
           <button
             type="button"
-            onClick={() => navigate("/caretaker/outpass-requests")}
-            className="mt-6 flex w-full items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-xs font-semibold text-[#123C78] transition hover:bg-blue-50"
+            onClick={() => window.print()}
+            className="flex items-center gap-2 rounded-lg bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0d2e60]"
           >
-            View all requests
-            <ChevronRight size={16} />
+            <Download size={16} />
+            Export Report
           </button>
-        </div>
-
-        <div className="rounded-2xl border border-red-100 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-bold text-slate-800">
-                Attention Required
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Important hostel alerts
-              </p>
-            </div>
-            <AlertTriangle size={19} className="text-red-500" />
-          </div>
-
-          <div className="mt-5 space-y-3">
-            <AlertItem
-              icon={Clock}
-              title="Late Return Alerts"
-              value="03 students"
-              color="red"
-              onClick={() => navigate("/caretaker/late-return-monitoring")}
-            />
-
-            <AlertItem
-              icon={KeyRound}
-              title="OTP Pending"
-              value="06 requests"
-              color="amber"
-              onClick={() => navigate("/caretaker/otp-verification")}
-            />
-
-            <AlertItem
-              icon={ClipboardList}
-              title="New Requests"
-              value="08 requests"
-              color="blue"
-              onClick={() => navigate("/caretaker/outpass-requests")}
-            />
-          </div>
         </div>
       </div>
 
-      {/* REQUESTS AND ACTIVITIES */}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+      {/* WELCOME CARD */}
+     
+      {/* STATISTICS */}
+      <section className="mb-7 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map((item) => (
+          <StatCard key={item.title} item={item} />
+        ))}
+      </section>
 
-        {/* RECENT REQUESTS */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm xl:col-span-2">
-          <div className="border-b border-slate-100 p-5">
-            <SectionTitle
-              title="Recent Outpass Requests"
-              subtitle="Monitor the latest student requests"
-              action="View all"
-              onAction={() => navigate("/caretaker/outpass-requests")}
-            />
+      {/* REQUEST SUMMARY + HOSTEL OVERVIEW */}
+      <section className="mb-7 grid grid-cols-1 gap-5 xl:grid-cols-3">
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="relative flex-1">
-                <Search
-                  size={16}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-                />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search student, roll number or request ID..."
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs outline-none transition focus:border-blue-400 focus:bg-white focus:ring-2 focus:ring-blue-100"
-                />
-              </div>
-
-              <select
-                value={selectedFilter}
-                onChange={(e) => setSelectedFilter(e.target.value)}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-medium text-slate-600 outline-none focus:border-blue-400"
+        {/* REQUEST SUMMARY */}
+        <div className="rounded-xl border border-slate-200 bg-white p-5 xl:col-span-2">
+          <SectionHeader
+            title="Outpass Request Overview"
+            subtitle="Summary of student outpass applications"
+            action={
+              <button
+                type="button"
+                onClick={() => window.location.href = "/caretaker/outpass-requests"}
+                className="text-xs font-semibold text-[#123C78] hover:underline"
               >
-                <option value="All">All Status</option>
-                <option value="Pending">Pending</option>
-                <option value="OTP Verified">OTP Verified</option>
-                <option value="Approved">Approved</option>
-              </select>
+                View all
+              </button>
+            }
+          />
+
+          <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="rounded-lg bg-blue-50 p-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
+                <ClipboardList size={18} />
+              </div>
+              <p className="mt-4 text-xs text-slate-500">Total Requests</p>
+              <h3 className="mt-1 text-2xl font-bold text-slate-800">186</h3>
+            </div>
+
+            <div className="rounded-lg bg-amber-50 p-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
+                <Clock3 size={18} />
+              </div>
+              <p className="mt-4 text-xs text-slate-500">Pending</p>
+              <h3 className="mt-1 text-2xl font-bold text-slate-800">24</h3>
+            </div>
+
+            <div className="rounded-lg bg-emerald-50 p-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
+                <CheckCircle2 size={18} />
+              </div>
+              <p className="mt-4 text-xs text-slate-500">Approved</p>
+              <h3 className="mt-1 text-2xl font-bold text-slate-800">148</h3>
+            </div>
+
+            <div className="rounded-lg bg-red-50 p-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-100 text-red-600">
+                <XCircle size={18} />
+              </div>
+              <p className="mt-4 text-xs text-slate-500">Rejected</p>
+              <h3 className="mt-1 text-2xl font-bold text-slate-800">14</h3>
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100">
-            {filteredRequests.length > 0 ? (
-              filteredRequests.map((request) => (
-                <div
-                  key={request.id}
-                  className="flex flex-col justify-between gap-3 p-4 transition hover:bg-slate-50 sm:flex-row sm:items-center sm:p-5"
-                >
-                  <div className="flex min-w-0 items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#123C78]">
-                      <GraduationCap size={20} />
-                    </div>
+          <div className="mt-7">
+            <div className="mb-2 flex justify-between text-xs">
+              <span className="font-medium text-slate-600">
+                Request processing overview
+              </span>
+              <span className="font-semibold text-slate-700">79.5%</span>
+            </div>
 
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-slate-800">
-                        {request.student}
-                      </p>
-                      <p className="mt-1 text-[11px] text-slate-500">
-                        {request.rollNo} · Room {request.room}
-                      </p>
-                      <p className="mt-1 text-[11px] text-slate-400">
-                        {request.id} · {request.destination}
-                      </p>
-                    </div>
-                  </div>
+            <div className="flex h-2.5 overflow-hidden rounded-full bg-slate-100">
+              <div className="w-[79.5%] bg-emerald-500" />
+              <div className="w-[12.9%] bg-amber-400" />
+              <div className="flex-1 bg-red-400" />
+            </div>
 
-                  <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-                    <div>
-                      <p className="text-[10px] text-slate-400">
-                        Departure
-                      </p>
-                      <p className="mt-1 text-xs font-semibold text-slate-700">
-                        {request.time}
-                      </p>
-                    </div>
-
-                    <span className={`rounded-full px-3 py-1.5 text-[10px] font-bold ${
-                      request.status === "Approved"
-                        ? "bg-emerald-50 text-emerald-700"
-                        : request.status === "OTP Verified"
-                        ? "bg-blue-50 text-blue-700"
-                        : "bg-amber-50 text-amber-700"
-                    }`}>
-                      {request.status}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => navigate("/caretaker/outpass-requests")}
-                      className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-[#123C78]"
-                      title="View requests"
-                    >
-                      <ArrowUpRight size={16} />
-                    </button>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="p-10 text-center">
-                <Search size={25} className="mx-auto text-slate-300" />
-                <p className="mt-3 text-sm font-semibold text-slate-600">
-                  No matching requests found
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearch("");
-                    setSelectedFilter("All");
-                  }}
-                  className="mt-2 text-xs font-semibold text-[#123C78] hover:underline"
-                >
-                  Reset filters
-                </button>
-              </div>
-            )}
+            <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-slate-500">
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                Approved
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-amber-400" />
+                Pending
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-red-400" />
+                Rejected
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* RECENT ACTIVITIES */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <SectionTitle
-            title="Recent Activities"
-            subtitle="Latest hostel updates"
+        {/* HOSTEL OVERVIEW */}
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <SectionHeader
+            title="Hostel Overview"
+            subtitle="Assigned block information"
           />
 
-          <div className="mt-5 space-y-5">
-            {activities.map((activity, index) => {
-              const Icon =
-                activity.type === "success"
-                  ? CheckCircle2
-                  : activity.type === "warning"
-                  ? AlertTriangle
-                  : Bell;
+          <div className="mt-6 space-y-5">
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <Building2 size={17} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-700">Block A</p>
+                    <p className="text-xs text-slate-400">Boys Hostel</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-slate-700">72%</span>
+              </div>
+              <div className="mt-3 h-2 rounded-full bg-slate-100">
+                <div className="h-2 w-[72%] rounded-full bg-blue-600" />
+              </div>
+            </div>
 
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                    <Users size={17} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-700">Students</p>
+                    <p className="text-xs text-slate-400">Assigned to you</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-slate-700">248</span>
+              </div>
+              <div className="mt-3 h-2 rounded-full bg-slate-100">
+                <div className="h-2 w-[85%] rounded-full bg-violet-500" />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-5">
+            <div>
+              <p className="text-xs text-slate-400">Total Rooms</p>
+              <p className="mt-1 text-xl font-bold text-slate-800">64</p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-400">Occupied Rooms</p>
+              <p className="mt-1 text-xl font-bold text-slate-800">58</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CHART + QUICK INFO */}
+      <section className="mb-7 grid grid-cols-1 gap-5 xl:grid-cols-3">
+
+        {/* WEEKLY CHART */}
+        <div className="rounded-xl border border-slate-200 bg-white p-5 xl:col-span-2">
+          <SectionHeader
+            title="Outpass Activity"
+            subtitle="Weekly application activity"
+            action={
+              <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 outline-none">
+                <option>This Week</option>
+                <option>This Month</option>
+              </select>
+            }
+          />
+
+          <div className="mt-8 flex h-48 items-end justify-around gap-3 border-b border-l border-slate-100 px-3 pb-0">
+            {weeklyData.map((item) => (
+              <div key={item.day} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                <span className="text-[10px] font-semibold text-slate-400">
+                  {item.value}
+                </span>
+                <div
+                  className="w-full max-w-12 rounded-t-md bg-[#315D9C] transition-all duration-300 hover:bg-[#123C78]"
+                  style={{ height: `${item.value}%` }}
+                  title={`${item.value} requests`}
+                />
+                <span className="mt-1 text-[10px] text-slate-400">
+                  {item.day}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* QUICK INFO */}
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <SectionHeader
+            title="Hostel Overview"
+            subtitle="Current hostel records"
+          />
+
+          <div className="mt-5 space-y-4">
+            {[
+              {
+                label: "Students Inside",
+                value: "224",
+                icon: DoorOpen,
+                color: "text-emerald-600 bg-emerald-50",
+              },
+              {
+                label: "Students Outside",
+                value: "24",
+                icon: Users,
+                color: "text-blue-600 bg-blue-50",
+              },
+              {
+                label: "QR Codes Generated",
+                value: "156",
+                icon: QrCode,
+                color: "text-violet-600 bg-violet-50",
+              },
+              {
+                label: "Gate Transactions",
+                value: "320",
+                icon: ShieldCheck,
+                color: "text-orange-600 bg-orange-50",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
               return (
-                <div key={activity.id} className="relative flex gap-3">
-                  {index !== activities.length - 1 && (
-                    <div className="absolute bottom-[-20px] left-4 top-9 w-px bg-slate-100" />
-                  )}
-
-                  <div className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${activityColors[activity.type]}`}>
-                    <Icon size={17} />
+                <div key={item.label} className="flex items-center gap-3">
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${item.color}`}>
+                    <Icon size={18} />
                   </div>
-
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-slate-800">
-                      {activity.title}
-                    </p>
-                    <p className="mt-1 text-[11px] leading-5 text-slate-500">
-                      {activity.description}
-                    </p>
-                    <p className="mt-1 text-[10px] text-slate-400">
-                      {activity.time}
-                    </p>
-                  </div>
+                  <p className="flex-1 text-sm text-slate-600">{item.label}</p>
+                  <p className="text-sm font-bold text-slate-800">{item.value}</p>
                 </div>
               );
             })}
           </div>
-
-          <button
-            type="button"
-            onClick={() => navigate("/caretaker/notifications")}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-xs font-semibold text-[#123C78] transition hover:bg-blue-50"
-          >
-            View Notifications
-            <ArrowRight size={15} />
-          </button>
         </div>
-      </div>
+      </section>
 
-      {/* QUICK ACTIONS */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-        <SectionTitle
-          title="Quick Access"
-          subtitle="Frequently used caretaker operations"
+      {/* RECENT REQUESTS TABLE */}
+      <section className="mb-7 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="p-5">
+          <SectionHeader
+            title="Recent Outpass Requests"
+            subtitle="Latest applications from your assigned hostel"
+            action={
+              <button
+                type="button"
+                onClick={() => window.location.href = "/caretaker/outpass-requests"}
+                className="text-xs font-semibold text-[#123C78] hover:underline"
+              >
+                View all requests
+              </button>
+            }
+          />
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[850px] text-left">
+            <thead>
+              <tr className="border-y border-slate-100 bg-slate-50">
+                {[
+                  "Student",
+                  "Request Type",
+                  "Hostel",
+                  "Applied Date",
+                  "Status",
+                  "Action",
+                ].map((heading) => (
+                  <th
+                    key={heading}
+                    className="px-5 py-3.5 text-xs font-semibold text-slate-500"
+                  >
+                    {heading}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+
+            <tbody>
+              {requests.map((request) => (
+                <tr
+                  key={request.id}
+                  className="border-b border-slate-100 transition hover:bg-slate-50/70"
+                >
+                  <td className="px-5 py-4">
+                    <div className="flex items-center gap-3">
+                      <div className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold ${request.color}`}>
+                        {request.initials}
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-slate-700">
+                          {request.name}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-400">
+                          {request.id}
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td className="px-5 py-4 text-sm text-slate-600">
+                    {request.type}
+                  </td>
+
+                  <td className="px-5 py-4 text-sm text-slate-600">
+                    {request.hostel}
+                  </td>
+
+                  <td className="px-5 py-4 text-sm text-slate-500">
+                    {request.date}
+                  </td>
+
+                  <td className="px-5 py-4">
+                    <StatusBadge status={request.status} />
+                  </td>
+
+                  <td className="px-5 py-4">
+                    <button
+                      type="button"
+                      onClick={() => window.location.href = "/caretaker/outpass-requests"}
+                      aria-label={`View ${request.name} request`}
+                      className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                    >
+                      <MoreHorizontal size={18} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* RECENT ACTIVITY */}
+      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+        <SectionHeader
+          title="Recent Activities"
+          subtitle="Latest hostel activities and updates"
+          action={
+            <button
+              type="button"
+              onClick={() => window.location.href = "/caretaker/notifications"}
+              className="flex items-center gap-1 text-xs font-semibold text-[#123C78] hover:underline"
+            >
+              View notifications
+              <ChevronRight size={14} />
+            </button>
+          }
         />
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-          <QuickAction
-            icon={ClipboardList}
-            title="Outpass Requests"
-            description="View requests"
-            onClick={() => navigate("/caretaker/outpass-requests")}
-          />
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {activity.map((item) => {
+            const Icon = item.icon;
 
-          <QuickAction
-            icon={KeyRound}
-            title="OTP Verification"
-            description="Check OTP status"
-            onClick={() => navigate("/caretaker/otp-verification")}
-          />
+            return (
+              <div key={item.title} className="flex gap-3">
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${item.color}`}>
+                  <Icon size={18} />
+                </div>
 
-          <QuickAction
-            icon={GraduationCap}
-            title="Student Details"
-            description="View students"
-            onClick={() => navigate("/caretaker/student-details")}
-          />
-
-          <QuickAction
-            icon={QrCode}
-            title="QR Code Status"
-            description="Monitor QR passes"
-            onClick={() => navigate("/caretaker/qr-code-status")}
-          />
-
-          <QuickAction
-            icon={Activity}
-            title="Gate Transactions"
-            description="View movements"
-            onClick={() => navigate("/caretaker/gate-transactions")}
-          />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-slate-700">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    {item.description}
+                  </p>
+                  <p className="mt-2 text-[10px] text-slate-400">
+                    {item.time}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </div>
+      </section>
 
       {/* FOOTER NOTE */}
-      <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-4">
-        <AlertTriangle size={17} className="mt-0.5 shrink-0 text-amber-600" />
-        <div>
-          <p className="text-xs font-bold text-amber-900">
-            Dashboard information
-          </p>
-          <p className="mt-1 text-[11px] leading-5 text-amber-800">
-            The displayed figures and activities are sample frontend data.
-            Live hostel records, student movements and automatic alerts
-            will be connected during backend integration.
-          </p>
-        </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+        <p>Hostel Outpass Management System</p>
+        <p className="flex items-center gap-1.5">
+          <Activity size={13} />
+          Caretaker Control Panel
+        </p>
       </div>
     </div>
   );
 }
-
-function Building2Icon() {
-  return <DoorClosed size={22} />;
-}
-
-function StatusBar({ label, value, total, color }) {
-  const percentage = (value / total) * 100;
-
-  return (
-    <div>
-      <div className="mb-2 flex items-center justify-between text-xs">
-        <span className="font-medium text-slate-600">{label}</span>
-        <span className="font-bold text-slate-800">
-          {value}
-          <span className="font-normal text-slate-400"> / {total}</span>
-        </span>
-      </div>
-
-      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-        <div
-          className={`h-full rounded-full ${color} transition-all duration-500`}
-          style={{ width: `${percentage}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function AlertItem({ icon: Icon, title, value, color, onClick }) {
-  const styles = {
-    red: "bg-red-50 text-red-600",
-    amber: "bg-amber-50 text-amber-600",
-    blue: "bg-blue-50 text-blue-600",
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-xl border border-slate-100 p-3 text-left transition hover:border-slate-200 hover:bg-slate-50"
-    >
-      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${styles[color]}`}>
-        <Icon size={17} />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold text-slate-700">
-          {title}
-        </p>
-        <p className="mt-1 text-[10px] text-slate-400">
-          {value}
-        </p>
-      </div>
-
-      <ChevronRight size={16} className="text-slate-400" />
-    </button>
-  );
-}
-
-function QuickAction({ icon: Icon, title, description, onClick }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group rounded-xl border border-slate-200 p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-blue-50/50 hover:shadow-md"
-    >
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#123C78] transition-transform duration-300 group-hover:scale-110">
-        <Icon size={20} />
-      </div>
-
-      <p className="mt-3 text-xs font-bold text-slate-800">
-        {title}
-      </p>
-
-      <p className="mt-1 text-[10px] text-slate-400">
-        {description}
-      </p>
-    </button>
-  );
-}
-
-export default CaretakerDashboard;
