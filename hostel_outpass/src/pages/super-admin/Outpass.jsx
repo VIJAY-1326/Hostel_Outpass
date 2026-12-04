@@ -749,17 +749,7 @@ export default function Outpass() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-4 text-sm text-blue-800">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0" />
-          <div>
-            <p className="font-semibold">Demo Mode</p>
-            <p className="mt-1 text-xs leading-5 text-blue-700 sm:text-sm">
-              This page uses demo records. Approval and rejection actions update
-              only the current page state and do not send notifications or generate
-              real QR codes.
-            </p>
-          </div>
-        </div>
+       
 
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -1193,9 +1183,7 @@ export default function Outpass() {
         </div>
 
         {/* Footer */}
-        <p className="text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Super Admin Outpass Management
-        </p>
+       
       </div>
 
       {/* View Details Modal */}

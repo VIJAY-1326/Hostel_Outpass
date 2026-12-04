@@ -380,17 +380,7 @@ export default function Reports() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-4 text-blue-800">
-          <AlertCircle size={19} className="mt-0.5 shrink-0" />
-          <div>
-            <p className="text-sm font-semibold">Demo Analytics</p>
-            <p className="mt-1 text-xs leading-5 text-blue-700 sm:text-sm">
-              Sample statistics are displayed for UI demonstration. Connect
-              your backend to show actual institutional reports and live
-              analytics.
-            </p>
-          </div>
-        </div>
+       
 
         {/* Filters */}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -845,9 +835,7 @@ export default function Reports() {
         </div>
 
         {/* Footer */}
-        <p className="text-center text-xs leading-5 text-slate-400">
-          Hostel Outpass Management System · Reports & Analytics
-        </p>
+       
       </div>
 
       {/* Local Animations and Responsive Styles */}

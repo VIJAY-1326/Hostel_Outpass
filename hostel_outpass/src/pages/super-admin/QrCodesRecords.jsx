@@ -501,17 +501,7 @@ export default function QrCodesRecords() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-4 text-sm text-blue-800">
-          <AlertCircle size={19} className="mt-0.5 shrink-0" />
-          <div>
-            <p className="font-semibold">Demo Mode</p>
-            <p className="mt-1 text-xs leading-5 text-blue-700 sm:text-sm">
-              QR records and status changes are stored only in temporary React
-              state. Real QR generation, scanning and backend validation are
-              not connected.
-            </p>
-          </div>
-        </div>
+       
 
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -835,9 +825,7 @@ export default function QrCodesRecords() {
           </div>
         </div>
 
-        <p className="text-center text-xs text-slate-400">
-          Hostel Outpass Management System · QR Code Records
-        </p>
+       
       </div>
 
       {/* QR Details Modal */}

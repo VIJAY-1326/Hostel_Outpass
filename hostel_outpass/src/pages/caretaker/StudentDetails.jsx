@@ -443,18 +443,7 @@ function CaretakerStudentDetails() {
       </div>
 
       {/* DEMO NOTICE */}
-      <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-4">
-        <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-600" />
-        <div>
-          <p className="text-xs font-bold text-amber-900">
-            Frontend Demo Mode
-          </p>
-          <p className="mt-1 text-[11px] leading-5 text-amber-800">
-            These are sample student records. Real student data, assigned-hostel
-            access permissions and live gate movements will be connected later.
-          </p>
-        </div>
-      </div>
+     
 
       {/* ASSIGNED HOSTEL */}
       <div className="flex flex-col justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#123C78] to-[#24569A] p-5 text-white sm:flex-row sm:items-center">

@@ -887,9 +887,7 @@ function SecurityStaff() {
         </section>
 
         {/* PAGE FOOTER */}
-        <p className="text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Security Staff Records · Demo Data
-        </p>
+       
       </div>
 
       {/* ADD / EDIT MODAL */}

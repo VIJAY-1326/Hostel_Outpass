@@ -249,21 +249,7 @@ function LateReturns() {
         </div>
 
         {/* Alert */}
-        {lateRecords.length > 0 && (
-          <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600">
-              <ShieldAlert size={21} />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-red-800">
-                Late Return Alert
-              </h3>
-              <p className="mt-1 text-xs leading-5 text-red-700">
-                There are {lateRecords.length} demo records marked as late. If you are currently outside the campus, contact your Hostel Admin or the designated hostel authority immediately.
-              </p>
-            </div>
-          </div>
-        )}
+       
 
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

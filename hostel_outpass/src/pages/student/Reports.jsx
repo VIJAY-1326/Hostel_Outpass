@@ -450,15 +450,7 @@ function Reports() {
         </section>
 
         {/* Footer Note */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#123C78]" />
-          <div>
-            <h3 className="text-sm font-bold text-[#123C78]">Report Information</h3>
-            <p className="mt-1 text-xs leading-5 text-blue-800">
-              This page currently uses sample frontend records. Once the backend is connected, reports will be generated from the logged-in student's verified outpass requests and gate transactions.
-            </p>
-          </div>
-        </div>
+       
 
       </div>
     </div>

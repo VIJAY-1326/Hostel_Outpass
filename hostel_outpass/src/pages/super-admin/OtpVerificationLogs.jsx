@@ -527,16 +527,7 @@ export default function OtpVerificationLogs() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-4 text-sm text-blue-800">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0" />
-          <div>
-            <p className="font-semibold">Demo Mode</p>
-            <p className="mt-1 text-xs leading-5 text-blue-700 sm:text-sm">
-              Demo records are displayed here. OTP values are not stored or shown.
-              This page does not send SMS messages or perform live verification.
-            </p>
-          </div>
-        </div>
+        
 
         {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -946,9 +937,7 @@ export default function OtpVerificationLogs() {
         </div>
 
         {/* Footer */}
-        <p className="text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Super Admin OTP Verification Logs
-        </p>
+       
       </div>
 
       {/* OTP Details Modal */}

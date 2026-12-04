@@ -653,10 +653,7 @@ export default function LateReturns() {
           </div>
         </div>
 
-        <p className="text-xs leading-5 text-slate-400">
-          Demo interface only. Records and status updates are stored in temporary React state.
-          Live gate tracking and parent notifications are not connected.
-        </p>
+       
       </div>
 
       {/* DETAILS MODAL */}

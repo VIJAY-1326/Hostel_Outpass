@@ -1362,12 +1362,7 @@ export default function Caretaker() {
         )}
       </AnimatePresence>
 
-      <motion.p
-        variants={itemVariants}
-        className="pt-1 text-center text-[10px] text-slate-400 sm:text-xs"
-      >
-        Hostel Outpass Management System · Caretaker Records · Demo Data
-      </motion.p>
+     
     </motion.div>
   );
 }

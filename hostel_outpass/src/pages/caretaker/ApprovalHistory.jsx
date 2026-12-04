@@ -402,18 +402,7 @@ function CaretakerApprovalHistory() {
       </div>
 
       {/* DEMO NOTICE */}
-      <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-4">
-        <Clock size={18} className="mt-0.5 shrink-0 text-amber-600" />
-        <div>
-          <p className="text-xs font-bold text-amber-900">
-            Frontend Demo Mode
-          </p>
-          <p className="mt-1 text-[11px] leading-5 text-amber-800">
-            These are sample approval records. Live approval data, QR status
-            and role-based hostel filtering will be connected to the backend later.
-          </p>
-        </div>
-      </div>
+      
 
       {/* STATS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

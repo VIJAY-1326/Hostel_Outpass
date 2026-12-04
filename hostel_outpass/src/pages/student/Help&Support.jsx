@@ -193,30 +193,7 @@ function HelpSupport() {
         </section>
 
         {/* Welcome Banner */}
-        <section className="overflow-hidden rounded-2xl bg-[#123C78] p-6 text-white sm:p-8">
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
-                <Headphones size={23} />
-              </div>
-              <h2 className="mt-4 text-xl font-bold sm:text-2xl">
-                How can we help you?
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-blue-100">
-                Get help with outpass applications, parent verification,
-                QR codes, gate transactions and your student account.
-              </p>
-            </div>
-
-            <a
-              href="#submit-ticket"
-              className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#123C78] transition hover:bg-blue-50"
-            >
-              <MessageCircle size={17} />
-              Contact Support
-            </a>
-          </div>
-        </section>
+       
 
         {/* Quick Support Cards */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">

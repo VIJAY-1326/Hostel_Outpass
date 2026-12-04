@@ -130,11 +130,7 @@ function HostelAdminSidebar() {
           icon: Bell,
           badge: unreadNotifications,
         },
-        {
-          name: "My Profile",
-          path: "profile",
-          icon: UserRound,
-        },
+       
         {
           name: "Settings",
           path: "settings",

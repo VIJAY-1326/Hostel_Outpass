@@ -854,9 +854,7 @@ export default function HostelAdminDashboard() {
 
         {/* FOOTER */}
 
-        <footer className="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Hostel Admin Dashboard
-        </footer>
+       
       </div>
     </div>
   );

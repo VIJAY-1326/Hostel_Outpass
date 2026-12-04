@@ -753,20 +753,7 @@ export default function QRCodeRecords() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-4">
-          <AlertCircle className="mt-0.5 shrink-0 text-amber-600" size={19} />
-          <div>
-            <p className="text-sm font-semibold text-amber-900">
-              Demo QR records
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-amber-800">
-              The QR preview is decorative and is not a real scannable QR
-              code. Records and revoke actions use temporary React state.
-              Real QR generation, verification, scanning and database
-              integration are not connected.
-            </p>
-          </div>
-        </div>
+       
       </div>
 
       {/* QR Details Modal */}

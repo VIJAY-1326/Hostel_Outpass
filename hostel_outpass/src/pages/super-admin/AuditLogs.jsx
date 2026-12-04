@@ -799,11 +799,7 @@ export default function AuditLogs() {
           </div>
         </motion.section>
 
-        <p className="text-xs leading-5 text-slate-400">
-          Demo interface only. These sample audit logs are not connected to
-          a live audit service. Production audit logs should be recorded
-          securely on the server and should not be editable by users.
-        </p>
+       
       </div>
 
       {/* ANIMATED ACTIVITY DETAILS MODAL */}

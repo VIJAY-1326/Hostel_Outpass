@@ -445,18 +445,7 @@ export default function RejectedOutpasses() {
 
         {/* INFO NOTICE */}
 
-        <div className="flex items-start gap-3 rounded-xl border border-rose-100 bg-rose-50 px-4 py-3">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-600" />
-          <div>
-            <p className="text-sm font-semibold text-rose-900">
-              Rejected request records
-            </p>
-            <p className="mt-1 text-xs leading-5 text-rose-700">
-              These are sample records for frontend demonstration. Review
-              actions currently update local page state only.
-            </p>
-          </div>
-        </div>
+       
 
         {/* STATISTICS */}
 
@@ -932,9 +921,7 @@ export default function RejectedOutpasses() {
           )}
         </section>
 
-        <footer className="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Rejected Outpasses
-        </footer>
+       
       </div>
 
       {/* DETAILS MODAL */}

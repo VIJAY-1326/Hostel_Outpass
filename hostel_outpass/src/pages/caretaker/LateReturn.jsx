@@ -305,17 +305,7 @@ export default function CaretakerLateReturn() {
       </div>
 
       {/* Demo notice */}
-      <div className="flex gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4">
-        <ShieldAlert className="mt-0.5 shrink-0 text-blue-700" size={21} />
-        <div>
-          <p className="text-sm font-semibold text-blue-900">Monitoring information</p>
-          <p className="mt-1 text-sm leading-6 text-blue-800">
-            This screen uses sample records for frontend demonstration. Actual overdue
-            detection must use server time, approved outpass data, and verified gate
-            transactions.
-          </p>
-        </div>
-      </div>
+     
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

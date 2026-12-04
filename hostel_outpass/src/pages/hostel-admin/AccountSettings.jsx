@@ -849,12 +849,7 @@ export default function AccountSettings() {
 
         {/* FOOTER */}
         <footer className="flex flex-col items-center justify-center gap-2 border-t border-slate-200 pt-5 text-center">
-          <div className="flex items-center gap-2 text-[10px] text-slate-400">
-            <CheckCircle size={13} className="text-emerald-500" />
-            Hostel Outpass Management System
-            <span className="text-slate-300">•</span>
-            Hostel Admin Portal
-          </div>
+        
 
          
         </footer>

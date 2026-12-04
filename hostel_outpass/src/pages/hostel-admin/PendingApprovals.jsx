@@ -460,19 +460,7 @@ export default function PendingApprovals() {
 
         {/* DEMO NOTICE */}
 
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-blue-600" />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Approval workflow preview
-            </p>
-            <p className="mt-1 text-xs leading-5 text-blue-700">
-              This page uses sample records. Approval and rejection update
-              local component state only. Connect the backend for permanent
-              records and real parent notifications.
-            </p>
-          </div>
-        </div>
+        
 
         {/* STATISTICS */}
 
@@ -992,9 +980,7 @@ export default function PendingApprovals() {
           )}
         </section>
 
-        <footer className="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Pending Approvals
-        </footer>
+        
       </div>
 
       {/* DETAILS MODAL */}

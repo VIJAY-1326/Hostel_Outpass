@@ -329,19 +329,7 @@ function PendingRequests() {
         </section>
 
         {/* Info Banner */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <AlertCircle size={19} className="mt-0.5 shrink-0 text-[#123C78]" />
-          <div>
-            <p className="text-sm font-semibold text-[#123C78]">
-              Approval Process
-            </p>
-            <p className="mt-1 text-xs leading-5 text-blue-800">
-              Your request first requires parent OTP verification. After
-              successful verification, it moves to your assigned hostel
-              admin for final approval. Only approved requests receive a QR code.
-            </p>
-          </div>
-        </div>
+        
 
         {/* Search and Filters */}
         <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">

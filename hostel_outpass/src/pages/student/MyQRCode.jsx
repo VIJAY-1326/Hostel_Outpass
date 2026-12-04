@@ -359,22 +359,7 @@ function MyQRCode() {
         </div>
 
         {/* Security Notice */}
-        <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck
-            size={21}
-            className="mt-0.5 shrink-0 text-[#123C78]"
-          />
-
-          <div>
-            <h3 className="text-sm font-bold text-[#123C78]">
-              QR Code Verification
-            </h3>
-
-            <p className="mt-1 text-xs leading-5 text-blue-800">
-              Show your selected outpass QR code to Main Gate Security during exit and entry. Actual authorization must be verified by the backend.
-            </p>
-          </div>
-        </div>
+      
 
         {/* Pass Selector */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

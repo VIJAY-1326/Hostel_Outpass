@@ -1334,10 +1334,7 @@ function HostelAdmin() {
       </AnimatePresence>
 
       {/* FOOTER */}
-      <p className="pt-1 text-center text-[10px] text-slate-400 sm:text-xs">
-        Hostel Outpass Management System · Hostel Admin Records · Demo Data
-      </p>
-
+     
       <style>{`
         @media (max-width: 380px) {
           input,

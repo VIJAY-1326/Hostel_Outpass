@@ -416,45 +416,10 @@ function CaretakerGateTransactions() {
       </div>
 
       {/* DEMO NOTICE */}
-      <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-4">
-        <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-600" />
-        <div>
-          <p className="text-xs font-bold text-amber-900">
-            Frontend Demo Mode
-          </p>
-          <p className="mt-1 text-[11px] leading-5 text-amber-800">
-            These are sample gate transactions. Actual QR scan verification,
-            entry/exit records and security staff details will come from
-            backend gate transactions.
-          </p>
-        </div>
-      </div>
+     
 
       {/* ASSIGNED HOSTEL */}
-      <div className="flex flex-col justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#123C78] to-[#24569A] p-5 text-white sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
-            <Building2 size={22} />
-          </div>
-
-          <div>
-            <p className="text-[10px] font-medium text-blue-100">
-              MONITORING HOSTEL
-            </p>
-            <h2 className="mt-1 text-base font-bold">
-              Boys Hostel - Block A
-            </h2>
-            <p className="mt-1 text-[10px] text-blue-100">
-              Gate movement overview
-            </p>
-          </div>
-        </div>
-
-        <div className="rounded-xl bg-white/10 px-4 py-3">
-          <p className="text-[10px] text-blue-100">Total Movements</p>
-          <p className="mt-1 text-2xl font-bold">{transactions.length}</p>
-        </div>
-      </div>
+     
 
       {/* STATS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

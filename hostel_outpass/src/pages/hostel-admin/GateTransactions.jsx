@@ -944,20 +944,7 @@ export default function GateTransactions() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-          <ShieldCheck className="mt-0.5 shrink-0 text-blue-600" size={19} />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Gate transaction preview
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-blue-700">
-              This page uses sample transaction data. Marking a pending
-              transaction as completed updates only local React state.
-              Live QR scanning, gate device integration and database
-              synchronization are not connected.
-            </p>
-          </div>
-        </div>
+       
       </div>
 
       {/* Details Modal */}

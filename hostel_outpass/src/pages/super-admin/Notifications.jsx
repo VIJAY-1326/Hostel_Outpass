@@ -421,9 +421,7 @@ export default function Notifications() {
         </div>
 
         {/* Footer */}
-        <p className="text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Super Admin Notifications
-        </p>
+       
       </div>
 
       {/* Clear All Confirmation Modal */}

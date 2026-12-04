@@ -896,19 +896,7 @@ export default function GateReports() {
         </div>
 
         {/* Notice */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-          <ShieldCheck className="mt-0.5 shrink-0 text-blue-600" size={19} />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Gate report preview
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-blue-700">
-              This page displays sample gate transactions. The date summary
-              uses the sample date 02 Dec 2026. Live gate-device integration,
-              real-time reporting and database storage are not connected.
-            </p>
-          </div>
-        </div>
+        
       </div>
 
       {/* Transaction Details Modal */}

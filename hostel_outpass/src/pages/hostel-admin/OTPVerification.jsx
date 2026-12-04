@@ -422,19 +422,7 @@ export default function OTPVerification() {
 
         {/* NOTICE */}
 
-        <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3">
-          <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-600" />
-          <div>
-            <p className="text-sm font-semibold text-amber-900">
-              Verification demo mode
-            </p>
-            <p className="mt-1 text-xs leading-5 text-amber-800">
-              These are sample verification records. OTP delivery, expiry
-              enforcement and secure verification require backend integration.
-              Actual OTP values are intentionally not displayed.
-            </p>
-          </div>
-        </div>
+       
 
         {/* STATISTICS */}
 
@@ -852,9 +840,7 @@ export default function OTPVerification() {
           )}
         </section>
 
-        <footer className="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
-          Hostel Outpass Management System · OTP Verification
-        </footer>
+      
       </div>
 
       {/* DETAILS MODAL */}

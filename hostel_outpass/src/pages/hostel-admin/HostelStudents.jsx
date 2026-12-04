@@ -956,20 +956,6 @@ export default function HostelStudents() {
 
         {/* NOTICE */}
 
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-blue-600" />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Student management
-            </p>
-            <p className="mt-1 text-xs leading-5 text-blue-700">
-              This page uses sample frontend records. Add, edit and delete
-              actions update local React state only; connect your database for
-              permanent student records.
-            </p>
-          </div>
-        </div>
-
         {/* STATS */}
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -1476,9 +1462,7 @@ export default function HostelStudents() {
           )}
         </section>
 
-        <footer className="border-t border-slate-200 pt-5 text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Hostel Students
-        </footer>
+       
       </div>
 
       {/* ADD / EDIT / VIEW MODAL */}

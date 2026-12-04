@@ -450,10 +450,7 @@ function HostelBlocks() {
       </div>
 
       {/* DEMO NOTICE */}
-      <div className="mb-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800 sm:text-sm">
-        <Building2 size={18} className="mt-0.5 shrink-0" />
-        <p>Demo data is displayed on this page. Changes are temporary and are not saved to a backend.</p>
-      </div>
+     
 
       {/* STATISTICS */}
       <motion.div

@@ -306,9 +306,7 @@ export default function CaretakerMyProfile() {
           </div>
         </section>
 
-        <p className="pb-3 text-center text-xs text-slate-400">
-          Hostel Outpass Management System · Caretaker Portal
-        </p>
+       
       </div>
 
       {/* Edit profile modal */}

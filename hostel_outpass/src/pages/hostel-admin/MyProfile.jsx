@@ -717,20 +717,7 @@ export default function MyProfile() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-          <ShieldCheck className="mt-0.5 shrink-0 text-blue-600" size={19} />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Profile preview
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-blue-700">
-              Profile changes and photo previews are maintained in temporary
-              React state. They are not saved to a database and will reset
-              after refreshing the page. Password updates require an
-              authentication provider and are not active in this demo.
-            </p>
-          </div>
-        </div>
+        
       </div>
 
       {/* Change Password Modal */}

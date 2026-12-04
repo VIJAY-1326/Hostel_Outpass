@@ -604,23 +604,7 @@ export default function Notifications() {
         </div>
 
         {/* Information */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-          <ShieldCheck
-            className="mt-0.5 shrink-0 text-blue-600"
-            size={19}
-          />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Notification Center
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-blue-700">
-              Notifications are managed through the hostel admin notification
-              store and browser localStorage. Notifications will remain
-              available in this browser until cleared. Cross-device sync and
-              backend push notifications are not connected.
-            </p>
-          </div>
-        </div>
+       
       </div>
 
       {/* Notification Details Modal */}

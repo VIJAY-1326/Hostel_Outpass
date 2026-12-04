@@ -372,16 +372,7 @@ function CaretakerOTPVerification() {
       </div>
 
       {/* DEMO NOTICE */}
-      <div className="rounded-xl border border-amber-100 bg-amber-50/70 p-4">
-        <p className="text-xs font-bold text-amber-900">
-          Frontend Demo Mode
-        </p>
-        <p className="mt-1 text-[11px] leading-5 text-amber-800">
-          These are sample OTP records. Resend actions only show a demo
-          confirmation. Actual OTP generation, expiry, delivery and
-          verification are not connected yet.
-        </p>
-      </div>
+     
 
       {/* STATISTICS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

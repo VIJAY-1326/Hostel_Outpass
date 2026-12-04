@@ -467,19 +467,7 @@ function CaretakerOutpassRequests() {
       )}
 
       {/* DEMO NOTICE */}
-      <div className="flex gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-4">
-        <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-600" />
-        <div>
-          <p className="text-xs font-bold text-amber-900">
-            Frontend Demo Mode
-          </p>
-          <p className="mt-1 text-[11px] leading-5 text-amber-800">
-            Requests shown here are sample records. Approval and rejection
-            actions update only the current page state. Parent OTP delivery,
-            verification and database synchronization are not connected yet.
-          </p>
-        </div>
-      </div>
+     
 
       {/* STATISTICS */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

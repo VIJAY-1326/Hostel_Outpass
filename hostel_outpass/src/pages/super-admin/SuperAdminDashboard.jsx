@@ -613,11 +613,7 @@ export default function SuperAdminDashboard() {
 
       {/* FOOTER NOTE */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-        <p>Hostel Outpass Management System</p>
-        <p className="flex items-center gap-1.5">
-          <Activity size={13} />
-          Super Admin Control Panel
-        </p>
+       
       </div>
     </div>
   );

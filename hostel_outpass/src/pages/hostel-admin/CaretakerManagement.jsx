@@ -845,20 +845,7 @@ export default function CaretakerManagement() {
         </div>
 
         {/* Demo Notice */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4">
-          <ShieldCheck className="mt-0.5 shrink-0 text-blue-600" size={19} />
-          <div>
-            <p className="text-sm font-semibold text-blue-900">
-              Caretaker management preview
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-blue-700">
-              This page currently uses sample data and React state. Changes
-              are temporary and will reset when the page is refreshed.
-              Backend storage, staff authentication and role permissions
-              are not connected yet.
-            </p>
-          </div>
-        </div>
+       
       </div>
 
       {/* Add / Edit Modal */}

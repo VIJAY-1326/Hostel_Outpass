@@ -550,18 +550,7 @@ export default function GateTransactions() {
       </div>
 
       {/* DEMO NOTICE */}
-      <motion.div
-        variants={itemVariants}
-        initial={reduceMotion ? false : "hidden"}
-        animate="visible"
-        className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800 sm:text-sm"
-      >
-        <ShieldCheck size={18} className="mt-0.5 shrink-0" />
-        <p>
-          Demo transaction records are shown here. This page does not connect
-          to a QR scanner, gate device, or live transaction database.
-        </p>
-      </motion.div>
+     
 
       {/* STATISTICS */}
       <motion.div
@@ -1260,9 +1249,7 @@ export default function GateTransactions() {
         )}
       </AnimatePresence>
 
-      <p className="pt-1 text-center text-[10px] text-slate-400 sm:text-xs">
-        Hostel Outpass Management System · Gate Monitoring · Demo Data
-      </p>
+     
     </motion.div>
   );
 }

@@ -609,19 +609,7 @@ function Notifications() {
       </section>
 
       {/* INFORMATION */}
-      <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-        <ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#123C78]" />
-
-        <div>
-          <h3 className="text-sm font-bold text-[#123C78]">
-            Notification Information
-          </h3>
-
-          <p className="mt-1 text-xs leading-5 text-blue-800">
-            This page currently uses sample notifications and local React state. Real-time outpass, OTP, gate and announcement notifications will be connected to the backend notification service later.
-          </p>
-        </div>
-      </div>
+     
     </div>
   );
 }
