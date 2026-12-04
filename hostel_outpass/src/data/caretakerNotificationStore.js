@@ -1,4 +1,3 @@
-
 import { useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "caretaker_notifications";

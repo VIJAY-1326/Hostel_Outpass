@@ -1,4 +1,3 @@
-
 import { useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "hostel_admin_notifications";

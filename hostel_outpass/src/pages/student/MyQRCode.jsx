@@ -493,18 +493,6 @@ function MyQRCode() {
               </p>
             )}
 
-            <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3">
-              <div className="flex items-start gap-2">
-                <AlertTriangle
-                  size={16}
-                  className="mt-0.5 shrink-0 text-amber-600"
-                />
-
-                <p className="text-xs leading-5 text-amber-800">
-                  Demo QR Code only. Actual gate authorization requires a secure backend-generated token and server-side validation.
-                </p>
-              </div>
-            </div>
           </section>
 
           {/* Information */}
