@@ -12,6 +12,7 @@ import {
   QrCode,
   ArrowLeftRight,
   ClockAlert,
+  Bell,
   Settings,
   LogOut,
   ChevronRight,
@@ -93,6 +94,11 @@ function CaretakerSidebar() {
       title: "ACCOUNT",
       items: [
         {
+          name: "Notifications",
+          path: "notifications",
+          icon: Bell,
+        },
+        {
           name: "Settings",
           path: "settings",
           icon: Settings,
@@ -116,15 +122,12 @@ function CaretakerSidebar() {
           border-r border-[#E8EDF4] bg-white
           shadow-xl shadow-slate-900/5
           transition-all duration-300 ease-in-out
-
           ${
             mobileOpen
               ? "w-[270px] translate-x-0"
               : "-translate-x-full"
           }
-
           md:relative md:translate-x-0 md:shadow-none
-
           ${collapsed ? "md:w-[76px]" : "md:w-[260px]"}
         `}
       >
@@ -167,7 +170,6 @@ function CaretakerSidebar() {
 
         {/* NAVIGATION */}
         <nav className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
-
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
@@ -182,7 +184,6 @@ function CaretakerSidebar() {
               )}
 
               <div className="space-y-1">
-
                 {group.items.map((item) => {
                   const Icon = item.icon;
 
@@ -200,13 +201,11 @@ function CaretakerSidebar() {
                       className={({ isActive }) => `
                         group relative flex min-h-[42px] w-full items-center
                         rounded-lg border transition-all duration-200
-
                         ${
                           collapsed && !mobileOpen
                             ? "justify-center px-2"
                             : "gap-3 px-3"
                         }
-
                         ${
                           isActive
                             ? "border-[#DCE9FF] bg-[#EAF2FF] text-[#123C78] shadow-sm shadow-blue-900/5"
@@ -260,16 +259,13 @@ function CaretakerSidebar() {
                     </NavLink>
                   );
                 })}
-
               </div>
             </div>
           ))}
-
         </nav>
 
         {/* LOGOUT */}
         <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
-
           <button
             type="button"
             title={collapsed && !mobileOpen ? "Logout" : undefined}
@@ -279,7 +275,6 @@ function CaretakerSidebar() {
               );
 
               if (confirmed) {
-                // Demo logout. Connect AuthContext logout later.
                 window.location.href = "/login";
               }
             }}
@@ -288,7 +283,6 @@ function CaretakerSidebar() {
               bg-[#FFF7F7] text-[#DC5555]
               transition-all duration-200
               hover:bg-[#FDEEEE] hover:shadow-sm
-
               ${
                 collapsed && !mobileOpen
                   ? "justify-center px-2"
@@ -316,7 +310,6 @@ function CaretakerSidebar() {
               </>
             )}
           </button>
-
         </div>
 
         {/* DESKTOP COLLAPSE */}
@@ -341,7 +334,6 @@ function CaretakerSidebar() {
             <PanelLeftClose size={15} />
           )}
         </button>
-
       </aside>
 
       {/* MOBILE OVERLAY */}
@@ -380,20 +372,15 @@ function CaretakerSidebar() {
           </button>
 
           <Header />
-
         </div>
 
         {/* PAGE CONTENT */}
         <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#F5F7FB]">
-
           <div className="min-w-0 p-3 sm:p-5 md:p-6 lg:p-8">
             <Outlet />
           </div>
-
         </main>
-
       </div>
-
     </div>
   );
 }

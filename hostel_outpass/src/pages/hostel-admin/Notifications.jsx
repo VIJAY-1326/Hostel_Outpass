@@ -1,25 +1,29 @@
 
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import {
   Bell,
-  BellRing,
   CheckCheck,
   Check,
-  Search,
   Trash2,
-  X,
-  Clock,
-  Info,
-  AlertTriangle,
-  CheckCircle2,
-  XCircle,
+  Search,
   Filter,
+  Clock,
+  CalendarDays,
+  FileCheck,
+  XCircle,
+  AlertTriangle,
+  Info,
+  Megaphone,
+  ChevronRight,
   Inbox,
-  ExternalLink,
-  MailOpen,
+  RotateCcw,
+  BellRing,
   Mail,
+  MailOpen,
   ArrowRight,
+  ExternalLink,
+  X,
 } from "lucide-react";
 
 import {
@@ -32,14 +36,62 @@ import {
   clearReadHostelAdminNotifications,
 } from "../../data/hostelAdminNotificationStore";
 
+const filters = [
+  { label: "All", value: "all" },
+  { label: "Unread", value: "unread" },
+  { label: "Read", value: "read" },
+];
+
 const categories = [
-  "All",
+  "All Categories",
   "Outpass",
   "Student",
   "Gate",
   "System",
   "General",
 ];
+
+function getNotificationStyle(type) {
+  const styles = {
+    success: {
+      icon: FileCheck,
+      iconBg: "bg-green-50",
+      iconColor: "text-green-600",
+      badge: "bg-green-50 text-green-700 border-green-100",
+      label: "Success",
+    },
+    info: {
+      icon: Info,
+      iconBg: "bg-blue-50",
+      iconColor: "text-blue-600",
+      badge: "bg-blue-50 text-blue-700 border-blue-100",
+      label: "Information",
+    },
+    warning: {
+      icon: AlertTriangle,
+      iconBg: "bg-amber-50",
+      iconColor: "text-amber-600",
+      badge: "bg-amber-50 text-amber-700 border-amber-100",
+      label: "Warning",
+    },
+    error: {
+      icon: XCircle,
+      iconBg: "bg-red-50",
+      iconColor: "text-red-600",
+      badge: "bg-red-50 text-red-700 border-red-100",
+      label: "Action Required",
+    },
+    announcement: {
+      icon: Megaphone,
+      iconBg: "bg-purple-50",
+      iconColor: "text-purple-600",
+      badge: "bg-purple-50 text-purple-700 border-purple-100",
+      label: "Announcement",
+    },
+  };
+
+  return styles[type] || styles.info;
+}
 
 function formatDate(dateValue) {
   if (!dateValue) return "Date unavailable";
@@ -48,10 +100,21 @@ function formatDate(dateValue) {
 
   if (Number.isNaN(date.getTime())) return "Date unavailable";
 
-  return date.toLocaleString("en-IN", {
+  return date.toLocaleDateString("en-IN", {
     day: "2-digit",
     month: "short",
     year: "numeric",
+  });
+}
+
+function formatTime(dateValue) {
+  if (!dateValue) return "--";
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) return "--";
+
+  return date.toLocaleTimeString("en-IN", {
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -74,58 +137,26 @@ function timeAgo(dateValue) {
   if (hours < 24) return `${hours} hr ago`;
   if (days < 7) return `${days} days ago`;
 
-  return date.toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-  });
+  return formatDate(dateValue);
 }
 
-function getNotificationStyle(type) {
-  const styles = {
-    success: {
-      icon: CheckCircle2,
-      color: "bg-emerald-50 text-emerald-600",
-      label: "Success",
-    },
-    warning: {
-      icon: AlertTriangle,
-      color: "bg-amber-50 text-amber-600",
-      label: "Warning",
-    },
-    error: {
-      icon: XCircle,
-      color: "bg-red-50 text-red-600",
-      label: "Important",
-    },
-    info: {
-      icon: Info,
-      color: "bg-blue-50 text-blue-600",
-      label: "Information",
-    },
-  };
-
-  return styles[type] || styles.info;
-}
-
-function StatCard({ title, value, subtitle, icon: Icon, color }) {
+function SummaryCard({ title, value, icon: Icon, color }) {
   return (
-    <div className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-      <div className="flex items-start justify-between">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-slate-500">
+          <p className="text-xs font-medium text-slate-500">
             {title}
           </p>
 
           <h3 className="mt-2 text-2xl font-bold text-slate-900">
             {value}
           </h3>
-
-          <p className="mt-1 text-xs text-slate-400">
-            {subtitle}
-          </p>
         </div>
 
-        <div className={`rounded-xl p-3 transition group-hover:scale-110 ${color}`}>
+        <div
+          className={`flex h-11 w-11 items-center justify-center rounded-xl ${color}`}
+        >
           <Icon size={21} />
         </div>
       </div>
@@ -138,19 +169,12 @@ function ConfirmModal({
   message,
   onCancel,
   onConfirm,
-  danger = false,
 }) {
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-        <div
-          className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${
-            danger
-              ? "bg-red-50 text-red-600"
-              : "bg-blue-50 text-blue-600"
-          }`}
-        >
-          {danger ? <Trash2 size={22} /> : <AlertTriangle size={22} />}
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
+          <Trash2 size={22} />
         </div>
 
         <h2 className="mt-4 text-center text-lg font-bold text-slate-900">
@@ -163,6 +187,7 @@ function ConfirmModal({
 
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row">
           <button
+            type="button"
             onClick={onCancel}
             className="flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
           >
@@ -170,12 +195,9 @@ function ConfirmModal({
           </button>
 
           <button
+            type="button"
             onClick={onConfirm}
-            className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition ${
-              danger
-                ? "bg-red-600 hover:bg-red-700"
-                : "bg-blue-600 hover:bg-blue-700"
-            }`}
+            className="flex-1 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
           >
             Confirm
           </button>
@@ -187,14 +209,16 @@ function ConfirmModal({
 
 export default function Notifications() {
   const navigate = useNavigate();
-
   const notifications = useHostelAdminNotifications();
 
   const [search, setSearch] = useState("");
-  const [activeFilter, setActiveFilter] = useState("All");
-  const [categoryFilter, setCategoryFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] =
+    useState("All Categories");
   const [selected, setSelected] = useState(null);
   const [confirmAction, setConfirmAction] = useState(null);
+
+  const totalCount = notifications.length;
 
   const unreadCount = notifications.filter(
     (item) => !item.isRead
@@ -204,417 +228,451 @@ export default function Notifications() {
     (item) => item.isRead
   ).length;
 
-  const importantCount = notifications.filter(
-    (item) =>
-      item.type === "warning" || item.type === "error"
-  ).length;
-
-  const stats = {
-    total: notifications.length,
-    unread: unreadCount,
-    read: readCount,
-    important: importantCount,
-  };
-
   const filteredNotifications = useMemo(() => {
-    const term = search.trim().toLowerCase();
-
     return notifications.filter((item) => {
-      const matchesSearch =
-        !term ||
-        item.title?.toLowerCase().includes(term) ||
-        item.message?.toLowerCase().includes(term) ||
-        item.category?.toLowerCase().includes(term);
+      const query = search.trim().toLowerCase();
 
-      const matchesRead =
-        activeFilter === "All" ||
-        (activeFilter === "Unread" && !item.isRead) ||
-        (activeFilter === "Read" && item.isRead);
+      const matchesSearch =
+        item.title?.toLowerCase().includes(query) ||
+        item.message?.toLowerCase().includes(query) ||
+        item.category?.toLowerCase().includes(query);
+
+      const matchesReadStatus =
+        activeFilter === "all" ||
+        (activeFilter === "unread" && !item.isRead) ||
+        (activeFilter === "read" && item.isRead);
 
       const matchesCategory =
-        categoryFilter === "All" ||
+        categoryFilter === "All Categories" ||
         item.category?.toLowerCase() ===
           categoryFilter.toLowerCase();
 
-      return matchesSearch && matchesRead && matchesCategory;
+      return (
+        matchesSearch &&
+        matchesReadStatus &&
+        matchesCategory
+      );
     });
-  }, [notifications, search, activeFilter, categoryFilter]);
+  }, [
+    notifications,
+    search,
+    activeFilter,
+    categoryFilter,
+  ]);
+
+  const markAsRead = (id) => {
+    markHostelAdminNotificationAsRead(id);
+  };
+
+  const markAsUnread = (id) => {
+    markHostelAdminNotificationAsUnread(id);
+  };
+
+  const markAllAsRead = () => {
+    markAllHostelAdminNotificationsAsRead();
+  };
 
   const openNotification = (notification) => {
     if (!notification.isRead) {
-      markHostelAdminNotificationAsRead(notification.id);
-
-      setSelected({
-        ...notification,
-        isRead: true,
-      });
-    } else {
-      setSelected(notification);
+      markAsRead(notification.id);
     }
+
+    setSelected({
+      ...notification,
+      isRead: true,
+    });
   };
 
   const handleNavigation = (notification) => {
-    if (notification.link) {
-      setSelected(null);
-      navigate(notification.link);
-    }
+    if (!notification.link) return;
+
+    markAsRead(notification.id);
+    setSelected(null);
+    navigate(notification.link);
   };
 
   const handleDelete = (id) => {
     deleteHostelAdminNotification(id);
-    setSelected(null);
+
+    if (selected?.id === id) {
+      setSelected(null);
+    }
+
     setConfirmAction(null);
   };
 
   const handleClearRead = () => {
     clearReadHostelAdminNotifications();
-    setConfirmAction(null);
     setSelected(null);
+    setConfirmAction(null);
   };
 
   const handleClearAll = () => {
     clearAllHostelAdminNotifications();
-    setConfirmAction(null);
     setSelected(null);
+    setConfirmAction(null);
   };
 
   const toggleReadStatus = (notification) => {
     if (notification.isRead) {
-      markHostelAdminNotificationAsUnread(notification.id);
+      markAsUnread(notification.id);
       setSelected({ ...notification, isRead: false });
     } else {
-      markHostelAdminNotificationAsRead(notification.id);
+      markAsRead(notification.id);
       setSelected({ ...notification, isRead: true });
     }
   };
 
   const handleToggleFromList = (notification) => {
     if (notification.isRead) {
-      markHostelAdminNotificationAsUnread(notification.id);
+      markAsUnread(notification.id);
     } else {
-      markHostelAdminNotificationAsRead(notification.id);
+      markAsRead(notification.id);
     }
   };
 
   const clearFilters = () => {
     setSearch("");
-    setActiveFilter("All");
-    setCategoryFilter("All");
+    setActiveFilter("all");
+    setCategoryFilter("All Categories");
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 p-4 sm:p-6 lg:p-8">
-      <div className="mx-auto max-w-7xl space-y-6">
+    <div className="min-h-screen space-y-6 bg-[#F5F7FB] p-5">
 
-        {/* Page Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-slate-500">
-              <span>Hostel Admin</span>
-              <span>/</span>
-              <span className="font-medium text-blue-600">
-                Notifications
+      {/* HEADER */}
+      <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <div className="mb-2 flex items-center gap-2 text-xs text-slate-500">
+            <Link
+              to="/hostel-admin/dashboard"
+              className="hover:text-[#123C78]"
+            >
+              Hostel Admin Portal
+            </Link>
+
+            <ChevronRight size={13} />
+
+            <span className="font-medium text-[#123C78]">
+              Notifications
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+              Notifications
+            </h1>
+
+            {unreadCount > 0 && (
+              <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-600">
+                {unreadCount} New
               </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Notifications
-              </h1>
-
-              {unreadCount > 0 && (
-                <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-600">
-                  {unreadCount} Unread
-                </span>
-              )}
-            </div>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Stay updated with hostel activities, outpass requests and gate alerts.
-            </p>
+            )}
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              disabled={unreadCount === 0}
-              onClick={markAllHostelAdminNotificationsAsRead}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <CheckCheck size={17} />
-              Mark All Read
-            </button>
-
-            <button
-              disabled={notifications.length === 0}
-              onClick={() =>
-                setConfirmAction({
-                  type: "clearAll",
-                  title: "Clear All Notifications?",
-                  message:
-                    "This will permanently clear all notifications.",
-                })
-              }
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Trash2 size={17} />
-              Clear All
-            </button>
-          </div>
+          <p className="mt-2 text-sm text-slate-500">
+            Stay updated about hostel activities, outpass requests and gate alerts.
+          </p>
         </div>
 
-        {/* Statistics */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard
-            title="Total Notifications"
-            value={stats.total}
-            subtitle="All received notifications"
-            icon={Bell}
-            color="bg-blue-50 text-blue-600"
-          />
+        <button
+          type="button"
+          onClick={markAllAsRead}
+          disabled={unreadCount === 0}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#123C78] px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <CheckCheck size={17} />
+          Mark All as Read
+        </button>
+      </section>
 
-          <StatCard
-            title="Unread"
-            value={stats.unread}
-            subtitle="Need your attention"
-            icon={BellRing}
-            color="bg-orange-50 text-orange-600"
-          />
+      {/* SUMMARY */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <SummaryCard
+          title="Total Notifications"
+          value={totalCount}
+          icon={Bell}
+          color="bg-blue-50 text-blue-700"
+        />
 
-          <StatCard
-            title="Read"
-            value={stats.read}
-            subtitle="Already viewed"
-            icon={MailOpen}
-            color="bg-emerald-50 text-emerald-600"
-          />
+        <SummaryCard
+          title="Unread Notifications"
+          value={unreadCount}
+          icon={BellRing}
+          color="bg-orange-50 text-orange-600"
+        />
 
-          <StatCard
-            title="Important Alerts"
-            value={stats.important}
-            subtitle="Warnings and critical alerts"
-            icon={AlertTriangle}
-            color="bg-red-50 text-red-600"
-          />
-        </div>
+        <SummaryCard
+          title="Read Notifications"
+          value={readCount}
+          icon={CheckCheck}
+          color="bg-green-50 text-green-700"
+        />
+      </section>
 
-        {/* Notification Controls */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-          <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2">
-              <Filter size={18} className="text-blue-600" />
-              <h2 className="font-semibold text-slate-800">
-                Notification Center
+      {/* FILTERS AND NOTIFICATION LIST */}
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+
+        {/* FILTER HEADER */}
+        <div className="space-y-4 border-b border-slate-100 p-4 sm:p-5">
+
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <h2 className="text-base font-bold text-slate-900">
+                All Notifications
               </h2>
+
+              <p className="mt-1 text-xs text-slate-400">
+                {filteredNotifications.length} notifications found
+              </p>
             </div>
 
-            <button
-              disabled={readCount === 0}
-              onClick={() =>
-                setConfirmAction({
-                  type: "clearRead",
-                  title: "Clear Read Notifications?",
-                  message:
-                    "All notifications marked as read will be removed.",
-                })
-              }
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 transition hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Trash2 size={14} />
-              Clear Read Notifications
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setConfirmAction({
+                    type: "clearRead",
+                    title: "Clear Read Notifications?",
+                    message:
+                      "All notifications marked as read will be removed.",
+                  })
+                }
+                disabled={readCount === 0}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Trash2 size={14} />
+                Clear Read
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setConfirmAction({
+                    type: "clearAll",
+                    title: "Clear All Notifications?",
+                    message:
+                      "This will permanently remove all notifications.",
+                  })
+                }
+                disabled={totalCount === 0}
+                className="inline-flex items-center gap-2 rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Trash2 size={14} />
+                Clear All
+              </button>
+
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+              >
+                <RotateCcw size={14} />
+                Reset Filters
+              </button>
+            </div>
           </div>
 
+          {/* FILTER TABS */}
+          <div className="flex flex-wrap items-center gap-2">
+            {filters.map((filter) => {
+              const active = activeFilter === filter.value;
+
+              const count =
+                filter.value === "all"
+                  ? totalCount
+                  : filter.value === "unread"
+                    ? unreadCount
+                    : readCount;
+
+              return (
+                <button
+                  key={filter.value}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.value)}
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition ${
+                    active
+                      ? "bg-[#123C78] text-white shadow-sm"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  }`}
+                >
+                  {filter.label}
+
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] ${
+                      active
+                        ? "bg-white/20 text-white"
+                        : "bg-white text-slate-500"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* SEARCH AND CATEGORY */}
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="relative">
               <Search
-                size={18}
+                size={17}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
 
               <input
+                type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search notifications..."
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#123C78] focus:ring-2 focus:ring-blue-100"
               />
             </div>
 
-            <select
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
-            >
-              {categories.map((category) => (
-                <option key={category} value={category}>
-                  {category === "All"
-                    ? "All Categories"
-                    : category}
-                </option>
-              ))}
-            </select>
-          </div>
+            <div className="relative">
+              <Filter
+                size={16}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              />
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
-              {["All", "Unread", "Read"].map((filter) => (
-                <button
-                  key={filter}
-                  onClick={() => setActiveFilter(filter)}
-                  className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
-                    activeFilter === filter
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  {filter}
-                  {filter === "Unread" && unreadCount > 0
-                    ? ` (${unreadCount})`
-                    : ""}
-                </button>
-              ))}
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="w-full appearance-none rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm text-slate-600 outline-none focus:border-[#123C78]"
+              >
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
             </div>
-
-            <button
-              onClick={clearFilters}
-              className="text-xs font-semibold text-blue-600 transition hover:text-blue-800"
-            >
-              Clear Filters
-            </button>
           </div>
         </div>
 
-        {/* Notification List */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-            <div>
-              <h2 className="font-bold text-slate-900">
-                Recent Notifications
-              </h2>
-
-              <p className="mt-0.5 text-xs text-slate-500">
-                {filteredNotifications.length} notifications displayed
-              </p>
-            </div>
-
-            <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-              {activeFilter}
-            </span>
-          </div>
+        {/* NOTIFICATION LIST */}
+        <div className="divide-y divide-slate-100">
 
           {filteredNotifications.length > 0 ? (
-            <div className="divide-y divide-slate-100">
-              {filteredNotifications.map((notification) => {
-                const style = getNotificationStyle(notification.type);
-                const Icon = style.icon;
+            filteredNotifications.map((item) => {
+              const style = getNotificationStyle(item.type);
+              const Icon = style.icon;
 
-                return (
+              return (
+                <div
+                  key={item.id}
+                  className={`group flex gap-3 p-4 transition hover:bg-slate-50 sm:gap-4 sm:p-5 ${
+                    !item.isRead ? "bg-blue-50/40" : "bg-white"
+                  }`}
+                >
+                  {/* ICON */}
                   <div
-                    key={notification.id}
-                    className={`group flex gap-3 p-4 transition hover:bg-slate-50 sm:gap-4 sm:px-5 ${
-                      !notification.isRead
-                        ? "bg-blue-50/30"
-                        : "bg-white"
-                    }`}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${style.iconBg} ${style.iconColor}`}
                   >
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${style.color}`}
-                    >
-                      <Icon size={21} />
+                    <Icon size={21} />
+                  </div>
+
+                  {/* CONTENT */}
+                  <div className="min-w-0 flex-1">
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3
+                        className={`text-sm text-slate-800 ${
+                          !item.isRead
+                            ? "font-bold"
+                            : "font-semibold"
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+
+                      {!item.isRead && (
+                        <span className="h-2 w-2 rounded-full bg-blue-600" />
+                      )}
+
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${style.badge}`}
+                      >
+                        {style.label}
+                      </span>
                     </div>
 
-                    <button
-                      onClick={() => openNotification(notification)}
-                      className="min-w-0 flex-1 text-left"
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3
-                          className={`text-sm ${
-                            notification.isRead
-                              ? "font-semibold text-slate-700"
-                              : "font-bold text-slate-900"
-                          }`}
+                    <p className="mt-2 text-xs leading-6 text-slate-500 sm:text-sm">
+                      {item.message}
+                    </p>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-400">
+                      <span className="inline-flex items-center gap-1.5">
+                        <CalendarDays size={13} />
+                        {formatDate(item.createdAt)}
+                      </span>
+
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock size={13} />
+                        {formatTime(item.createdAt)}
+                      </span>
+
+                      <span className="rounded-md bg-slate-100 px-2 py-1">
+                        {item.category || "General"}
+                      </span>
+                    </div>
+
+                    {/* ACTIONS */}
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+
+                      {item.link && (
+                        <button
+                          type="button"
+                          onClick={() => handleNavigation(item)}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-[#123C78] transition hover:bg-blue-100"
                         >
-                          {notification.title}
-                        </h3>
+                          View Details
+                          <ChevronRight size={14} />
+                        </button>
+                      )}
 
-                        {!notification.isRead && (
-                          <span className="h-2 w-2 rounded-full bg-blue-600" />
-                        )}
-
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold capitalize text-slate-500">
-                          {notification.category || "General"}
-                        </span>
-                      </div>
-
-                      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-500">
-                        {notification.message}
-                      </p>
-
-                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-                        <span className="flex items-center gap-1">
-                          <Clock size={12} />
-                          {timeAgo(notification.createdAt)}
-                        </span>
-
-                        <span>{style.label}</span>
-
-                        <span>
-                          {formatDate(notification.createdAt)}
-                        </span>
-                      </div>
-                    </button>
-
-                    <div className="flex shrink-0 flex-col items-center gap-1 sm:flex-row">
-                      <button
-                        onClick={() =>
-                          handleToggleFromList(notification)
-                        }
-                        title={
-                          notification.isRead
-                            ? "Mark as unread"
-                            : "Mark as read"
-                        }
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
-                      >
-                        {notification.isRead ? (
-                          <Mail size={17} />
-                        ) : (
-                          <Check size={17} />
-                        )}
-                      </button>
+                      {item.isRead ? (
+                        <button
+                          type="button"
+                          onClick={() => markAsUnread(item.id)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-500 transition hover:bg-slate-100"
+                        >
+                          <Bell size={13} />
+                          Mark Unread
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => markAsRead(item.id)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-500 transition hover:bg-slate-100"
+                        >
+                          <Check size={13} />
+                          Mark Read
+                        </button>
+                      )}
 
                       <button
+                        type="button"
                         onClick={() =>
                           setConfirmAction({
                             type: "delete",
-                            id: notification.id,
+                            id: item.id,
                             title: "Delete Notification?",
                             message:
                               "This notification will be permanently removed.",
                           })
                         }
-                        title="Delete notification"
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                        aria-label={`Delete ${item.title}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-transparent px-3 py-2 text-xs font-semibold text-red-500 transition hover:border-red-100 hover:bg-red-50"
                       >
-                        <Trash2 size={17} />
+                        <Trash2 size={13} />
+                        Delete
                       </button>
-
-                      {notification.link && (
-                        <button
-                          onClick={() =>
-                            handleNavigation(notification)
-                          }
-                          title="Open related page"
-                          className="rounded-lg p-2 text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
-                        >
-                          <ExternalLink size={17} />
-                        </button>
-                      )}
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })
           ) : (
             <div className="px-5 py-16 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
@@ -624,32 +682,42 @@ export default function Notifications() {
               <h3 className="mt-4 text-base font-bold text-slate-800">
                 {notifications.length === 0
                   ? "No notifications yet"
-                  : "No matching notifications"}
+                  : "No Notifications Found"}
               </h3>
 
-              <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-500">
+              <p className="mx-auto mt-2 max-w-sm text-xs leading-5 text-slate-400">
                 {notifications.length === 0
-                  ? "New hostel activity, outpass updates and gate alerts will appear here when notifications are generated."
-                  : "Try another search term or change your selected filters."}
+                  ? "New hostel activities, outpass updates and gate alerts will appear here."
+                  : "There are no notifications matching your current search or filter."}
               </p>
 
               {notifications.length > 0 && (
                 <button
+                  type="button"
                   onClick={clearFilters}
-                  className="mt-4 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                  className="mt-5 rounded-xl bg-[#123C78] px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-900"
                 >
-                  Reset Filters
+                  Clear Filters
                 </button>
               )}
             </div>
           )}
         </div>
-      </div>
 
-      {/* Notification Details Modal */}
+        {/* FOOTER */}
+        <div className="flex flex-col justify-between gap-2 border-t border-slate-100 px-5 py-4 text-xs text-slate-400 sm:flex-row">
+          <span>
+            Showing {filteredNotifications.length} of {totalCount} notifications
+          </span>
+
+          <span>Hostel Admin Notification Center</span>
+        </div>
+      </section>
+
+      {/* NOTIFICATION DETAILS MODAL */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) {
               setSelected(null);
@@ -657,6 +725,7 @@ export default function Notifications() {
           }}
         >
           <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <div className="flex items-center gap-2">
                 <BellRing size={19} className="text-blue-600" />
@@ -667,6 +736,7 @@ export default function Notifications() {
               </div>
 
               <button
+                type="button"
                 onClick={() => setSelected(null)}
                 className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
               >
@@ -682,7 +752,7 @@ export default function Notifications() {
 
                   return (
                     <div
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${style.color}`}
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${style.iconBg} ${style.iconColor}`}
                     >
                       <Icon size={23} />
                     </div>
@@ -752,7 +822,9 @@ export default function Notifications() {
               </div>
 
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
+
                 <button
+                  type="button"
                   onClick={() => toggleReadStatus(selected)}
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
@@ -771,8 +843,9 @@ export default function Notifications() {
 
                 {selected.link && (
                   <button
+                    type="button"
                     onClick={() => handleNavigation(selected)}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#123C78] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900"
                   >
                     Open Related Page
                     <ArrowRight size={16} />
@@ -780,6 +853,7 @@ export default function Notifications() {
                 )}
 
                 <button
+                  type="button"
                   onClick={() =>
                     setConfirmAction({
                       type: "delete",
@@ -800,12 +874,11 @@ export default function Notifications() {
         </div>
       )}
 
-      {/* Confirmation Modal */}
+      {/* CONFIRMATION MODAL */}
       {confirmAction && (
         <ConfirmModal
           title={confirmAction.title}
           message={confirmAction.message}
-          danger={true}
           onCancel={() => setConfirmAction(null)}
           onConfirm={() => {
             if (confirmAction.type === "delete") {
