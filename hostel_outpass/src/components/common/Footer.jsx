@@ -124,9 +124,9 @@ const Footer = () => {
                 href="https://adityatekkali.edu.in/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-sm text-slate-500 hover:text-[#123C78] transition-colors"
+                className="flex items-center gap-3 text-sm text-slate-500 hover:text-[#9CA3AF] transition-colors"
               >
-                <ExternalLink size={16} className="text-[#123C78] shrink-0" />
+                <ExternalLink size={16} className="text-[#9CA3AF] shrink-0" />
                 Official Website
                 <ArrowUpRight size={13} />
               </a>

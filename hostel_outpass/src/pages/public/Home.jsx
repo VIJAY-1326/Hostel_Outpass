@@ -354,12 +354,12 @@ export default function Home() {
             </div>
 
             {/* Main title */}
-            <h1 className="max-w-[570px] text-[36px] font-extrabold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[52px] xl:text-[58px]">
+            <h1 className="max-w-[570px] text-[36px]  leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[52px] xl:text-[55px]">
               A Smarter Way
               
               to Manage the <br></br>
               
-              <span className="text-[#AAA5FF]">
+              <span className="text-[#D97706]">
               Student Outpasses.
               </span>
             </h1>

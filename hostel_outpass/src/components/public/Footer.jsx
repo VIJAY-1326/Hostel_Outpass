@@ -74,7 +74,7 @@ export default function Footer() {
               href="https://adityatekkali.edu.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-md border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#E3C98F] transition-all duration-300 hover:border-[#D6B878] hover:bg-[#D6B878] hover:text-[#102743]"
+              className="mt-7 inline-flex items-center gap-2 rounded-md border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#9CA3AF] transition-all duration-300 hover:border-[#D6B878] hover:bg-[#D6B878] hover:text-[#102743]"
             >
               <Globe size={15} />
               Official Website
@@ -84,7 +84,7 @@ export default function Footer() {
 
           {/* QUICK LINKS */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#E3C98F]">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D97706]">
               Quick Links
             </h3>
 
@@ -101,7 +101,7 @@ export default function Footer() {
 
           {/* USER PORTALS */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#E3C98F]">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D97706]">
               User Portals
             </h3>
 
@@ -118,14 +118,14 @@ export default function Footer() {
 
           {/* CONTACT */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#E3C98F]">
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D97706]">
               Contact Information
             </h3>
 
             <div className="mt-7 h-px w-9 bg-[#D6B878]" />
 
             <div className="mt-6 flex items-start gap-3">
-              <MapPin size={19} className="mt-1 shrink-0 text-[#D6B878]" />
+              <MapPin size={19} className="mt-1 shrink-0 text-[#D97706]" />
 
               <p className="text-sm leading-7 text-slate-300">
                 Aditya Institute of Technology and Management,
@@ -134,7 +134,7 @@ export default function Footer() {
             </div>
 
             <div className="mt-5 flex items-start gap-3">
-              <BookOpen size={19} className="mt-1 shrink-0 text-[#D6B878]" />
+              <BookOpen size={19} className="mt-1 shrink-0 text-[#D97706]" />
 
               <p className="text-sm leading-7 text-slate-300">
                 Academic and institutional information.
@@ -145,7 +145,7 @@ export default function Footer() {
               href="https://adityatekkali.edu.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#E3C98F] transition hover:text-white"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#D97706] transition hover:text-white"
             >
               Visit AITAM
               <ArrowUpRight size={16} />
@@ -178,7 +178,7 @@ export default function Footer() {
               Contact
             </Link>
 
-            <Link to="/login" className="text-xs font-semibold text-[#E3C98F] transition hover:text-white">
+            <Link to="/login" className="text-xs font-semibold text-[] transition hover:text-white">
               Login
             </Link>
           </div>
