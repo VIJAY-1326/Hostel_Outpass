@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import Header from "../common/Header";
+
 import {
   LayoutDashboard,
   ScanLine,
@@ -113,8 +114,12 @@ function SecuritySidebar() {
 
   const closeMobileMenu = () => setMobileOpen(false);
 
+  const handleLogout = () => {
+    window.location.href = "/login";
+  };
+
   return (
-    <div className="relative flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="relative flex h-dvh w-full overflow-hidden bg-[#F5F7FB]">
 
       {/* MOBILE OVERLAY */}
       {mobileOpen && (
@@ -162,6 +167,7 @@ function SecuritySidebar() {
               <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
                 Security Panel
               </h2>
+
               <p className="mt-1 text-[9px] font-semibold tracking-[1.3px] text-[#94A3B8]">
                 GATE MANAGEMENT
               </p>
@@ -279,11 +285,8 @@ function SecuritySidebar() {
         <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
           <button
             type="button"
-            title={
-              collapsed && !mobileOpen
-                ? "Logout"
-                : undefined
-            }
+            onClick={handleLogout}
+            title={collapsed && !mobileOpen ? "Logout" : undefined}
             className={`
               flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
@@ -315,8 +318,6 @@ function SecuritySidebar() {
               </>
             )}
           </button>
-
-         
         </div>
 
         {/* DESKTOP COLLAPSE BUTTON */}
@@ -326,7 +327,7 @@ function SecuritySidebar() {
           title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           className="
-            absolute -right-3 top-7 z-50 hidden
+            absolute -right-3 top-7 z-[60] hidden
             h-7 w-7 items-center justify-center
             rounded-full border border-[#E2E8F0]
             bg-white text-[#123C78] shadow-sm
@@ -347,10 +348,10 @@ function SecuritySidebar() {
       <main
         className="
           flex h-full min-h-0 min-w-0 flex-1 flex-col
-          overflow-x-hidden overflow-y-auto
-          bg-[#F5F7FB]
+          overflow-hidden bg-[#F5F7FB]
         "
       >
+
         {/* MOBILE TOP BAR */}
         <div className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur-md md:hidden">
           <button
@@ -372,10 +373,19 @@ function SecuritySidebar() {
           </div>
         </div>
 
-        {/* PAGE CONTENT */}
-        <div className="min-w-0 flex-1 p-3 sm:p-5 md:p-6 lg:p-8">
-          <Header />
-          <Outlet />
+        {/* PAGE CONTENT + AITAM HEADER */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+
+          <div className="shrink-0">
+            <Header />
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+            <div className="min-h-full p-3 sm:p-5 md:p-6 lg:p-8">
+              <Outlet />
+            </div>
+          </div>
+
         </div>
       </main>
     </div>
