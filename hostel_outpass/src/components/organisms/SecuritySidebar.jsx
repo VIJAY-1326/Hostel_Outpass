@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-
+import Header from "../common/Header";
 import {
   LayoutDashboard,
   ScanLine,
@@ -374,6 +374,7 @@ function SecuritySidebar() {
 
         {/* PAGE CONTENT */}
         <div className="min-w-0 flex-1 p-3 sm:p-5 md:p-6 lg:p-8">
+          <Header />
           <Outlet />
         </div>
       </main>

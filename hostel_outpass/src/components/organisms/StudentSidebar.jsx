@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-
+import Header from "../common/Header";
 import {
   LayoutDashboard,
   FilePlus2,
@@ -108,7 +108,7 @@ function StudentSidebar() {
   const closeMobileMenu = () => setMobileOpen(false);
 
   return (
-    <div className="relative flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="relative flex h-dvh w-full overflow-hidden bg-[#F5F7FB]">
 
       {/* MOBILE OVERLAY */}
       {mobileOpen && (
@@ -174,7 +174,7 @@ function StudentSidebar() {
         </div>
 
         {/* NAVIGATION */}
-        <nav className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
+        <nav className="min-h-0 flex-1 overflow-hidden px-3 py-3">
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
@@ -312,7 +312,7 @@ function StudentSidebar() {
           title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           className="
-            absolute -right-3 top-7 z-50 hidden
+            absolute -right-3 top-7 z-75 hidden
             h-7 w-7 items-center justify-center
             rounded-full border border-[#E2E8F0]
             bg-white text-[#123C78] shadow-sm
@@ -333,7 +333,7 @@ function StudentSidebar() {
       <main
         className="
           flex h-full min-h-0 min-w-0 flex-1 flex-col
-          overflow-x-hidden overflow-y-auto
+          overflow-hidden
           bg-[#F5F7FB]
         "
       >
@@ -359,8 +359,13 @@ function StudentSidebar() {
         </div>
 
         {/* PAGE CONTENT */}
-        <div className="min-w-0 flex-1 p-3 sm:p-5 md:p-6 lg:p-8">
-          <Outlet />
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="shrink-0">
+            <Header />
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+            <Outlet />
+          </div>
         </div>
       </main>
     </div>

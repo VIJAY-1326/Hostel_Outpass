@@ -283,7 +283,7 @@ function Notifications() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7FB] space-y-6">
+    <div className="min-h-screen bg-[#F5F7FB] space-y-6 p-5">
 
       {/* HEADER */}
       <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

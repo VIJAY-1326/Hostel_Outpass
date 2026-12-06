@@ -145,8 +145,7 @@ function AppContent() {
       {/* PUBLIC NAVBAR */}
       {isPublicPage && <Navbar />}
 
-      {/* DASHBOARD HEADER */}
-      {isDashboardPage && <Header />}
+      
 
       <Routes>
         {/* ===================================== */}
@@ -592,7 +591,7 @@ function AppContent() {
       {isPublicPage && <PublicFooter />}
 
       {/* DASHBOARD FOOTER */}
-      {isDashboardPage && <Footer />}
+      {/* {isDashboardPage && <Footer />} */}
     </>
   );
 }
