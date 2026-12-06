@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import Header from "../common/Header";
 
 import {
   LayoutDashboard,
@@ -28,6 +29,7 @@ import {
 function SuperAdminSidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
   const navigate = useNavigate();
 
   const menuGroups = [
@@ -41,7 +43,6 @@ function SuperAdminSidebar() {
         },
       ],
     },
-
     {
       title: "USER MANAGEMENT",
       items: [
@@ -72,7 +73,6 @@ function SuperAdminSidebar() {
         },
       ],
     },
-
     {
       title: "HOSTEL MANAGEMENT",
       items: [
@@ -83,7 +83,6 @@ function SuperAdminSidebar() {
         },
       ],
     },
-
     {
       title: "OUTPASS MANAGEMENT",
       items: [
@@ -104,7 +103,6 @@ function SuperAdminSidebar() {
         },
       ],
     },
-
     {
       title: "GATE & MONITORING",
       items: [
@@ -125,7 +123,6 @@ function SuperAdminSidebar() {
         },
       ],
     },
-
     {
       title: "REPORTS & ACCOUNT",
       items: [
@@ -158,7 +155,7 @@ function SuperAdminSidebar() {
   };
 
   return (
-    <div className="relative flex h-[calc(100vh-76px)] w-full overflow-hidden bg-[#F5F7FB]">
+    <div className="relative flex h-dvh w-full overflow-hidden bg-[#F5F7FB]">
 
       {/* MOBILE OVERLAY */}
       {mobileOpen && (
@@ -331,11 +328,7 @@ function SuperAdminSidebar() {
           <button
             type="button"
             onClick={handleLogout}
-            title={
-              collapsed && !mobileOpen
-                ? "Logout"
-                : undefined
-            }
+            title={collapsed && !mobileOpen ? "Logout" : undefined}
             className={`
               flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
@@ -368,8 +361,6 @@ function SuperAdminSidebar() {
               </>
             )}
           </button>
-
-          
         </div>
 
         {/* DESKTOP COLLAPSE BUTTON */}
@@ -379,7 +370,7 @@ function SuperAdminSidebar() {
           title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
           className="
-            absolute -right-3 top-7 z-50 hidden
+            absolute -right-3 top-7 z-[60] hidden
             h-7 w-7 items-center justify-center
             rounded-full border border-[#E2E8F0]
             bg-white text-[#123C78] shadow-sm
@@ -400,8 +391,7 @@ function SuperAdminSidebar() {
       <main
         className="
           flex h-full min-h-0 min-w-0 flex-1 flex-col
-          overflow-x-hidden overflow-y-auto
-          bg-[#F5F7FB]
+          overflow-hidden bg-[#F5F7FB]
         "
       >
 
@@ -427,12 +417,23 @@ function SuperAdminSidebar() {
           </div>
         </div>
 
-        {/* PAGE CONTENT */}
-        <div className="min-w-0 flex-1 p-3 sm:p-5 md:p-6 lg:p-8">
-          <Outlet />
+        {/* PAGE CONTENT + AITAM HEADER */}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+
+          {/* COMMON HEADER */}
+          <div className="shrink-0">
+            <Header />
+          </div>
+
+          {/* ROUTE CONTENT */}
+          <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+            <div className="min-h-full p-3 sm:p-5 md:p-6 lg:p-8">
+              <Outlet />
+            </div>
+          </div>
+
         </div>
       </main>
-
     </div>
   );
 }
