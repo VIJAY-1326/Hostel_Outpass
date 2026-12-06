@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import Header from "../common/Header";
+
 import {
   LayoutDashboard,
   FilePlus2,
@@ -105,7 +106,9 @@ function StudentSidebar() {
     },
   ];
 
-  const closeMobileMenu = () => setMobileOpen(false);
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+  };
 
   return (
     <div className="relative flex h-dvh w-full overflow-hidden bg-[#F5F7FB]">
@@ -156,6 +159,7 @@ function StudentSidebar() {
               <h2 className="text-[16px] font-bold tracking-tight text-[#123C78]">
                 Student Portal
               </h2>
+
               <p className="mt-1 text-[9px] font-semibold tracking-[1.3px] text-[#94A3B8]">
                 HOSTEL MANAGEMENT
               </p>
@@ -173,18 +177,17 @@ function StudentSidebar() {
           </button>
         </div>
 
-        {/* NAVIGATION */}
-        <nav className="min-h-0 flex-1 overflow-hidden px-3 py-3">
+        {/* NAVIGATION - INDEPENDENT SCROLL */}
+        <nav className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 py-3">
+
           {menuGroups.map((group) => (
             <div key={group.title} className="mb-4">
 
-              {(!collapsed || mobileOpen) && (
+              {!collapsed || mobileOpen ? (
                 <p className="mb-2 mt-4 px-3 text-[9px] font-bold tracking-[1.5px] text-[#94A3B8]">
                   {group.title}
                 </p>
-              )}
-
-              {collapsed && !mobileOpen && (
+              ) : (
                 <div className="mx-auto my-3 h-px w-7 bg-[#E8EDF4]" />
               )}
 
@@ -198,7 +201,11 @@ function StudentSidebar() {
                       to={`/student/${item.path}`}
                       end
                       onClick={closeMobileMenu}
-                      title={collapsed && !mobileOpen ? item.name : undefined}
+                      title={
+                        collapsed && !mobileOpen
+                          ? item.name
+                          : undefined
+                      }
                       className={({ isActive }) => `
                         group relative flex min-h-[42px] w-full items-center
                         rounded-lg border transition-all duration-200
@@ -265,11 +272,15 @@ function StudentSidebar() {
           ))}
         </nav>
 
-        {/* LOGOUT */}
+        {/* LOGOUT - FIXED BOTTOM */}
         <div className="mt-auto shrink-0 border-t border-[#E8EDF4] bg-white p-3">
           <button
             type="button"
-            title={collapsed && !mobileOpen ? "Logout" : undefined}
+            title={
+              collapsed && !mobileOpen
+                ? "Logout"
+                : undefined
+            }
             className={`
               flex min-h-[48px] w-full items-center rounded-lg
               bg-[#FFF7F7] text-[#DC5555]
@@ -292,6 +303,7 @@ function StudentSidebar() {
                   <p className="text-[12px] font-semibold">
                     Logout
                   </p>
+
                   <p className="mt-0.5 text-[9px] text-[#E58B8B]">
                     Sign out of your account
                   </p>
@@ -301,18 +313,24 @@ function StudentSidebar() {
               </>
             )}
           </button>
-
-         
         </div>
 
         {/* DESKTOP COLLAPSE BUTTON */}
         <button
           type="button"
           onClick={() => setCollapsed((prev) => !prev)}
-          title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-          aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          title={
+            collapsed
+              ? "Expand Sidebar"
+              : "Collapse Sidebar"
+          }
+          aria-label={
+            collapsed
+              ? "Expand Sidebar"
+              : "Collapse Sidebar"
+          }
           className="
-            absolute -right-3 top-7 z-75 hidden
+            absolute -right-3 top-7 z-[75] hidden
             h-7 w-7 items-center justify-center
             rounded-full border border-[#E2E8F0]
             bg-white text-[#123C78] shadow-sm
@@ -333,12 +351,13 @@ function StudentSidebar() {
       <main
         className="
           flex h-full min-h-0 min-w-0 flex-1 flex-col
-          overflow-hidden
-          bg-[#F5F7FB]
+          overflow-hidden bg-[#F5F7FB]
         "
       >
+
         {/* MOBILE TOP BAR */}
         <div className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur-md md:hidden">
+
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -352,6 +371,7 @@ function StudentSidebar() {
             <p className="text-sm font-bold text-[#123C78]">
               Student Portal
             </p>
+
             <p className="text-[10px] text-slate-400">
               Hostel Management
             </p>
@@ -360,12 +380,17 @@ function StudentSidebar() {
 
         {/* PAGE CONTENT */}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+
+          {/* HEADER */}
           <div className="shrink-0">
             <Header />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+
+          {/* PAGE - INDEPENDENT SCROLL */}
+          <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
             <Outlet />
           </div>
+
         </div>
       </main>
     </div>
