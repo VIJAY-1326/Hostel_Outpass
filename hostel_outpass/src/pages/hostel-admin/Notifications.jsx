@@ -14,10 +14,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   XCircle,
-  CalendarDays,
-  FileText,
-  ShieldCheck,
-  ChevronRight,
   Filter,
   Inbox,
   ExternalLink,
@@ -65,6 +61,7 @@ function timeAgo(dateValue) {
   if (!dateValue) return "Recently";
 
   const date = new Date(dateValue);
+
   if (Number.isNaN(date.getTime())) return "Recently";
 
   const diff = Math.max(0, Date.now() - date.getTime());
@@ -115,12 +112,19 @@ function StatCard({ title, value, subtitle, icon: Icon, color }) {
     <div className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
+          <p className="text-sm font-medium text-slate-500">
+            {title}
+          </p>
+
           <h3 className="mt-2 text-2xl font-bold text-slate-900">
             {value}
           </h3>
-          <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
+
+          <p className="mt-1 text-xs text-slate-400">
+            {subtitle}
+          </p>
         </div>
+
         <div className={`rounded-xl p-3 transition group-hover:scale-110 ${color}`}>
           <Icon size={21} />
         </div>
@@ -129,13 +133,21 @@ function StatCard({ title, value, subtitle, icon: Icon, color }) {
   );
 }
 
-function ConfirmModal({ title, message, onCancel, onConfirm, danger = false }) {
+function ConfirmModal({
+  title,
+  message,
+  onCancel,
+  onConfirm,
+  danger = false,
+}) {
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
         <div
           className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${
-            danger ? "bg-red-50 text-red-600" : "bg-blue-50 text-blue-600"
+            danger
+              ? "bg-red-50 text-red-600"
+              : "bg-blue-50 text-blue-600"
           }`}
         >
           {danger ? <Trash2 size={22} /> : <AlertTriangle size={22} />}
@@ -156,6 +168,7 @@ function ConfirmModal({ title, message, onCancel, onConfirm, danger = false }) {
           >
             Cancel
           </button>
+
           <button
             onClick={onConfirm}
             className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition ${
@@ -174,6 +187,7 @@ function ConfirmModal({ title, message, onCancel, onConfirm, danger = false }) {
 
 export default function Notifications() {
   const navigate = useNavigate();
+
   const notifications = useHostelAdminNotifications();
 
   const [search, setSearch] = useState("");
@@ -182,16 +196,24 @@ export default function Notifications() {
   const [selected, setSelected] = useState(null);
   const [confirmAction, setConfirmAction] = useState(null);
 
-  const unreadCount = notifications.filter((item) => !item.isRead).length;
-  const readCount = notifications.filter((item) => item.isRead).length;
+  const unreadCount = notifications.filter(
+    (item) => !item.isRead
+  ).length;
+
+  const readCount = notifications.filter(
+    (item) => item.isRead
+  ).length;
+
+  const importantCount = notifications.filter(
+    (item) =>
+      item.type === "warning" || item.type === "error"
+  ).length;
 
   const stats = {
     total: notifications.length,
     unread: unreadCount,
     read: readCount,
-    important: notifications.filter(
-      (item) => item.type === "warning" || item.type === "error"
-    ).length,
+    important: importantCount,
   };
 
   const filteredNotifications = useMemo(() => {
@@ -211,24 +233,30 @@ export default function Notifications() {
 
       const matchesCategory =
         categoryFilter === "All" ||
-        item.category?.toLowerCase() === categoryFilter.toLowerCase();
+        item.category?.toLowerCase() ===
+          categoryFilter.toLowerCase();
 
       return matchesSearch && matchesRead && matchesCategory;
     });
   }, [notifications, search, activeFilter, categoryFilter]);
 
   const openNotification = (notification) => {
-    setSelected(notification);
-
     if (!notification.isRead) {
       markHostelAdminNotificationAsRead(notification.id);
+
+      setSelected({
+        ...notification,
+        isRead: true,
+      });
+    } else {
+      setSelected(notification);
     }
   };
 
   const handleNavigation = (notification) => {
     if (notification.link) {
-      navigate(notification.link);
       setSelected(null);
+      navigate(notification.link);
     }
   };
 
@@ -253,11 +281,19 @@ export default function Notifications() {
   const toggleReadStatus = (notification) => {
     if (notification.isRead) {
       markHostelAdminNotificationAsUnread(notification.id);
+      setSelected({ ...notification, isRead: false });
+    } else {
+      markHostelAdminNotificationAsRead(notification.id);
+      setSelected({ ...notification, isRead: true });
+    }
+  };
+
+  const handleToggleFromList = (notification) => {
+    if (notification.isRead) {
+      markHostelAdminNotificationAsUnread(notification.id);
     } else {
       markHostelAdminNotificationAsRead(notification.id);
     }
-
-    setSelected(null);
   };
 
   const clearFilters = () => {
@@ -270,7 +306,7 @@ export default function Notifications() {
     <div className="min-h-screen bg-slate-50 p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl space-y-6">
 
-        {/* Header */}
+        {/* Page Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <div className="mb-2 flex items-center gap-2 text-sm text-slate-500">
@@ -315,7 +351,7 @@ export default function Notifications() {
                   type: "clearAll",
                   title: "Clear All Notifications?",
                   message:
-                    "This will permanently clear all notifications from this demo notification store.",
+                    "This will permanently clear all notifications.",
                 })
               }
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
@@ -326,7 +362,7 @@ export default function Notifications() {
           </div>
         </div>
 
-        {/* Stats */}
+        {/* Statistics */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Total Notifications"
@@ -394,6 +430,7 @@ export default function Notifications() {
                 size={18}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
+
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -409,7 +446,9 @@ export default function Notifications() {
             >
               {categories.map((category) => (
                 <option key={category} value={category}>
-                  {category === "All" ? "All Categories" : category}
+                  {category === "All"
+                    ? "All Categories"
+                    : category}
                 </option>
               ))}
             </select>
@@ -451,6 +490,7 @@ export default function Notifications() {
               <h2 className="font-bold text-slate-900">
                 Recent Notifications
               </h2>
+
               <p className="mt-0.5 text-xs text-slate-500">
                 {filteredNotifications.length} notifications displayed
               </p>
@@ -471,7 +511,9 @@ export default function Notifications() {
                   <div
                     key={notification.id}
                     className={`group flex gap-3 p-4 transition hover:bg-slate-50 sm:gap-4 sm:px-5 ${
-                      !notification.isRead ? "bg-blue-50/30" : "bg-white"
+                      !notification.isRead
+                        ? "bg-blue-50/30"
+                        : "bg-white"
                     }`}
                   >
                     <div
@@ -513,21 +555,19 @@ export default function Notifications() {
                           <Clock size={12} />
                           {timeAgo(notification.createdAt)}
                         </span>
+
                         <span>{style.label}</span>
-                        <span>{formatDate(notification.createdAt)}</span>
+
+                        <span>
+                          {formatDate(notification.createdAt)}
+                        </span>
                       </div>
                     </button>
 
                     <div className="flex shrink-0 flex-col items-center gap-1 sm:flex-row">
                       <button
                         onClick={() =>
-                          notification.isRead
-                            ? markHostelAdminNotificationAsUnread(
-                                notification.id
-                              )
-                            : markHostelAdminNotificationAsRead(
-                                notification.id
-                              )
+                          handleToggleFromList(notification)
                         }
                         title={
                           notification.isRead
@@ -561,7 +601,9 @@ export default function Notifications() {
 
                       {notification.link && (
                         <button
-                          onClick={() => handleNavigation(notification)}
+                          onClick={() =>
+                            handleNavigation(notification)
+                          }
                           title="Open related page"
                           className="rounded-lg p-2 text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
                         >
@@ -602,9 +644,6 @@ export default function Notifications() {
             </div>
           )}
         </div>
-
-        {/* Information */}
-       
       </div>
 
       {/* Notification Details Modal */}
@@ -612,13 +651,16 @@ export default function Notifications() {
         <div
           className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-3 backdrop-blur-sm sm:p-6"
           onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setSelected(null);
+            if (e.target === e.currentTarget) {
+              setSelected(null);
+            }
           }}
         >
           <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <div className="flex items-center gap-2">
                 <BellRing size={19} className="text-blue-600" />
+
                 <h2 className="font-bold text-slate-900">
                   Notification Details
                 </h2>
@@ -651,6 +693,7 @@ export default function Notifications() {
                   <h3 className="text-base font-bold text-slate-900">
                     {selected.title}
                   </h3>
+
                   <p className="mt-1 text-xs capitalize text-slate-400">
                     {selected.category || "General"} ·{" "}
                     {formatDate(selected.createdAt)}
@@ -681,6 +724,7 @@ export default function Notifications() {
                             <span className="capitalize text-slate-400">
                               {key.replace(/([A-Z])/g, " $1")}
                             </span>
+
                             <span className="break-all font-semibold text-slate-700">
                               {String(value)}
                             </span>
@@ -692,10 +736,15 @@ export default function Notifications() {
                 )}
 
               <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
-                <span className="text-sm text-slate-500">Read Status</span>
+                <span className="text-sm text-slate-500">
+                  Read Status
+                </span>
+
                 <span
                   className={`text-xs font-bold ${
-                    selected.isRead ? "text-emerald-600" : "text-blue-600"
+                    selected.isRead
+                      ? "text-emerald-600"
+                      : "text-blue-600"
                   }`}
                 >
                   {selected.isRead ? "Read" : "Unread"}
@@ -704,9 +753,7 @@ export default function Notifications() {
 
               <div className="flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
                 <button
-                  onClick={() => {
-                    toggleReadStatus(selected);
-                  }}
+                  onClick={() => toggleReadStatus(selected)}
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   {selected.isRead ? (
@@ -733,15 +780,15 @@ export default function Notifications() {
                 )}
 
                 <button
-                  onClick={() => {
+                  onClick={() =>
                     setConfirmAction({
                       type: "delete",
                       id: selected.id,
                       title: "Delete Notification?",
                       message:
                         "This notification will be permanently removed.",
-                    });
-                  }}
+                    })
+                  }
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-100"
                 >
                   <Trash2 size={16} />
