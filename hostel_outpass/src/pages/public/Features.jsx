@@ -236,9 +236,7 @@ function ProductPreview() {
         <div className="bg-[#F8F9FC] p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-indigo-500">
-                Dashboard Overview
-              </p>
+             
 
               <h3 className="mt-2 text-xl font-bold text-slate-800">
                 Welcome back!
@@ -400,9 +398,9 @@ export default function Features() {
           >
            
 
-            <h1 className="mt-7 max-w-[600px] text-4xl font-extrabold leading-[1.12] tracking-[-0.04em] text-[#252653] sm:text-5xl lg:text-[58px]">
+            <h1 className="mt-7 max-w-[600px] text-4xl font-bold leading-[1.12] tracking-[-0.04em] text-[#252653] sm:text-5xl lg:text-[50px]">
               Everything you need.
-              <span className="mt-2 block text-indigo-600">
+              <span className="mt-2 block text-[#D97706] sm:text-5xl lg:text-[50px]">
                 One connected platform.
               </span>
             </h1>
@@ -872,41 +870,7 @@ export default function Features() {
       </section>
 
       {/* CTA */}
-      <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
-        <Reveal>
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#292B5E] px-7 py-12 text-white sm:px-12 sm:py-16">
-            <div className="absolute -right-20 -top-40 h-96 w-96 rounded-full border border-white/10" />
-            <div className="absolute -right-8 -top-28 h-72 w-72 rounded-full border border-white/10" />
-
-            <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
-              <div className="max-w-2xl">
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-indigo-300">
-                  Ready to Explore?
-                </p>
-
-                <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
-                  A better way to manage hostel outpasses.
-                </h2>
-
-                <p className="mt-4 text-sm leading-7 text-indigo-100/70">
-                  Explore the portal and experience a connected digital outpass workflow.
-                </p>
-              </div>
-
-              <Link
-                to="/login"
-                className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-lg bg-white px-7 py-4 text-sm font-bold text-[#292B5E] transition-all duration-300 hover:-translate-y-1 hover:bg-indigo-50"
-              >
-                Access Portal
-                <ArrowRight
-                  size={17}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+     
 
     </main>
   );

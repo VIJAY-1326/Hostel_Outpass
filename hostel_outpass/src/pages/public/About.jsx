@@ -214,14 +214,17 @@ export default function About() {
               </p>
             </div>
 
-            <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-              Making Hostel
-              <br />
-              Management
-              <span className="block text-[#AAA5FF]">
-                Smarter & Simpler.
+            <h1 className="max-w-[570px] text-[36px]  leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[52px] xl:text-[55px]">
+               Making Hostel
+              
+              Management <br></br>
+              
+              <span className="text-[#D97706]">
+               Smarter & Simpler.
               </span>
             </h1>
+
+            
 
             <p className="mt-6 max-w-2xl text-sm leading-8 text-indigo-100/75 sm:text-base">
               A digital hostel outpass management platform designed

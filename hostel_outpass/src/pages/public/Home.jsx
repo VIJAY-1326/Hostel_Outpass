@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   Bell,
   History,
-  Menu,
   CalendarDays,
   Users,
 } from "lucide-react";
@@ -119,164 +118,134 @@ function Reveal({ children, delay = 0, className = "" }) {
 }
 
 /* =========================================
-   DASHBOARD PREVIEW
+   HERO FEATURE CARDS
+   NO MACBOOK / NO BROWSER MOCKUP
 ========================================= */
 
+
 function DashboardPreview() {
+  const workflow = [
+    {
+      number: "01",
+      icon: ClipboardList,
+      title: "Digital Application",
+      description: "Students submit their outpass requests online.",
+      status: "Application",
+      color: "bg-indigo-50 text-indigo-600",
+    },
+    {
+      number: "02",
+      icon: ShieldCheck,
+      title: "Parent Verification",
+      description: "Parent identity is verified through secure OTP.",
+      status: "Verification",
+      color: "bg-blue-50 text-blue-600",
+    },
+    {
+      number: "03",
+      icon: CheckCircle2,
+      title: "Staff Approval",
+      description: "Authorized hostel staff reviews the request.",
+      status: "Approval",
+      color: "bg-emerald-50 text-emerald-600",
+    },
+    {
+      number: "04",
+      icon: QrCode,
+      title: "QR Gate Access",
+      description: "Approved students receive a secure QR code.",
+      status: "Gate Access",
+      color: "bg-violet-50 text-violet-600",
+    },
+  ];
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="relative mx-auto w-full max-w-[455px]"
+      transition={{ duration: 0.8, delay: 0.2 }}
+      className="relative mx-auto w-full max-w-[470px]"
     >
-      <div className="overflow-hidden rounded-xl border border-white/60 bg-white shadow-[0_24px_65px_rgba(8,10,40,0.25)]">
+      {/* Decorative background */}
+      <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#7772D8]/20 blur-3xl" />
 
-        {/* Browser bar */}
-        <div className="flex h-10 items-center justify-between border-b border-slate-100 bg-[#FAFAFC] px-4">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ED929C]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#E9C56D]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#83C6A2]" />
-          </div>
+      {/* Main panel */}
+      <div className="relative overflow-hidden rounded-2xl border border-white/50 bg-[#F9FAFF] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.22)] sm:p-7">
 
-          <div className="h-4 w-24 rounded-full bg-slate-200/70" />
+        {/* Panel header */}
+       
 
-          <Menu size={16} className="text-slate-400" />
+        {/* Workflow progress */}
+        <div className="mt-5 flex items-center justify-between">
+          <p className="text-xs font-semibold text-slate-600">
+            Application workflow
+          </p>
+
+          <span className="rounded-full bg-indigo-50 px-3 py-1 text-[10px] font-bold text-[#716BD2]">
+            4 Simple Steps
+          </span>
         </div>
 
-        {/* Dashboard body */}
-        <div className="p-5 sm:p-6">
+        {/* Workflow items */}
+        <div className="relative mt-6 space-y-3">
 
-          {/* Heading */}
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#7772D8]">
-                Student Dashboard
-              </p>
+          {/* Connecting line */}
+          <div className="absolute bottom-10 left-[23px] top-10 w-px bg-slate-200" />
 
-              <h3 className="mt-2 text-xl font-bold text-[#202449]">
-                Welcome, Student
-              </h3>
+          {workflow.map((item, index) => {
+            const Icon = item.icon;
 
-              <p className="mt-1 text-[10px] text-slate-400">
-                Manage your hostel outpass requests
-              </p>
-            </div>
+            return (
+              <motion.div
+                key={item.number}
+                initial={{ opacity: 0, x: 18 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.35 + index * 0.12,
+                }}
+                whileHover={{ x: 4 }}
+                className="group relative flex items-center gap-4 rounded-xl border border-slate-200/80 bg-white p-4 transition-all duration-300 hover:border-[#AAA5FF] hover:shadow-md"
+              >
+                {/* Icon */}
+                <div
+                  className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${item.color}`}
+                >
+                  <Icon size={22} strokeWidth={1.9} />
+                </div>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#716BD2]">
-              <GraduationCap size={20} />
-            </div>
-          </div>
+                {/* Text */}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h4 className="text-[13px] font-bold text-[#252653] sm:text-sm">
+                      {item.title}
+                    </h4>
+                  </div>
 
-          {/* Summary cards */}
-          <div className="mt-5 grid grid-cols-2 gap-3">
+                  <p className="mt-1.5 text-[11px] leading-5 text-slate-500 sm:text-xs">
+                    {item.description}
+                  </p>
+                </div>
 
-            <div className="rounded-lg border border-[#EAE9F8] bg-[#F7F6FF] p-3.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#716BD2]">
-                <ClipboardList size={17} />
-              </div>
-
-              <p className="mt-3 text-[10px] text-slate-500">
-                Outpass Requests
-              </p>
-
-              <p className="mt-1 text-base font-bold text-[#202449]">
-                My Requests
-              </p>
-            </div>
-
-            <div className="rounded-lg border border-[#E4ECF7] bg-[#F4F8FE] p-3.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#5889C7]">
-                <QrCode size={17} />
-              </div>
-
-              <p className="mt-3 text-[10px] text-slate-500">
-                Approved Access
-              </p>
-
-              <p className="mt-1 text-base font-bold text-[#202449]">
-                My QR
-              </p>
-            </div>
-          </div>
-
-          {/* Recent request */}
-          <div className="mt-4 rounded-lg border border-slate-100 p-3.5">
-            <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-[#202449]">
-                Recent Request
-              </h4>
-
-              <span className="rounded-full bg-[#EAF7EF] px-2.5 py-1 text-[9px] font-semibold text-[#27875A]">
-                Approved
-              </span>
-            </div>
-
-            <div className="mt-4 flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#716BD2]">
-                <CalendarDays size={17} />
-              </div>
-
-              <div className="flex-1">
-                <p className="text-[11px] font-semibold text-[#202449]">
-                  Outpass Application
-                </p>
-
-                <p className="mt-1 text-[9px] text-slate-400">
-                  Request status updated
-                </p>
-              </div>
-
-              <CheckCircle2 size={18} className="text-[#38A477]" />
-            </div>
-
-            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full w-full rounded-full bg-[#7772D8]" />
-            </div>
-          </div>
-
-          {/* Dashboard footer */}
-          <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-            <span className="text-[9px] text-slate-400">
-              Hostel Outpass Portal
-            </span>
-
-            <span className="flex items-center gap-1.5 text-[9px] font-semibold text-[#27875A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38A477]" />
-              System Active
-            </span>
-          </div>
+                {/* Step number */}
+                <span className="self-start pt-1 text-[11px] font-bold tracking-wider text-slate-300">
+                  {item.number}
+                </span>
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Footer */}
+        
       </div>
 
-      {/* Floating QR card */}
-      <motion.div
-        animate={{ y: [0, -4, 0] }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute -bottom-4 -right-3 flex items-center gap-2 rounded-lg border border-slate-100 bg-white px-3 py-2.5 shadow-lg"
-      >
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#716BD2]">
-          <QrCode size={18} />
-        </div>
-
-        <div>
-          <p className="text-[10px] font-bold text-[#202449]">
-            QR Generated
-          </p>
-
-          <p className="mt-1 text-[9px] text-slate-400">
-            Ready for verification
-          </p>
-        </div>
-      </motion.div>
+      {/* Decorative glow */}
+      <div className="absolute -bottom-8 -left-8 -z-10 h-32 w-32 rounded-full bg-[#AAA5FF]/20 blur-3xl" />
     </motion.div>
   );
 }
+
 
 /* =========================================
    SECTION HEADING
@@ -316,10 +285,10 @@ export default function Home() {
     <main className="overflow-hidden bg-white">
 
       {/* =====================================
-          HERO SECTION - EXACT 80VH
+          HERO SECTION - 80VH
       ====================================== */}
 
-      <section className="relative isolate h-[80vh] w-full overflow-hidden bg-[#252653] text-white">
+      <section className="relative isolate min-h-[650px] h-[80vh] w-full overflow-hidden bg-[#252653] text-white">
 
         {/* Background lighting */}
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_30%,rgba(115,109,210,0.20),transparent_45%),radial-gradient(ellipse_at_85%_70%,rgba(120,112,210,0.14),transparent_45%)]" />
@@ -334,8 +303,13 @@ export default function Home() {
           }}
         />
 
+        {/* Decorative circles */}
+        <div className="pointer-events-none absolute -right-28 -top-28 -z-10 h-[420px] w-[420px] rounded-full border border-white/[0.07]" />
+
+        <div className="pointer-events-none absolute -right-10 -top-10 -z-10 h-[280px] w-[280px] rounded-full border border-white/[0.07]" />
+
         {/* MAIN CONTENT */}
-        <div className="relative z-20 mx-auto grid h-full max-w-7xl grid-cols-1 items-center gap-8 px-5 pb-[150px] pt-20 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:px-10">
+        <div className="relative z-20 mx-auto grid min-h-full max-w-7xl grid-cols-1 items-center gap-12 px-5 pb-32 pt-24 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:px-10 lg:pb-36">
 
           {/* LEFT CONTENT */}
           <motion.div
@@ -347,6 +321,7 @@ export default function Home() {
 
             {/* Eyebrow */}
             <div className="mb-5 flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#AAA5FF]" />
 
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C4C0FF]">
                 AITAM · Hostel Outpass Management
@@ -373,6 +348,7 @@ export default function Home() {
 
             {/* Buttons */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
+
               <Link
                 to="/login"
                 className="group inline-flex items-center gap-2.5 rounded-md border border-white/25 bg-white/[0.04] px-6 py-3.5 text-[11px] font-bold uppercase tracking-wide text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#AAA5FF] hover:bg-[#7772D8] sm:text-xs"
@@ -397,13 +373,12 @@ export default function Home() {
                   className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </Link>
+
             </div>
 
-            {/* Highlights */}
-           
           </motion.div>
 
-          {/* RIGHT DASHBOARD */}
+          {/* RIGHT SIDE - SIMPLE CARDS */}
           <motion.div
             initial={{ opacity: 0, x: 25 }}
             animate={{ opacity: 1, x: 0 }}
@@ -412,30 +387,11 @@ export default function Home() {
               delay: 0.15,
               ease: "easeOut",
             }}
-            className="relative z-20 hidden w-full items-center justify-center sm:flex"
+            className="relative z-20 flex w-full items-center justify-center"
           >
-            <div className="w-full max-w-[455px]">
-              <DashboardPreview />
-            </div>
+            <DashboardPreview />
           </motion.div>
-        </div>
 
-        {/* MOBILE DASHBOARD PREVIEW */}
-        <div className="absolute bottom-[100px] right-5 z-20 w-[125px] sm:hidden">
-          <div className="rounded-lg border border-white/30 bg-white p-3 text-[#252653] shadow-xl">
-            <div className="flex items-center justify-between">
-              <QrCode size={20} className="text-[#716BD2]" />
-              <CheckCircle2 size={15} className="text-emerald-600" />
-            </div>
-
-            <p className="mt-3 text-[10px] font-bold">
-              Student Portal
-            </p>
-
-            <p className="mt-1 text-[9px] text-slate-400">
-              QR verification
-            </p>
-          </div>
         </div>
 
         {/* DEEP DOUBLE CURVE */}
@@ -446,19 +402,18 @@ export default function Home() {
             className="block h-[105px] w-full sm:h-[125px] lg:h-[140px]"
             xmlns="http://www.w3.org/2000/svg"
           >
-            {/* Lavender outer wave */}
             <path
               d="M0 115 C200 165 420 185 720 180 C1020 175 1240 145 1440 105 L1440 190 L0 190 Z"
               fill="#AAA5FF"
             />
 
-            {/* White inner wave */}
             <path
               d="M0 137 C200 178 420 190 720 188 C1020 186 1240 160 1440 127 L1440 190 L0 190 Z"
               fill="#FFFFFF"
             />
           </svg>
         </div>
+
       </section>
 
       {/* =====================================
@@ -730,7 +685,10 @@ export default function Home() {
                       </p>
                     </div>
 
-                    <ArrowUpRight size={16} className="ml-auto text-slate-300" />
+                    <ArrowUpRight
+                      size={16}
+                      className="ml-auto text-slate-300"
+                    />
                   </div>
                 );
               })}
