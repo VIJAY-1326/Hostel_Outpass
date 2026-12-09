@@ -115,11 +115,12 @@ const activities = [
   },
 ];
 
+// Status text only — no badge, border or background.
 const statusStyles = {
-  "Pending Verification": "bg-amber-50 text-amber-700 ring-amber-200",
-  "Pending Approval": "bg-blue-50 text-blue-700 ring-blue-200",
-  Approved: "bg-green-50 text-green-700 ring-green-200",
-  Rejected: "bg-red-50 text-red-700 ring-red-200",
+  "Pending Verification": "text-amber-700",
+  "Pending Approval": "text-blue-700",
+  Approved: "text-green-700",
+  Rejected: "text-red-700",
 };
 
 const statStyles = {
@@ -129,13 +130,23 @@ const statStyles = {
   green: "bg-green-50 text-green-700",
 };
 
-function SectionHeader({ title, subtitle, link, linkText = "View all" }) {
+function SectionHeader({
+  title,
+  subtitle,
+  link,
+  linkText = "View all",
+}) {
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 className="text-base font-bold text-slate-800">{title}</h2>
+        <h2 className="text-base font-bold text-slate-800">
+          {title}
+        </h2>
+
         {subtitle && (
-          <p className="mt-1 text-xs text-slate-500">{subtitle}</p>
+          <p className="mt-1 text-xs text-slate-500">
+            {subtitle}
+          </p>
         )}
       </div>
 
@@ -157,12 +168,15 @@ function HostelAdminDashboard() {
     <div className="w-full max-w-none space-y-6">
 
       {/* PAGE HEADER */}
+
       <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <div className="mb-2 flex items-center gap-2 text-xs text-slate-500">
             <span>Hostel Admin</span>
             <span>/</span>
-            <span className="font-semibold text-[#123C78]">Dashboard</span>
+            <span className="font-semibold text-[#123C78]">
+              Dashboard
+            </span>
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -174,15 +188,16 @@ function HostelAdminDashboard() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600">
+        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600">
           <CalendarDays size={16} className="text-[#123C78]" />
           Sunday, 06 December 2026
         </div>
       </section>
 
       {/* HOSTEL INFORMATION */}
-      <section className="flex flex-col gap-4 border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
-        <div className="flex h-12 w-12 items-center justify-center bg-[#EEF4FF] text-[#123C78]">
+
+      <section className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#123C78]">
           <DoorOpen size={23} />
         </div>
 
@@ -190,20 +205,23 @@ function HostelAdminDashboard() {
           <p className="text-xs font-medium text-slate-500">
             Assigned Hostel
           </p>
+
           <h2 className="mt-1 text-lg font-bold text-slate-900">
             Boys Hostel - Block A
           </h2>
+
           <p className="mt-1 text-xs text-slate-500">
             Hostel Administrator · Academic Year 2026-27
           </p>
         </div>
 
-        <span className="w-fit bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
+        <span className="w-fit px-3 py-1.5 text-xs font-semibold text-green-700">
           Active
         </span>
       </section>
 
-      {/* STATISTICS */}
+      {/* MAIN STATISTICS */}
+
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => {
           const Icon = item.icon;
@@ -212,10 +230,12 @@ function HostelAdminDashboard() {
             <Link
               to={item.link}
               key={item.title}
-              className="group border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-sm"
+              className="group rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md"
             >
               <div className="flex items-center justify-between">
-                <div className={`flex h-11 w-11 items-center justify-center ${statStyles[item.color]}`}>
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl ${statStyles[item.color]}`}
+                >
                   <Icon size={21} />
                 </div>
 
@@ -242,43 +262,66 @@ function HostelAdminDashboard() {
       </section>
 
       {/* SECONDARY STATISTICS */}
+
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex items-center gap-4 border border-slate-200 bg-white p-5">
-          <div className="flex h-11 w-11 items-center justify-center bg-indigo-50 text-indigo-700">
+
+        <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:border-blue-200 hover:shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
             <GraduationCap size={21} />
           </div>
+
           <div>
-            <p className="text-xs text-slate-500">Total Students</p>
-            <h3 className="mt-1 text-xl font-bold text-slate-900">450</h3>
+            <p className="text-xs text-slate-500">
+              Total Students
+            </p>
+
+            <h3 className="mt-1 text-xl font-bold text-slate-900">
+              450
+            </h3>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 border border-slate-200 bg-white p-5">
-          <div className="flex h-11 w-11 items-center justify-center bg-emerald-50 text-emerald-700">
+        <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:border-blue-200 hover:shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
             <Users size={21} />
           </div>
+
           <div>
-            <p className="text-xs text-slate-500">Active Caretakers</p>
-            <h3 className="mt-1 text-xl font-bold text-slate-900">08</h3>
+            <p className="text-xs text-slate-500">
+              Active Caretakers
+            </p>
+
+            <h3 className="mt-1 text-xl font-bold text-slate-900">
+              08
+            </h3>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 border border-slate-200 bg-white p-5">
-          <div className="flex h-11 w-11 items-center justify-center bg-amber-50 text-amber-700">
+        <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:border-blue-200 hover:shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
             <ClockAlert size={21} />
           </div>
+
           <div>
-            <p className="text-xs text-slate-500">Late Returns</p>
-            <h3 className="mt-1 text-xl font-bold text-slate-900">03</h3>
+            <p className="text-xs text-slate-500">
+              Late Returns
+            </p>
+
+            <h3 className="mt-1 text-xl font-bold text-slate-900">
+              03
+            </h3>
           </div>
         </div>
+
       </section>
 
       {/* RECENT REQUESTS AND ACTIVITIES */}
+
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
 
-        {/* REQUEST TABLE */}
-        <div className="min-w-0 border border-slate-200 bg-white p-5 xl:col-span-2 sm:p-6">
+        {/* RECENT REQUESTS */}
+
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm xl:col-span-2 sm:p-6">
           <SectionHeader
             title="Recent Outpass Requests"
             subtitle="Latest applications received from hostel students"
@@ -307,9 +350,11 @@ function HostelAdminDashboard() {
                       <p className="text-sm font-semibold text-slate-800">
                         {request.student}
                       </p>
+
                       <p className="mt-1 text-[11px] text-slate-400">
                         {request.roll}
                       </p>
+
                       <p className="mt-1 text-[10px] text-slate-400">
                         {request.id}
                       </p>
@@ -319,6 +364,7 @@ function HostelAdminDashboard() {
                       <p className="text-xs font-medium text-slate-700">
                         {request.destination}
                       </p>
+
                       <p className="mt-1 text-[10px] text-slate-400">
                         {request.type}
                       </p>
@@ -328,8 +374,14 @@ function HostelAdminDashboard() {
                       {request.date}
                     </td>
 
+                    {/* STATUS — PLAIN TEXT */}
+
                     <td className="px-3 py-4">
-                      <span className={`inline-flex whitespace-nowrap px-2.5 py-1 text-[10px] font-semibold ring-1 ring-inset ${statusStyles[request.status]}`}>
+                      <span
+                        className={`whitespace-nowrap text-xs font-semibold ${
+                          statusStyles[request.status] || "text-slate-600"
+                        }`}
+                      >
                         {request.status}
                       </span>
                     </td>
@@ -350,7 +402,8 @@ function HostelAdminDashboard() {
         </div>
 
         {/* RECENT ACTIVITIES */}
-        <div className="border border-slate-200 bg-white p-5 sm:p-6">
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <SectionHeader
             title="Recent Activities"
             subtitle="Latest hostel updates"
@@ -362,11 +415,13 @@ function HostelAdminDashboard() {
 
               return (
                 <div key={index} className="flex gap-3">
-                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center ${
-                    activity.color === "green"
-                      ? "bg-green-50 text-green-700"
-                      : "bg-blue-50 text-blue-700"
-                  }`}>
+                  <div
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                      activity.color === "green"
+                        ? "bg-green-50 text-green-700"
+                        : "bg-blue-50 text-blue-700"
+                    }`}
+                  >
                     <Icon size={18} />
                   </div>
 
@@ -388,9 +443,11 @@ function HostelAdminDashboard() {
             })}
           </div>
         </div>
+
       </section>
 
       {/* QUICK ACCESS */}
+
       <section>
         <SectionHeader
           title="Quick Access"
@@ -430,9 +487,9 @@ function HostelAdminDashboard() {
               <Link
                 key={item.title}
                 to={item.link}
-                className="flex items-center gap-3 border border-slate-200 bg-white p-4 transition hover:border-blue-200 hover:shadow-sm"
+                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#EEF4FF] text-[#123C78]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#123C78]">
                   <Icon size={19} />
                 </div>
 
@@ -440,6 +497,7 @@ function HostelAdminDashboard() {
                   <h3 className="text-xs font-bold text-slate-800">
                     {item.title}
                   </h3>
+
                   <p className="mt-1 text-[10px] text-slate-500">
                     {item.description}
                   </p>

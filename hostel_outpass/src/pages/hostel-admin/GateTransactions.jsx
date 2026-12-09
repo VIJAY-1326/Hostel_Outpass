@@ -193,14 +193,14 @@ function StatCard({ title, value, note, icon: Icon, color }) {
 
 function StatusBadge({ status }) {
   const styles = {
-    Completed: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-amber-50 text-amber-700",
-    Flagged: "bg-red-50 text-red-700",
+    Completed: " text-emerald-700",
+    Pending: " text-amber-700",
+    Flagged: " text-red-700",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold ${
         styles[status] || "bg-slate-100 text-slate-600"
       }`}
     >
@@ -215,10 +215,10 @@ function MovementBadge({ type }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1.5 text-xs font-semibold ${
         isExit
-          ? "bg-orange-50 text-orange-700"
-          : "bg-blue-50 text-blue-700"
+          ? " text-orange-700"
+          : " text-blue-700"
       }`}
     >
       {isExit ? (

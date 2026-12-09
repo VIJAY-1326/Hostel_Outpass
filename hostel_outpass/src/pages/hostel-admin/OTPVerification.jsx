@@ -149,22 +149,22 @@ const initialRecords = [
 
 const statusConfig = {
   Verified: {
-    style: "bg-emerald-50 text-emerald-700 border-emerald-100",
+    style: " text-emerald-700 ",
     dot: "bg-emerald-500",
     icon: CheckCircle2,
   },
   Pending: {
-    style: "bg-amber-50 text-amber-700 border-amber-100",
+    style: " text-amber-700 ",
     dot: "bg-amber-500",
     icon: Clock,
   },
   Expired: {
-    style: "bg-slate-100 text-slate-600 border-slate-200",
+    style: " text-slate-600 ",
     dot: "bg-slate-500",
     icon: Clock,
   },
   Failed: {
-    style: "bg-rose-50 text-rose-700 border-rose-100",
+    style: " text-rose-700 ",
     dot: "bg-rose-500",
     icon: XCircle,
   },
@@ -188,7 +188,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${config.style}`}
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold ${config.style}`}
     >
       <Icon size={13} />
       {status}

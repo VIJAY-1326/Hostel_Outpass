@@ -197,8 +197,8 @@ const emptyForm = {
 };
 
 const statusStyles = {
-  Active: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  Inactive: "bg-slate-100 text-slate-600 border-slate-200",
+  Active: " text-emerald-700",
+  Inactive: "text-slate-600 ",
 };
 
 const formatDate = (value) => {
@@ -214,7 +214,7 @@ const formatDate = (value) => {
 function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold ${
         statusStyles[status] || statusStyles.Inactive
       }`}
     >

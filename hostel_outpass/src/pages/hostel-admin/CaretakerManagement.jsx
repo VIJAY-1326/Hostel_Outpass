@@ -146,14 +146,14 @@ const inputClass =
 
 function StatusBadge({ status }) {
   const styles = {
-    Active: "bg-emerald-50 text-emerald-700 ring-emerald-600/15",
-    "On Leave": "bg-amber-50 text-amber-700 ring-amber-600/15",
-    Inactive: "bg-slate-100 text-slate-600 ring-slate-500/15",
+    Active: " text-emerald-700 ",
+    "On Leave"  : " text-amber-700 ",
+    Inactive: " text-slate-600 r",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${
+      className={`inline-flex items-center gap-1.5   px-2.5 py-1 text-xs font-semibold   ${
         styles[status] || styles.Inactive
       }`}
     >
@@ -627,7 +627,7 @@ export default function CaretakerManagement() {
                       </span>
                     </td>
                     <td className="px-5 py-4">
-                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-violet-50 px-2.5 py-1.5 text-xs font-semibold text-violet-700">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-violet-700">
                         <Clock size={13} />
                         {item.shift}
                       </span>

@@ -182,10 +182,11 @@ const initialRequests = [
   },
 ];
 
+// Plain text status colors. No pill backgrounds or borders.
 const statusStyles = {
-  Pending: "bg-amber-50 text-amber-700 border-amber-100",
-  Approved: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  Rejected: "bg-rose-50 text-rose-700 border-rose-100",
+  Pending: "text-amber-700",
+  Approved: "text-emerald-700",
+  Rejected: "text-rose-700",
 };
 
 const formatDate = (date) => {
@@ -198,32 +199,27 @@ const formatDate = (date) => {
   });
 };
 
+// STATUS BADGE - CHANGED TO PLAIN TEXT
 function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${statusStyles[status]}`}
+      className={`inline-flex items-center whitespace-nowrap text-xs font-semibold ${
+        statusStyles[status] || "text-slate-600"
+      }`}
     >
-      <span
-        className={`h-1.5 w-1.5 rounded-full ${
-          status === "Pending"
-            ? "bg-amber-500"
-            : status === "Approved"
-            ? "bg-emerald-500"
-            : "bg-rose-500"
-        }`}
-      />
       {status}
     </span>
   );
 }
 
+// OTP BADGE - UNCHANGED
 function OtpBadge({ verified }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold ${
         verified
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-rose-50 text-rose-700"
+          ? " text-emerald-700"
+          : " text-rose-700"
       }`}
     >
       {verified ? <ShieldCheck size={13} /> : <AlertCircle size={13} />}
@@ -364,6 +360,7 @@ export default function OutpassRequests() {
 
     setRejectTarget(null);
     setRejectReason("");
+
     setMessage(
       status === "Approved"
         ? "Outpass request approved successfully."
@@ -489,10 +486,6 @@ export default function OutpassRequests() {
           </div>
         </header>
 
-        {/* DEMO NOTICE */}
-
-        
-
         {/* STATISTICS */}
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -547,6 +540,7 @@ export default function OutpassRequests() {
                 size={18}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
+
               <input
                 type="text"
                 value={search}
@@ -571,6 +565,7 @@ export default function OutpassRequests() {
               >
                 <Filter size={17} />
                 Filters
+
                 {activeFilterCount > 0 && (
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] text-white">
                     {activeFilterCount}
@@ -595,6 +590,7 @@ export default function OutpassRequests() {
                 <label className="mb-2 block text-xs font-semibold text-slate-500">
                   Request Status
                 </label>
+
                 <select
                   value={statusFilter}
                   onChange={(event) => {
@@ -614,6 +610,7 @@ export default function OutpassRequests() {
                 <label className="mb-2 block text-xs font-semibold text-slate-500">
                   Hostel
                 </label>
+
                 <select
                   value={hostelFilter}
                   onChange={(event) => {
@@ -634,6 +631,7 @@ export default function OutpassRequests() {
                 <label className="mb-2 block text-xs font-semibold text-slate-500">
                   Outpass Type
                 </label>
+
                 <select
                   value={typeFilter}
                   onChange={(event) => {
@@ -660,6 +658,7 @@ export default function OutpassRequests() {
               <h2 className="text-lg font-bold text-slate-900">
                 All Applications
               </h2>
+
               <p className="mt-1 text-xs text-slate-500">
                 Showing {filteredRequests.length} matching requests
               </p>
@@ -706,6 +705,7 @@ export default function OutpassRequests() {
                           <p className="text-sm font-semibold text-slate-800">
                             {request.student}
                           </p>
+
                           <p className="mt-1 text-xs text-slate-400">
                             {request.rollNo}
                           </p>
@@ -717,6 +717,7 @@ export default function OutpassRequests() {
                       <span className="text-sm font-semibold text-blue-700">
                         {request.id}
                       </span>
+
                       <p className="mt-1 text-xs text-slate-400">
                         {request.hostel}
                       </p>
@@ -726,6 +727,7 @@ export default function OutpassRequests() {
                       <p className="text-sm font-semibold text-slate-700">
                         {request.type}
                       </p>
+
                       <p className="mt-1 text-xs text-slate-400">
                         {request.destination}
                       </p>
@@ -735,6 +737,7 @@ export default function OutpassRequests() {
                       <p className="text-sm font-medium text-slate-700">
                         {formatDate(request.fromDate)}
                       </p>
+
                       <p className="mt-1 text-xs text-slate-400">
                         Return: {formatDate(request.toDate)}
                       </p>
@@ -814,6 +817,7 @@ export default function OutpassRequests() {
                       <p className="truncate text-sm font-bold text-slate-800">
                         {request.student}
                       </p>
+
                       <p className="mt-1 text-xs text-slate-400">
                         {request.rollNo}
                       </p>
@@ -970,8 +974,6 @@ export default function OutpassRequests() {
             </div>
           )}
         </section>
-
-      
       </div>
 
       {/* DETAILS MODAL */}
@@ -996,6 +998,7 @@ export default function OutpassRequests() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
                   Request Details
                 </p>
+
                 <h2
                   id="request-modal-title"
                   className="mt-1 text-lg font-bold text-slate-900"
@@ -1020,6 +1023,7 @@ export default function OutpassRequests() {
                   <p className="text-sm font-bold text-slate-900">
                     {selectedRequest.student}
                   </p>
+
                   <p className="mt-1 text-xs text-slate-500">
                     {selectedRequest.rollNo} · {selectedRequest.department}
                   </p>
@@ -1039,26 +1043,31 @@ export default function OutpassRequests() {
                     label="Student Name"
                     value={selectedRequest.student}
                   />
+
                   <DetailRow
                     icon={ClipboardList}
                     label="Roll Number"
                     value={selectedRequest.rollNo}
                   />
+
                   <DetailRow
                     icon={MapPin}
                     label="Hostel / Room"
                     value={`${selectedRequest.hostel} · ${selectedRequest.room}`}
                   />
+
                   <DetailRow
                     icon={Phone}
                     label="Student Phone"
                     value={selectedRequest.phone}
                   />
+
                   <DetailRow
                     icon={Phone}
                     label="Parent Phone"
                     value={selectedRequest.parentPhone}
                   />
+
                   <DetailRow
                     icon={CalendarDays}
                     label="Academic Year"
@@ -1078,26 +1087,31 @@ export default function OutpassRequests() {
                     label="Outpass Type"
                     value={selectedRequest.type}
                   />
+
                   <DetailRow
                     icon={MapPin}
                     label="Destination"
                     value={selectedRequest.destination}
                   />
+
                   <DetailRow
                     icon={CalendarDays}
                     label="Departure Date"
                     value={formatDate(selectedRequest.fromDate)}
                   />
+
                   <DetailRow
                     icon={CalendarDays}
                     label="Return Date"
                     value={formatDate(selectedRequest.toDate)}
                   />
+
                   <DetailRow
                     icon={Clock}
                     label="Departure Time"
                     value={selectedRequest.departure}
                   />
+
                   <DetailRow
                     icon={Clock}
                     label="Expected Return"
@@ -1109,6 +1123,7 @@ export default function OutpassRequests() {
                   <p className="text-xs font-semibold text-slate-500">
                     Reason for Outpass
                   </p>
+
                   <p className="mt-2 text-sm leading-6 text-slate-700">
                     {selectedRequest.reason}
                   </p>
@@ -1120,10 +1135,12 @@ export default function OutpassRequests() {
                   <p className="text-sm font-semibold text-slate-800">
                     Parent OTP Verification
                   </p>
+
                   <p className="mt-1 text-xs text-slate-500">
                     Approval requires verified parent OTP.
                   </p>
                 </div>
+
                 <OtpBadge verified={selectedRequest.otpVerified} />
               </div>
 
@@ -1132,6 +1149,7 @@ export default function OutpassRequests() {
                   <p className="text-xs font-semibold text-slate-500">
                     Admin Remarks
                   </p>
+
                   <p className="mt-1 text-sm text-slate-700">
                     {selectedRequest.remarks}
                   </p>

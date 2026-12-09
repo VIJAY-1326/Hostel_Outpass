@@ -206,11 +206,11 @@ const initialHistory = [
 ];
 
 const statusStyles = {
-  Pending: "bg-amber-50 text-amber-700 border-amber-100",
-  Approved: "bg-blue-50 text-blue-700 border-blue-100",
-  Rejected: "bg-rose-50 text-rose-700 border-rose-100",
-  Completed: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  Expired: "bg-slate-100 text-slate-600 border-slate-200",
+  Pending: "text-amber-700 ",
+  Approved: " text-blue-700 ",
+  Rejected: " text-rose-700 ",
+  Completed: " text-emerald-700 ",
+  Expired: " text-slate-600 ",
 };
 
 const statusIcons = {
@@ -248,7 +248,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold ${
         statusStyles[status] || statusStyles.Pending
       }`}
     >
@@ -585,7 +585,7 @@ export default function OutpassHistory() {
                     setStatusFilter(event.target.value);
                     setPage(1);
                   }}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500"
+                  className="w-full border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500"
                 >
                   <option value="All">All Statuses</option>
                   <option value="Pending">Pending</option>
@@ -750,17 +750,17 @@ export default function OutpassHistory() {
 
                     <td className="px-5 py-4">
                       {item.otpStatus === "Verified" ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                        <span className="inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold text-emerald-700">
                           <CheckCircle2 size={13} />
                           Verified
                         </span>
                       ) : item.otpStatus === "Pending" ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-100 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+                        <span className="inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold text-amber-700">
                           <Clock size={13} />
                           Pending
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-100 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-rose-700">
                           <XCircle size={13} />
                           Not Verified
                         </span>
@@ -850,12 +850,12 @@ export default function OutpassHistory() {
 
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <span
-                    className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${
+                    className={` px-2.5 py-1 text-xs font-semibold ${
                       item.otpStatus === "Verified"
-                        ? "border-emerald-100 bg-emerald-50 text-emerald-700"
+                        ? " text-emerald-700"
                         : item.otpStatus === "Pending"
-                          ? "border-amber-100 bg-amber-50 text-amber-700"
-                          : "border-rose-100 bg-rose-50 text-rose-700"
+                          ? "text-amber-700"
+                          : " text-rose-700"
                     }`}
                   >
                     OTP: {item.otpStatus}
@@ -864,7 +864,7 @@ export default function OutpassHistory() {
                   <button
                     type="button"
                     onClick={() => setSelectedRecord(item)}
-                    className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+                    className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
                   >
                     <Eye size={14} />
                     Details

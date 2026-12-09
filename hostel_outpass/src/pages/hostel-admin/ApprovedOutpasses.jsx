@@ -180,10 +180,10 @@ const initialOutpasses = [
 ];
 
 const statusStyles = {
-  Active: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  Used: "bg-blue-50 text-blue-700 border-blue-100",
-  Expired: "bg-slate-100 text-slate-600 border-slate-200",
-  Revoked: "bg-rose-50 text-rose-700 border-rose-100",
+  Active: " text-emerald-700 ",
+  Used: " text-blue-700 ",
+  Expired: "text-slate-600 ",
+  Revoked: " text-rose-700 ",
 };
 
 const formatDate = (value) => {
@@ -220,7 +220,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold ${
         statusStyles[status] || statusStyles.Expired
       }`}
     >

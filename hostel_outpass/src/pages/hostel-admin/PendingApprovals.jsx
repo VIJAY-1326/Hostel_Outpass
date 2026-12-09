@@ -167,10 +167,10 @@ const formatDate = (value) => {
 function OtpBadge({ verified }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-2.5 py-1 text-xs font-semibold ${
         verified
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-rose-50 text-rose-700"
+          ? " text-emerald-700"
+          : " text-rose-700"
       }`}
     >
       {verified ? <ShieldCheck size={13} /> : <AlertCircle size={13} />}
@@ -181,14 +181,14 @@ function OtpBadge({ verified }) {
 
 function PriorityBadge({ priority }) {
   const styles = {
-    Normal: "bg-slate-100 text-slate-600",
-    High: "bg-amber-50 text-amber-700",
-    Urgent: "bg-rose-50 text-rose-700",
+    Normal: " text-slate-600",
+    High: " text-amber-700",
+    Urgent: " text-rose-700",
   };
 
   return (
     <span
-      className={`rounded-full px-2.5 py-1 text-xs font-semibold ${styles[priority] || styles.Normal}`}
+      className={` px-2.5 py-1 text-xs font-semibold ${styles[priority] || styles.Normal}`}
     >
       {priority}
     </span>
