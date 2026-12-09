@@ -139,7 +139,7 @@ function SectionHeader({ title, description, icon: Icon }) {
 
 function ReportStatusBadge({ status }) {
   return (
-    <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+    <span className="inline-flex w-fit items-center gap-1.5  px-3 py-1.5 text-xs font-semibold text-emerald-700">
       <CheckCircle size={13} />
       {status}
     </span>
@@ -783,7 +783,7 @@ export default function Reports() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-600">
+                      <span className=" px-2.5 py-1.5 text-xs font-medium text-slate-600">
                         {report.category}
                       </span>
                     </td>

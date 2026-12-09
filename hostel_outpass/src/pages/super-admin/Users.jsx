@@ -116,15 +116,15 @@ const emptyForm = {
 };
 
 const roleStyle = {
-  Student: "bg-blue-50 text-blue-700",
-  "Hostel Admin": "bg-violet-50 text-violet-700",
-  Caretaker: "bg-orange-50 text-orange-700",
-  Security: "bg-teal-50 text-teal-700",
+  Student: " text-blue-700",
+  "Hostel Admin": " text-violet-700",
+  Caretaker: " text-orange-700",
+  Security: " text-teal-700",
 };
 
 const statusStyle = {
-  Active: "bg-emerald-50 text-emerald-700",
-  Inactive: "bg-rose-50 text-rose-600",
+  Active: " text-emerald-700",
+  Inactive: " text-rose-600",
 };
 
 const getInitials = (name = "") =>
@@ -152,7 +152,7 @@ const RoleIcon = ({ role, size = 14 }) => {
 function RoleBadge({ role }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold ${
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap  px-2.5 py-1.5 text-[11px] font-semibold ${
         roleStyle[role] || "bg-slate-100 text-slate-600"
       }`}
     >
@@ -165,7 +165,7 @@ function RoleBadge({ role }) {
 function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold ${
         statusStyle[status] || "bg-slate-100 text-slate-600"
       }`}
     >

@@ -87,15 +87,15 @@ const initialRecords = [
 ];
 
 const severityStyles = {
-  Low: "bg-blue-50 text-blue-700 border-blue-200",
-  Medium: "bg-amber-50 text-amber-700 border-amber-200",
-  High: "bg-orange-50 text-orange-700 border-orange-200",
-  Critical: "bg-red-50 text-red-700 border-red-200"
+  Low: " text-blue-700 ",
+  Medium: " text-amber-700 ",
+  High: " text-orange-700 ",
+  Critical: " text-red-700 "
 };
 
 const statusStyles = {
-  Pending: "bg-red-50 text-red-700 border-red-200",
-  Resolved: "bg-emerald-50 text-emerald-700 border-emerald-200"
+  Pending: " text-red-700 ",
+  Resolved: " text-emerald-700 "
 };
 
 const inputClass =
@@ -128,7 +128,7 @@ function StatCard({ title, value, icon: Icon, color, subtitle }) {
 
 function StatusBadge({ status }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${statusStyles[status]}`}>
+    <span className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${statusStyles[status]}`}>
       {status === "Resolved" ? <CheckCircle size={13} /> : <Clock size={13} />}
       {status}
     </span>
@@ -137,7 +137,7 @@ function StatusBadge({ status }) {
 
 function SeverityBadge({ severity }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${severityStyles[severity]}`}>
+    <span className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${severityStyles[severity]}`}>
       {severity === "Critical" && <ShieldAlert size={13} />}
       {severity === "High" && <AlertTriangle size={13} />}
       {severity}

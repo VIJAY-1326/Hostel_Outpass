@@ -156,10 +156,10 @@ const formatDateTime = (value) => {
 };
 
 const statusStyles = {
-  Verified: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  Pending: "bg-amber-50 text-amber-700 border-amber-100",
-  Expired: "bg-slate-100 text-slate-600 border-slate-200",
-  Failed: "bg-red-50 text-red-700 border-red-100",
+  Verified: " text-emerald-700",
+  Pending: " text-amber-700 ",
+  Expired: " text-slate-600",
+  Failed: " text-red-700 ",
 };
 
 const statusIcons = {
@@ -174,7 +174,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex w-fit items-center gap-1.5   px-3 py-1.5 text-xs font-semibold ${
         statusStyles[status] || statusStyles.Expired
       }`}
     >
@@ -831,7 +831,7 @@ export default function OtpVerificationLogs() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">
+                      <span className=" px-3 py-1.5 text-xs font-semibold text-slate-600">
                         {item.channel}
                       </span>
                     </td>

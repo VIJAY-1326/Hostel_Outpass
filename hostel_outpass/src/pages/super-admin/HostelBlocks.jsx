@@ -53,8 +53,8 @@ function StatCard({ title, value, subtitle, icon: Icon, color }) {
 function StatusBadge({ status }) {
   const active = status === "Active";
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
-      active ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
+    <span className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${
+      active ? " text-emerald-700" : " text-slate-500"
     }`}>
       {active ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
       {status}
@@ -637,10 +637,10 @@ function HostelBlocks() {
                       </td>
 
                       <td className="px-5 py-4">
-                        <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+                        <span className={` px-3 py-1.5 text-xs font-semibold ${
                           block.hostelType === "Boys"
-                            ? "bg-blue-50 text-blue-700"
-                            : "bg-pink-50 text-pink-700"
+                            ? " text-blue-700"
+                            : " text-pink-700"
                         }`}>
                           {block.hostelType}
                         </span>

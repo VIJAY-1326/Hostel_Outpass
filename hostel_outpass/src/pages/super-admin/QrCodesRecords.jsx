@@ -124,10 +124,10 @@ const initialRecords = [
 ];
 
 const statusStyles = {
-  Active: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  Used: "bg-blue-50 text-blue-700 border-blue-200",
-  Expired: "bg-amber-50 text-amber-700 border-amber-200",
-  Revoked: "bg-red-50 text-red-700 border-red-200",
+  Active: " text-emerald-700 ",
+  Used: " text-blue-700 ",
+  Expired: " text-amber-700 ",
+  Revoked: " text-red-700  ",
 };
 
 const statusIcons = {
@@ -145,7 +145,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex w-fit items-center gap-1.5   px-3 py-1.5 text-xs font-semibold ${
         statusStyles[status] || statusStyles.Active
       }`}
     >

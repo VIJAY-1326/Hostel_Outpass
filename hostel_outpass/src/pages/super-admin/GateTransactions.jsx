@@ -165,14 +165,14 @@ const formatDateTime = (value) => {
 };
 
 const statusStyles = {
-  Outside: "bg-amber-50 text-amber-700",
-  Returned: "bg-emerald-50 text-emerald-700",
-  "Late Return": "bg-rose-50 text-rose-700",
+  Outside: "text-amber-700",
+  Returned: " text-emerald-700",
+  "Late Return": " text-rose-700",
 };
 
 const typeStyles = {
-  "Check-Out": "bg-amber-50 text-amber-700",
-  "Check-In": "bg-emerald-50 text-emerald-700",
+  "Check-Out": " text-amber-700",
+  "Check-In": " text-emerald-700",
 };
 
 const containerVariants = {
@@ -214,7 +214,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap  px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
         statusStyles[status] || "bg-slate-100 text-slate-600"
       }`}
     >
@@ -234,7 +234,7 @@ function MovementBadge({ type }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap  px-2.5 py-1.5 text-xs font-semibold ${
         typeStyles[type] || "bg-slate-100 text-slate-600"
       }`}
     >

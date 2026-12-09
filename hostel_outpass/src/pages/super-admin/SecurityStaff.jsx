@@ -108,10 +108,10 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold ${
         active
-          ? "border border-emerald-100 bg-emerald-50 text-emerald-700"
-          : "border border-red-100 bg-red-50 text-red-600"
+          ? "  text-emerald-700"
+          : " text-red-600"
       }`}
     >
       <span
@@ -126,14 +126,14 @@ function StatusBadge({ status }) {
 
 function ShiftBadge({ shift }) {
   const colors = {
-    Morning: "bg-amber-50 text-amber-700",
-    Evening: "bg-violet-50 text-violet-700",
-    Night: "bg-indigo-50 text-indigo-700",
+    Morning: " text-amber-700",
+    Evening: " text-violet-700",
+    Night: " text-indigo-700",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${
         colors[shift] || "bg-slate-100 text-slate-600"
       }`}
     >

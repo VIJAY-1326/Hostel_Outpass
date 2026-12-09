@@ -222,10 +222,10 @@ const formatTime = (value) => {
 };
 
 const statusStyles = {
-  Pending: "bg-amber-50 text-amber-700 border-amber-100",
-  Approved: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  Rejected: "bg-red-50 text-red-700 border-red-100",
-  Completed: "bg-blue-50 text-blue-700 border-blue-100",
+  Pending: " text-amber-700 ",
+  Approved: " text-emerald-700 ",
+  Rejected: " text-red-700 ",
+  Completed: " text-blue-700 ",
 };
 
 const statusIcons = {
@@ -240,7 +240,7 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex w-fit items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${
         statusStyles[status] || statusStyles.Pending
       }`}
     >
@@ -255,10 +255,10 @@ function OtpBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex w-fit items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${
         verified
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-amber-50 text-amber-700"
+          ? " text-emerald-700"
+          : " text-amber-700"
       }`}
     >
       {verified ? <CheckCircle2 size={13} /> : <Clock size={13} />}
@@ -316,6 +316,7 @@ function OutpassCard({ item, onView, onApprove, onReject }) {
           </p>
           <p className="mt-1 text-xs text-slate-400">
             Applied: {formatDateTime(item.appliedAt)}
+            
           </p>
         </div>
 
@@ -1028,7 +1029,7 @@ export default function Outpass() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">
+                      <span className=" px-3 py-1.5 text-xs font-semibold text-slate-600">
                         {item.type}
                       </span>
                     </td>

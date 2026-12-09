@@ -175,8 +175,8 @@ const initialLogs = [
 ];
 
 const statusStyles = {
-  Success: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  Failed: "border-red-200 bg-red-50 text-red-700",
+  Success: "  text-emerald-700",
+  Failed: " text-red-700",
 };
 
 const inputClass =
@@ -688,7 +688,7 @@ export default function AuditLogs() {
 
                       <td className="px-5 py-4">
                         <span
-                          className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${statusStyles[log.status]}`}
+                          className={`inline-flex px-3 py-1 text-xs font-semibold ${statusStyles[log.status]}`}
                         >
                           {log.status}
                         </span>

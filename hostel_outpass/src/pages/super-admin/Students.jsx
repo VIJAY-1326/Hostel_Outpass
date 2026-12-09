@@ -160,10 +160,10 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5   py-1.5 text-xs font-semibold ${
         active
-          ? "border-emerald-100 bg-emerald-50 text-emerald-700"
-          : "border-red-100 bg-red-50 text-red-600"
+          ? " text-emerald-700"
+          : " text-red-600"
       }`}
     >
       <span
@@ -846,7 +846,7 @@ function Students() {
 
                     {/* DEPARTMENT */}
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700">
+                      <span className=" px-2.5 py-1.5 text-xs font-semibold text-blue-700">
                         {student.department}
                       </span>
                     </td>

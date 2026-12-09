@@ -128,10 +128,10 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap  px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
         active
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-rose-50 text-rose-600"
+          ? " text-emerald-700"
+          : " text-rose-600"
       }`}
     >
       <span
@@ -594,7 +594,7 @@ function HostelAdmin() {
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:flex">
             <div className="relative min-w-0 xl:w-64">
-              <Search
+              <Search 
                 size={17}
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
@@ -729,7 +729,7 @@ function HostelAdmin() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700">
+                      <span className=" px-3 py-1.5 text-sm font-bold text-blue-700">
                         {admin.students}
                       </span>
                     </td>

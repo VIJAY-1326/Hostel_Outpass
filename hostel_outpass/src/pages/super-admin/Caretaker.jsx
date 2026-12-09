@@ -145,10 +145,10 @@ function StatusBadge({ status }) {
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
+      className={`inline-flex shrink-0 items-center gap-1.5 l px-2.5 py-1 text-[10px] font-semibold sm:text-xs ${
         isActive
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-rose-50 text-rose-600"
+          ? " text-emerald-700"
+          : " text-rose-600"
       }`}
     >
       <span
@@ -812,7 +812,7 @@ export default function Caretaker() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-2.5 py-1.5 text-xs font-semibold text-violet-700">
+                      <span className="inline-flex items-center gap-1.5   px-2.5 py-1.5 text-xs font-semibold text-violet-700">
                         <Clock size={13} />
                         {caretaker.shift}
                       </span>
