@@ -369,8 +369,8 @@ function HostelBlocks() {
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
             block.hostelType === "Boys"
-              ? "bg-blue-50 text-blue-700"
-              : "bg-pink-50 text-pink-700"
+              ? " text-blue-700"
+              : " text-pink-700"
           }`}>
             {block.hostelType} Hostel
           </span>
@@ -623,6 +623,7 @@ function HostelBlocks() {
                     >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
+                          
                           <div className="rounded-xl bg-blue-50 p-3 text-[#123C78]">
                             <Building2 size={20} />
                           </div>

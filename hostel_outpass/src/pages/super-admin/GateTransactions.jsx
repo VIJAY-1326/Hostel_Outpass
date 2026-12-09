@@ -993,7 +993,7 @@ export default function GateTransactions() {
                       type="button"
                       onClick={() => openDetails(item)}
                       whileTap={reduceMotion ? {} : { scale: 0.96 }}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-100"
+                      className="inline-flex shrink-0 items-center gap-1.5  px-3 py-2 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-100"
                     >
                       <Eye size={14} />
                       Details
