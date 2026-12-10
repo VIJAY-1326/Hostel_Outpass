@@ -40,10 +40,10 @@ const verified = (r) =>
 
 const Badge = ({ children, green }) => (
   <span
-    className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${
+    className={` px-2.5 py-1 text-[10px] font-bold ${
       green
-        ? "bg-emerald-50 text-emerald-700"
-        : "bg-amber-50 text-amber-700"
+        ? " text-emerald-700"
+        : " text-amber-700"
     }`}
   >
     {children}

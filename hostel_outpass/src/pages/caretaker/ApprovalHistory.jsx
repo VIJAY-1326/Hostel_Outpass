@@ -173,13 +173,13 @@ function formatDateTime(value) {
 
 function QRBadge({ status }) {
   const styles = {
-    Generated: "bg-blue-50 text-blue-700",
-    Used: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-amber-50 text-amber-700",
+    Generated: " text-blue-700",
+    Used: " text-emerald-700",
+    Pending: "text-amber-700",
   };
 
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
+    <span className={`inline-flex items-center gap-1  px-2.5 py-1 text-[10px] font-bold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
       <QrCode size={12} />
       {status}
     </span>
@@ -188,7 +188,7 @@ function QRBadge({ status }) {
 
 function OTPBadge({ status }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
+    <span className="inline-flex items-center gap-1  px-2.5 py-1 text-[10px] font-bold text-emerald-700">
       <CheckCircle2 size={12} />
       {status}
     </span>
@@ -607,7 +607,7 @@ function CaretakerApprovalHistory() {
                   </p>
                 </div>
 
-                <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
+                <span className=" px-2.5 py-1 text-[10px] font-bold text-emerald-700">
                   Approved
                 </span>
               </div>

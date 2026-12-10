@@ -142,15 +142,15 @@ const initialRecords = [
 ];
 
 const severityStyles = {
-  Critical: "bg-red-50 text-red-700 border-red-200",
-  Warning: "bg-amber-50 text-amber-700 border-amber-200",
-  Resolved: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "Due Soon": "bg-blue-50 text-blue-700 border-blue-200",
+  Critical: " text-red-700 ",
+  Warning: " text-amber-700 ",
+  Resolved: " text-emerald-700 ",
+  "Due Soon": " text-blue-700 ",
 };
 
 const statusStyles = {
-  "Not Returned": "bg-red-50 text-red-700",
-  "Returned Late": "bg-emerald-50 text-emerald-700",
+  "Not Returned": " text-red-700",
+  "Returned Late": " text-emerald-700",
 };
 
 function StatCard({ label, value, icon: Icon, color }) {
@@ -171,7 +171,7 @@ function StatCard({ label, value, icon: Icon, color }) {
 
 function Badge({ children, className = "" }) {
   return (
-    <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${className}`}>
+    <span className={`inline-flex  px-2.5 py-1 text-xs font-semibold ${className}`}>
       {children}
     </span>
   );

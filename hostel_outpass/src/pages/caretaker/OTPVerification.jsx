@@ -45,10 +45,10 @@ const fmt = (v) =>
     : "—";
 
 const configs = {
-  Verified: ["bg-emerald-50 text-emerald-700", CheckCircle2],
-  Pending: ["bg-amber-50 text-amber-700", Clock],
-  Expired: ["bg-red-50 text-red-700", AlertTriangle],
-  Failed: ["bg-rose-50 text-rose-700", XCircle],
+  Verified: [" text-emerald-700", CheckCircle2],
+  Pending: [" text-amber-700", Clock],
+  Expired: [" text-red-700", AlertTriangle],
+  Failed: [" text-rose-700", XCircle],
 };
 
 function Badge({ status }) {
@@ -56,7 +56,7 @@ function Badge({ status }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold ${style}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-bold ${style}`}
     >
       <Icon size={12} />
       {status || "Pending"}

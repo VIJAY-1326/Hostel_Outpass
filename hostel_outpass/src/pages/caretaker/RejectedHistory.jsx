@@ -170,13 +170,13 @@ function formatDateTime(value) {
 
 function StatusBadge({ status }) {
   const styles = {
-    Verified: "bg-emerald-50 text-emerald-700",
-    Pending: "bg-amber-50 text-amber-700",
-    Expired: "bg-red-50 text-red-700",
+    Verified: " text-emerald-700",
+    Pending: " text-amber-700",
+    Expired: " text-red-700",
   };
 
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
+    <span className={`inline-flex items-center gap-1  px-2.5 py-1 text-[10px] font-bold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
       {status === "Verified" ? (
         <CheckCircle2 size={12} />
       ) : (
@@ -573,7 +573,7 @@ function CaretakerRejectedHistory() {
                     {item.rollNo} · {item.id}
                   </p>
                 </div>
-                <span className="rounded-full bg-red-50 px-2.5 py-1 text-[10px] font-bold text-red-700">
+                <span className="px-2.5 py-1 text-[10px] font-bold text-red-700">
                   Rejected
                 </span>
               </div>

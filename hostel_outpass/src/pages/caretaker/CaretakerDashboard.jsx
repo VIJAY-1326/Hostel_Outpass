@@ -195,13 +195,13 @@ function StatCard({ item }) {
 
 function StatusBadge({ status }) {
   const styles = {
-    Pending: "bg-amber-50 text-amber-700",
-    Approved: "bg-emerald-50 text-emerald-700",
-    Rejected: "bg-red-50 text-red-600",
+    Pending: "text-amber-700",
+    Approved: " text-emerald-700",
+    Rejected: " text-red-600",
   };
 
   return (
-    <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
+    <span className={`inline-flex  px-3 py-1.5 text-xs font-semibold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
       {status}
     </span>
   );
