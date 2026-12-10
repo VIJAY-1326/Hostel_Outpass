@@ -89,10 +89,10 @@ const requests = [
 ];
 
 const statusStyles = {
-  Approved: "bg-green-50 text-green-700 ring-green-200",
-  Pending: "bg-amber-50 text-amber-700 ring-amber-200",
-  Rejected: "bg-red-50 text-red-700 ring-red-200",
-  Completed: "bg-blue-50 text-blue-700 ring-blue-200",
+  Approved: " text-green-700 ",
+  Pending: " text-amber-700 ",
+  Rejected: "text-red-700 ",
+  Completed: " text-blue-700 ",
 };
 
 const colorStyles = {
@@ -241,7 +241,7 @@ function StudentDashboard() {
                   {student.name}
                 </h2>
 
-                <span className="rounded-full bg-green-50 px-2.5 py-1 text-[11px] font-semibold text-green-700">
+                <span className=" px-2.5 py-1 text-[11px] font-semibold text-green-700">
                   Active Student
                 </span>
               </div>
@@ -419,7 +419,7 @@ function StudentDashboard() {
 
                       <td className="px-3 py-4">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${statusStyles[request.status]}`}
+                          className={`inline-flex  px-2.5 py-1 text-xs font-semibold  ${statusStyles[request.status]}`}
                         >
                           {request.status}
                         </span>

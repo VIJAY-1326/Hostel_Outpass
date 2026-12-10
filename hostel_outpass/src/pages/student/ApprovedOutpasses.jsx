@@ -78,14 +78,14 @@ const approvedPasses = [
 ];
 
 const statusStyles = {
-  Approved: "bg-green-50 text-green-700 border-green-200",
-  Completed: "bg-blue-50 text-blue-700 border-blue-200",
+  Approved: " text-green-700 ",
+  Completed: " text-blue-700 ",
 };
 
 function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${
         statusStyles[status] || "bg-slate-50 text-slate-600 border-slate-200"
       }`}
     >

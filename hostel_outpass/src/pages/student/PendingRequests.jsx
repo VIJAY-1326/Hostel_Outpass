@@ -94,15 +94,15 @@ const initialRequests = [
 
 const statusConfig = {
   "Pending Parent Verification": {
-    color: "bg-amber-50 text-amber-700 border-amber-200",
+    color: " text-amber-700 ",
     icon: Clock3,
   },
   "Pending Admin Approval": {
-    color: "bg-blue-50 text-blue-700 border-blue-200",
+    color: "text-blue-700 ",
     icon: UserCheck,
   },
   Rejected: {
-    color: "bg-red-50 text-red-700 border-red-200",
+    color: " text-red-700",
     icon: XCircle,
   },
 };
@@ -118,7 +118,7 @@ function StatusBadge({ status }) {
   const Icon = config.icon;
 
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${config.color}`}>
+    <span className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${config.color}`}>
       <Icon size={14} />
       {status}
     </span>

@@ -136,12 +136,12 @@ function StatCard({ title, value, subtitle, icon: Icon, color }) {
 
 function StatusBadge({ status }) {
   const styles = {
-    Late: "bg-red-50 text-red-700 border-red-100",
-    Returned: "bg-green-50 text-green-700 border-green-100",
+    Late: "text-red-700 ",
+    Returned: " text-green-700 ",
   };
 
   return (
-    <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
+    <span className={`inline-flex px-3 py-1 text-xs font-semibold ${styles[status] || "bg-slate-100 text-slate-600"}`}>
       {status}
     </span>
   );
@@ -149,14 +149,14 @@ function StatusBadge({ status }) {
 
 function PriorityBadge({ priority }) {
   const styles = {
-    Critical: "bg-red-100 text-red-700",
-    High: "bg-orange-100 text-orange-700",
-    Medium: "bg-amber-100 text-amber-700",
-    Resolved: "bg-green-100 text-green-700",
+    Critical: "text-red-700",
+    High: " text-orange-700",
+    Medium: " text-amber-700",
+    Resolved: " text-green-700",
   };
 
   return (
-    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${styles[priority] || "bg-slate-100 text-slate-600"}`}>
+    <span className={` px-2.5 py-1 text-xs font-semibold ${styles[priority] || "bg-slate-100 text-slate-600"}`}>
       {priority}
     </span>
   );
