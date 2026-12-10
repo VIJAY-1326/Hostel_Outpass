@@ -80,10 +80,10 @@ const transactions = [
 ];
 
 const colorStyles = {
-  blue: "bg-blue-50 text-blue-700",
-  emerald: "bg-emerald-50 text-emerald-700",
-  violet: "bg-violet-50 text-violet-700",
-  red: "bg-red-50 text-red-700",
+  blue: " text-blue-700",
+  emerald: "text-emerald-700",
+  violet: " text-violet-700",
+  red: " text-red-700",
 };
 
 export default function SecurityDashboard() {
@@ -242,10 +242,10 @@ export default function SecurityDashboard() {
                         {item.time}
                       </td>
                       <td className="px-5 py-4">
-                        <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                        <span className={` px-2.5 py-1 text-xs font-semibold ${
                           item.type === "Check-Out"
-                            ? "bg-blue-50 text-blue-700"
-                            : "bg-emerald-50 text-emerald-700"
+                            ? " text-blue-700"
+                            : "text-emerald-700"
                         }`}>
                           {item.type}
                         </span>

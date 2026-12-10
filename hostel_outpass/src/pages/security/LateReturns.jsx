@@ -88,9 +88,9 @@ const initialRecords = [
 ];
 
 const priorityStyles = {
-  Critical: "bg-red-50 text-red-700 border-red-100",
-  High: "bg-orange-50 text-orange-700 border-orange-100",
-  Moderate: "bg-amber-50 text-amber-700 border-amber-100",
+  Critical: " text-red-700 ",
+  High: " text-orange-700 ",
+  Moderate: " text-amber-700 ",
 };
 
 export default function LateReturns() {
@@ -499,7 +499,7 @@ export default function LateReturns() {
 
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${priorityStyles[record.priority]}`}
+                        className={` px-3 py-1.5 text-xs font-semibold ${priorityStyles[record.priority]}`}
                       >
                         {record.priority}
                       </span>
@@ -614,7 +614,7 @@ export default function LateReturns() {
                 <div className="flex items-center justify-between border-t border-slate-100 pt-4">
                   <span className="text-sm text-slate-500">Priority</span>
                   <span
-                    className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${priorityStyles[selectedRecord.priority]}`}
+                    className={` px-3 py-1.5 text-xs font-semibold ${priorityStyles[selectedRecord.priority]}`}
                   >
                     {selectedRecord.priority}
                   </span>

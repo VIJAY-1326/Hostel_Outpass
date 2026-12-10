@@ -87,8 +87,8 @@ const initialRecords = [
 ];
 
 const statusStyles = {
-  Returned: "bg-emerald-50 text-emerald-700",
-  Outside: "bg-blue-50 text-blue-700",
+  Returned: " text-emerald-700",
+  Outside: "text-blue-700",
 };
 
 export default function CheckInRecords() {
@@ -475,7 +475,7 @@ export default function CheckInRecords() {
 
                     <td className="px-5 py-4">
                       <span
-                        className={`rounded-full px-3 py-1.5 text-xs font-semibold ${statusStyles[record.status]}`}
+                        className={` px-3 py-1.5 text-xs font-semibold ${statusStyles[record.status]}`}
                       >
                         {record.status}
                       </span>

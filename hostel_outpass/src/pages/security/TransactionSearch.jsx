@@ -103,8 +103,8 @@ const demoTransactions = [
 ];
 
 const typeStyles = {
-  "Check-Out": "bg-blue-50 text-blue-700",
-  "Check-In": "bg-emerald-50 text-emerald-700",
+  "Check-Out": " text-blue-700",
+  "Check-In": " text-emerald-700",
 };
 
 export default function TransactionSearch() {
@@ -506,7 +506,7 @@ export default function TransactionSearch() {
                         </td>
 
                         <td className="px-5 py-4">
-                          <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${typeStyles[item.type]}`}>
+                          <span className={`inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold ${typeStyles[item.type]}`}>
                             {item.type === "Check-Out" ? (
                               <LogOut size={13} />
                             ) : (
@@ -527,7 +527,7 @@ export default function TransactionSearch() {
                         </td>
 
                         <td className="px-5 py-4">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+                          <span className="inline-flex items-center gap-1.5  px-3 py-1.5 text-xs font-semibold text-emerald-700">
                             <CheckCircle2 size={13} />
                             {item.status}
                           </span>

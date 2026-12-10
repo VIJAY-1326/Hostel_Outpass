@@ -722,7 +722,7 @@ export default function AccountSettings() {
             </p>
           </div>
 
-          <div className="flex w-fit items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-bold text-[#123C78] sm:text-xs">
+          <div className="flex w-fit items-center gap-2  px-3 py-2 text-[10px] font-bold text-[#123C78] sm:text-xs">
             <SlidersHorizontal size={15} />
             ACCOUNT CONFIGURATION
           </div>

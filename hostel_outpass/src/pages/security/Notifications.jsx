@@ -97,35 +97,35 @@ function getNotificationStyle(type) {
       icon: ArrowRightLeft,
       iconBg: "bg-blue-50",
       iconColor: "text-blue-600",
-      badge: "bg-blue-50 text-blue-700 border-blue-100",
+      badge: " text-blue-700 ",
       label: "Exit",
     },
     entry: {
       icon: ShieldCheck,
       iconBg: "bg-green-50",
       iconColor: "text-green-600",
-      badge: "bg-green-50 text-green-700 border-green-100",
+      badge: " text-green-700 ",
       label: "Entry",
     },
     warning: {
       icon: AlertTriangle,
       iconBg: "bg-amber-50",
       iconColor: "text-amber-600",
-      badge: "bg-amber-50 text-amber-700 border-amber-100",
+      badge: "text-amber-700 ",
       label: "Alert",
     },
     success: {
       icon: FileCheck,
       iconBg: "bg-green-50",
       iconColor: "text-green-600",
-      badge: "bg-green-50 text-green-700 border-green-100",
+      badge: " text-green-700 ",
       label: "Success",
     },
     info: {
       icon: Info,
       iconBg: "bg-blue-50",
       iconColor: "text-blue-600",
-      badge: "bg-blue-50 text-blue-700 border-blue-100",
+      badge: " text-blue-700",
       label: "Information",
     },
   };
@@ -441,7 +441,7 @@ function Notifications() {
                     )}
 
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${style.badge}`}
+                      className={` px-2 py-0.5 text-[10px] font-semibold ${style.badge}`}
                     >
                       {style.label}
                     </span>
