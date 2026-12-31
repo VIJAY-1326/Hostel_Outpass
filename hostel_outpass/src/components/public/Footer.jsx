@@ -5,9 +5,8 @@ import {
   MapPin,
   ArrowUpRight,
   Globe,
-  Mail,
+  Building2,
   ShieldCheck,
-  BookOpen,
 } from "lucide-react";
 
 const quickLinks = [
@@ -25,14 +24,25 @@ const portalLinks = [
   { label: "Gate Security", path: "/login" },
 ];
 
+function FooterHeading({ children }) {
+  return (
+    <div className="mb-6">
+      <h3 className="text-xs font-bold uppercase tracking-[0.13em] text-[#E87524]">
+        {children}
+      </h3>
+      <div className="mt-3 h-[2px] w-9 bg-[#E87524]" />
+    </div>
+  );
+}
+
 function FooterLink({ to, children }) {
   return (
     <li>
       <Link
         to={to}
-        className="group inline-flex items-center gap-2 text-sm text-slate-300 transition-colors duration-200 hover:text-[#E3C98F]"
+        className="group inline-flex items-center gap-2 text-[13px] text-slate-300 transition-colors duration-200 hover:text-[#F28A45]"
       >
-        <span className="h-px w-0 bg-[#D6B878] transition-all duration-300 group-hover:w-3" />
+        <span className="h-px w-0 bg-[#E87524] transition-all duration-300 group-hover:w-3" />
         {children}
       </Link>
     </li>
@@ -41,30 +51,39 @@ function FooterLink({ to, children }) {
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#0B1D33] text-white">
+    <footer className="w-full bg-[#10243B] text-white">
 
-      <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pt-20 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
 
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        {/* MAIN FOOTER */}
+
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
 
           {/* BRAND */}
+
           <div className="lg:pr-8">
+
             <Link to="/" className="inline-flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#D6B878] text-[#102743]">
-                <GraduationCap size={27} />
-              </div>
+
+              <GraduationCap
+                size={37}
+                strokeWidth={1.6}
+                className="text-[#E87524]"
+              />
 
               <div>
                 <h2 className="text-xl font-bold tracking-wide text-white">
                   AITAM
                 </h2>
-                <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#D6B878]">
+
+                <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                   Hostel Outpass System
                 </p>
               </div>
+
             </Link>
 
-            <p className="mt-7 max-w-sm text-sm leading-7 text-slate-300">
+            <p className="mt-6 text-[13px] leading-7 text-slate-300">
               A centralized digital platform for managing hostel
               outpass applications, parent verification, staff
               approvals and secure gate transactions.
@@ -74,91 +93,118 @@ export default function Footer() {
               href="https://adityatekkali.edu.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-md border border-white/20 px-4 py-2.5 text-xs font-semibold text-[#9CA3AF] transition-all duration-300 hover:border-[#D6B878] hover:bg-[#D6B878] hover:text-[#102743]"
+              className="mt-6 inline-flex items-center gap-2 rounded-md border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-200 transition-all duration-300 hover:border-[#E87524] hover:bg-[#E87524] hover:text-white"
             >
               <Globe size={15} />
               Official Website
               <ArrowUpRight size={14} />
             </a>
+
           </div>
 
           {/* QUICK LINKS */}
+
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D97706]">
+
+            <FooterHeading>
               Quick Links
-            </h3>
+            </FooterHeading>
 
-            <div className="mt-7 h-px w-9 bg-[#D6B878]" />
-
-            <ul className="mt-6 space-y-4">
+            <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <FooterLink key={link.label} to={link.path}>
                   {link.label}
                 </FooterLink>
               ))}
             </ul>
+
           </div>
 
           {/* USER PORTALS */}
+
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D97706]">
+
+            <FooterHeading>
               User Portals
-            </h3>
+            </FooterHeading>
 
-            <div className="mt-7 h-px w-9 bg-[#D6B878]" />
-
-            <ul className="mt-6 space-y-4">
+            <ul className="space-y-4">
               {portalLinks.map((link) => (
                 <FooterLink key={link.label} to={link.path}>
                   {link.label}
                 </FooterLink>
               ))}
             </ul>
+
+            
+
           </div>
 
-          {/* CONTACT */}
+          {/* CONTACT INFORMATION */}
+
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#D97706]">
+
+            <FooterHeading>
               Contact Information
-            </h3>
+            </FooterHeading>
 
-            <div className="mt-7 h-px w-9 bg-[#D6B878]" />
+            <div className="flex items-start gap-3">
 
-            <div className="mt-6 flex items-start gap-3">
-              <MapPin size={19} className="mt-1 shrink-0 text-[#D97706]" />
+              <MapPin
+                size={18}
+                className="mt-1 shrink-0 text-[#E87524]"
+              />
 
-              <p className="text-sm leading-7 text-slate-300">
+              <p className="text-[13px] leading-7 text-slate-300">
                 Aditya Institute of Technology and Management,
                 Tekkali, Andhra Pradesh, India.
               </p>
+
             </div>
 
             <div className="mt-5 flex items-start gap-3">
-              <BookOpen size={19} className="mt-1 shrink-0 text-[#D97706]" />
 
-              <p className="text-sm leading-7 text-slate-300">
+              <Building2
+                size={18}
+                className="mt-1 shrink-0 text-[#E87524]"
+              />
+
+              <p className="text-[13px] leading-7 text-slate-300">
                 Academic and institutional information.
               </p>
+
+            </div>
+
+            <div className="mt-5 flex items-start gap-3">
+
+              <ShieldCheck
+                size={18}
+                className="mt-1 shrink-0 text-[#E87524]"
+              />
+
+              <p className="text-[13px] leading-7 text-slate-300">
+                Secure hostel outpass administration.
+              </p>
+
             </div>
 
             <a
               href="https://adityatekkali.edu.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#D97706] transition hover:text-white"
+              className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[#F28A45] transition-colors hover:text-white"
             >
               Visit AITAM
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={14} />
             </a>
+
           </div>
 
         </div>
 
-        {/* DIVIDER */}
-        <div className="my-12 h-px bg-white/15" />
+        {/* COPYRIGHT SECTION */}
 
-        {/* BOTTOM FOOTER */}
-        <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
 
           <p className="text-xs leading-6 text-slate-400">
             © {new Date().getFullYear()} AITAM Hostel Outpass
@@ -166,25 +212,41 @@ export default function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center gap-6">
-            <Link to="/" className="text-xs text-slate-400 transition hover:text-white">
+
+            <Link
+              to="/"
+              className="text-xs text-slate-400 transition hover:text-[#F28A45]"
+            >
               Home
             </Link>
 
-            <Link to="/about" className="text-xs text-slate-400 transition hover:text-white">
+            <Link
+              to="/about"
+              className="text-xs text-slate-400 transition hover:text-[#F28A45]"
+            >
               About
             </Link>
 
-            <Link to="/contact" className="text-xs text-slate-400 transition hover:text-white">
+            <Link
+              to="/contact"
+              className="text-xs text-slate-400 transition hover:text-[#F28A45]"
+            >
               Contact
             </Link>
 
-            <Link to="/login" className="text-xs font-semibold text-[] transition hover:text-white">
+            <Link
+              to="/login"
+              className="text-xs font-semibold text-[#E87524] transition hover:text-white"
+            >
               Login
             </Link>
+
           </div>
 
         </div>
+
       </div>
+
     </footer>
   );
 }
